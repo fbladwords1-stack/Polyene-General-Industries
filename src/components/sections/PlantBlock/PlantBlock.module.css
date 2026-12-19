@@ -1,0 +1,22 @@
+.section { margin: var(--space-2); padding-block: calc(var(--section-gap) * 0.85); border-radius: var(--radius-lg); background: var(--color-surface); }
+.inner { display: grid; gap: var(--space-10); }
+.top { display: grid; gap: var(--space-10); align-items: center; }
+@media (--lg) { .top { grid-template-columns: 1.1fr 1fr; } }
+.copy { display: grid; gap: var(--space-5); }
+.label { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-ink-muted); }
+.title { font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-weight: var(--fw-semibold); line-height: 1.15; letter-spacing: -0.02em; color: var(--color-ink); max-width: 22ch; }
+.text { font-size: var(--fs-md); line-height: 1.6; color: var(--color-ink-muted); max-width: 34rem; }
+.stack { position: relative; height: 20rem; }
+.card { position: absolute; width: 62%; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; outline: 6px solid var(--color-surface); transition: transform 0.4s var(--ease-out, ease); }
+.card[data-i="0"] { left: 0; top: 0; transform: rotate(-4deg); }
+.card[data-i="1"] { left: 19%; top: 18%; transform: rotate(2deg); z-index: 1; }
+.card[data-i="2"] { right: 0; bottom: 0; transform: rotate(6deg); z-index: 2; }
+@media (hover: hover) { .stack:hover .card[data-i="0"] { transform: rotate(-7deg) translateX(-8px); } .stack:hover .card[data-i="2"] { transform: rotate(9deg) translateX(8px); } }
+.img { object-fit: cover; }
+.features { display: grid; gap: var(--space-3); }
+@media (--sm) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (--lg) { .features { grid-template-columns: repeat(4, 1fr); } }
+.feature { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-tint); }
+.icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: var(--space-2); border-radius: var(--radius-md); background: var(--color-primary); color: #fff; }
+.fTitle { font-family: var(--font-ui); font-weight: var(--fw-semibold); color: var(--color-ink); }
+.fText { font-size: var(--fs-sm); line-height: 1.5; color: var(--color-ink-muted); }

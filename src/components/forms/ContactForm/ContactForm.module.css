@@ -1,0 +1,14 @@
+.form { display: grid; gap: var(--space-5); }
+.grid { display: grid; gap: var(--space-4); }
+@media (--md) { .grid { grid-template-columns: repeat(2, 1fr); } }
+.alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: #fdecea; color: var(--color-error); font-size: var(--fs-sm); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.success { padding: var(--space-5); border-radius: var(--radius-lg); background: #e5f3ec; color: var(--color-success); }
+
+/* Dark variant (CTA over a photo): translucent fields, white labels. */
+.dark label { color: #fff; }
+.dark input, .dark textarea { border-color: rgb(255 255 255 / 0.14); background: rgb(255 255 255 / 0.06); color: #fff; backdrop-filter: blur(6px); }
+.dark input::placeholder, .dark textarea::placeholder { color: rgb(255 255 255 / 0.5); }
+.dark input:hover, .dark textarea:hover { border-color: rgb(255 255 255 / 0.3); }
+.dark [id$="-error"], .dark p[class*="error"] { color: #ffb4a0; }
+.successDark { background: rgb(255 255 255 / 0.08); color: #fff; border: 1px solid rgb(255 255 255 / 0.16); }

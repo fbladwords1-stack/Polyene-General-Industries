@@ -1,0 +1,22 @@
+.form { display: grid; gap: var(--space-6); }
+.grid { display: grid; gap: var(--space-5); }
+@media (--md) { .grid { grid-template-columns: repeat(2, 1fr); } }
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: #fdecea;
+  color: var(--color-error);
+  font-size: var(--fs-sm);
+}
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.small { font-size: var(--fs-xs); color: var(--color-ink-muted); }
+.success {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: #e5f3ec;
+  color: var(--color-ink);
+}
+.successTitle { font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-success); }

@@ -1,0 +1,68 @@
+.timeline { position: relative; display: grid; gap: var(--space-9); padding: var(--space-4) 0; }
+.track, .line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.6rem;
+  width: 2px;
+  border-radius: 2px;
+}
+.track { background: var(--color-line); }
+.line { background: var(--color-primary); transform-origin: top; }
+@media (--lg) {
+  .track, .line { left: 50%; translate: -1px 0; }
+}
+.item {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding-left: var(--space-8);
+}
+@media (--lg) {
+  .item { grid-template-columns: 1fr 1fr; gap: var(--space-10); padding-left: 0; align-items: center; }
+  .item .card { grid-column: 1; grid-row: 1; text-align: right; justify-items: end; }
+  .item .media { grid-column: 2; grid-row: 1; }
+  .right .card { grid-column: 2; text-align: left; justify-items: start; }
+  .right .media { grid-column: 1; }
+}
+.node {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.55rem;
+  width: 14px;
+  height: 14px;
+  translate: -6px 0;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px solid var(--color-primary);
+}
+@media (--lg) {
+  .node { left: 50%; top: 50%; translate: -7px -7px; }
+}
+.card { display: grid; gap: var(--space-2); }
+.year {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+.title { font-size: var(--fs-lg); }
+.text { color: var(--color-ink-muted); max-width: 30rem; }
+.media {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  background: var(--color-tint);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.media svg { width: auto; height: 60%; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (--motion-ok) {
+  .item .card, .item .media { opacity: 0; transform: translate3d(0, var(--reveal-distance), 0); }
+  .visible .card { animation: var(--kf-fade-up) var(--dur-slow) var(--ease-out) both; }
+  .visible .media { animation: var(--kf-fade-up) var(--dur-slow) var(--ease-out) 120ms both; }
+}

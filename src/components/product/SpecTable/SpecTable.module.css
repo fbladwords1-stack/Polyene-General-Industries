@@ -1,0 +1,6 @@
+.table { font-size: var(--fs-sm); }
+.table tr { border-bottom: 1px solid var(--color-line); }
+.table tr:first-child { border-top: 1px solid var(--color-line); }
+.table th { text-align: left; font-weight: var(--fw-regular); color: var(--color-ink-muted); padding: var(--space-3) var(--space-4) var(--space-3) 0; width: 42%; vertical-align: top; }
+.table td { padding: var(--space-3) 0; color: var(--color-ink); }
+.empty { color: var(--color-ink-muted); font-size: var(--fs-sm); }

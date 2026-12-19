@@ -1,0 +1,141 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import type { ImageAsset } from "@/types";
+import { cx } from "@/lib/utils";
+import headerStyles from "@/components/layout/Header/Header.module.css";
+import styles from "./MegaMenu.module.css";
+
+export interface MegaLink {
+  label: string;
+  href: string;
+  description?: string;
+  image?: ImageAsset;
+}
+
+export interface MegaMenuData {
+  /** Short line shown above the link grid. */
+  intro: string;
+  feature: { title: string; text: string; href: string; cta: string; image?: ImageAsset };
+  links: MegaLink[];
+  allHref: string;
+  allLabel: string;
+}
+
+interface MegaMenuProps {
+  label: string;
+  data: MegaMenuData;
+  active?: boolean;
+}
+
+/**
+ * Disclosure-pattern mega menu with photos. Opens on click, or on hover with a
+ * mouse. Keyboard: Enter/Space toggles, Escape closes and returns focus, Tab
+ * moves through links. The panel spans the header width.
+ */
+export function MegaMenu({ label, data, active }: MegaMenuProps) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  const clear = () => { if (timer.current) clearTimeout(timer.current); };
+  const hoverOpen = (e: React.PointerEvent) => { if (e.pointerType === "mouse") { clear(); timer.current = setTimeout(() => setOpen(true), 80); } };
+  const hoverClose = (e: React.PointerEvent) => { if (e.pointerType === "mouse") { clear(); timer.current = setTimeout(() => setOpen(false), 180); } };
+
+  const { feature } = data;
+  return (
+    <div
+      ref={rootRef}
+      className={styles.root}
+      onPointerEnter={hoverOpen}
+      onPointerLeave={hoverClose}
+      onBlur={(e) => {
+        if (!rootRef.current?.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        className={cx(headerStyles.navLink, styles.trigger, (active || open) && headerStyles.active)}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {label}
+        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className={cx(styles.chev, open && styles.chevOpen)} />
+      </button>
+
+      <div id={id} className={cx(styles.panel, open && styles.open)} inert={!open} aria-hidden={!open}>
+        <Link href={feature.href} className={styles.feature}>
+          {feature.image && (
+            <Image src={feature.image.src} alt="" fill sizes="22rem" className={styles.featureImage} />
+          )}
+          <span className={styles.featureShade} aria-hidden="true" />
+          <span className={styles.featureBody}>
+            <span className={styles.featureTitle}>{feature.title}</span>
+            <span className={styles.featureText}>{feature.text}</span>
+            <span className={styles.featureCta}>
+              {feature.cta}
+              <ArrowRight size={16} strokeWidth={2.25} aria-hidden="true" className={styles.featureArrow} />
+            </span>
+          </span>
+        </Link>
+
+        <div className={styles.main}>
+          <div className={styles.head}>
+            <p className={styles.intro}>{data.intro}</p>
+            <Link href={data.allHref} className={styles.all}>{data.allLabel} <ArrowRight size={15} strokeWidth={2.25} aria-hidden="true" className={styles.allArrow} /></Link>
+          </div>
+          <ul className={cx(styles.grid, data.links.length > 8 && styles.gridDense)} role="list">
+            {data.links.map((link) => {
+              return (
+              <li key={link.href}>
+                <Link href={link.href} className={styles.link} aria-current={pathname === link.href ? "page" : undefined}>
+                  <span className={styles.thumb}>
+                    {link.image && <Image src={link.image.src} alt="" fill sizes="96px" className={styles.thumbImage} />}
+                  </span>
+                  <span className={styles.text}>
+                    <span className={styles.name}>
+                      {link.label}
+                    </span>
+                    {link.description && <span className={styles.desc}>{link.description}</span>}
+                  </span>
+                  <span className={styles.go} aria-hidden="true"><ArrowRight size={15} strokeWidth={2.25} /></span>
+                </Link>
+              </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

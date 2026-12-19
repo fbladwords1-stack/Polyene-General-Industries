@@ -1,0 +1,8 @@
+.list { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--fs-xs); color: var(--color-ink-muted); }
+.item { display: inline-flex; align-items: center; gap: var(--space-2); }
+.item a { text-decoration: none; }
+.item a:hover { color: var(--color-ink); text-decoration: underline; }
+.item [aria-current] { color: var(--color-ink); }
+.sep { color: var(--color-ink-faint); }
+.light .list { color: var(--color-dark-muted); }
+.light .item [aria-current], .light .item a:hover { color: #fff; }

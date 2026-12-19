@@ -1,0 +1,8 @@
+.grid { display: grid; gap: var(--space-8); }
+@media (--md) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (--lg) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.group { display: grid; gap: var(--space-3); align-content: start; }
+.title { font-size: var(--fs-md); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-line); }
+.list { display: grid; gap: var(--space-2); font-size: var(--fs-sm); }
+.list a { color: var(--color-ink-muted); text-decoration: none; }
+.list a:hover { color: var(--color-primary); text-decoration: underline; }

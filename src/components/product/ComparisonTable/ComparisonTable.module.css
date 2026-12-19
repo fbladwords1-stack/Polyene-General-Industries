@@ -1,0 +1,9 @@
+.scroller { overflow-x: auto; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); }
+.table { font-size: var(--fs-sm); min-width: 44rem; }
+.table th, .table td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+.table thead th { font-weight: var(--fw-medium); color: var(--color-ink-muted); font-size: var(--fs-xs); font-family: var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; background: var(--color-paper); }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table tbody th { font-weight: var(--fw-medium); }
+.table tbody th a { text-decoration: none; }
+.table tbody th a:hover { color: var(--color-primary); text-decoration: underline; }
+.table td { color: var(--color-ink-muted); }

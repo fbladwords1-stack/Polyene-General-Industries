@@ -1,0 +1,14 @@
+/* Manufact "Get in touch" band: photo under a flat rgba(21,21,21,0.85) layer, 200px padding,
+   dark tag with a gradient square, 58px heading, 18px text. */
+.section { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(6rem, 3rem + 9vw, 12.5rem); background: #151515; color: #fff; }
+.bgImage { z-index: -2; object-fit: cover; }
+.shade { position: absolute; inset: 0; z-index: -1; background: rgb(21 21 21 / 0.85); }
+.inner { display: grid; justify-items: center; gap: 2.5rem; }
+.head { display: grid; justify-items: center; gap: 1.5rem; max-width: 47.5rem; text-align: center; }
+.chip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-lg); background: #151515; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.2; color: #fff; }
+.square { width: 0.4375rem; height: 0.4375rem; background: linear-gradient(46deg, #c8370b 0%, #f66234 100%); }
+.title { font-family: var(--font-display); font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.625rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; color: #fff; }
+.accent { color: var(--color-accent); }
+.text { max-width: 36rem; font-family: var(--font-ui); font-size: 1.125rem; font-weight: 500; line-height: 1.2; color: rgb(255 255 255 / 0.75); }
+.form { width: min(100%, 47.5rem); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }

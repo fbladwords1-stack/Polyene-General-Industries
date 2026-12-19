@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ProductDetail } from "@/components/product/ProductDetail";
+import { ProductGrid } from "@/components/product/ProductGrid";
+import { CtaBanner } from "@/components/sections/CtaBanner";
+import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getIndustries, getProduct, getProductLine, getProducts, getRelatedProducts } from "@/lib/cms/fetchers";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { productSchema } from "@/lib/seo/schema";
+import { formatINR } from "@/lib/utils";
+
+type Params = Promise<{ line: string; product: string }>;
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ line: p.line, product: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { line, product: slug } = await params;
+  const product = await getProduct(line, slug);
+  if (!product) return {};
+  const price = !product.priceOnRequest && product.priceINR ? ` ${formatINR(product.priceINR)} / ${product.priceUnit ?? "piece"}.` : "";
+  return buildMetadata({
+    title: product.seo?.title ?? product.name,
+    description: product.seo?.description ?? `${product.shortDescription}${price} Made by Polyene, Chennai.`,
+    path: `/products/${line}/${slug}/`,
+    ogImage: product.seo?.ogImage ?? product.images[0]?.src,
+  });
+}
+
+export default async function ProductPage({ params }: { params: Params }) {
+  const { line: lineSlug, product: slug } = await params;
+  const [product, line, allIndustries] = await Promise.all([getProduct(lineSlug, slug), getProductLine(lineSlug), getIndustries()]);
+  if (!product || !line) notFound();
+  const related = await getRelatedProducts(product);
+  const industries = allIndustries.filter((i) => product.industries.includes(i.slug));
+  const path = `/products/${line.slug}/${product.slug}/`;
+
+  return (
+    <>
+      <ProductDetail
+        product={product}
+        line={line}
+        industries={industries}
+        crumbs={[
+          { name: "Products", href: "/products/" },
+          { name: line.name, href: `/products/${line.slug}/` },
+          { name: product.name, href: path },
+        ]}
+      />
+      {related.length > 0 && (
+        <Section
+          kicker={line.name}
+          title="Related products"
+          action={<Button href={`/products/${line.slug}/`} variant="secondary" arrow>All {line.name.toLowerCase()}</Button>}
+        >
+          <ProductGrid products={related} />
+        </Section>
+      )}
+      <CtaBanner product={product.name} />
+      <JsonLd data={productSchema(product, line.name, path)} />
+    </>
+  );
+}

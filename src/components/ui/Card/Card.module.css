@@ -1,0 +1,24 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 100%;
+}
+.media { aspect-ratio: 4 / 3; background: var(--color-tint); overflow: hidden; }
+.body { display: grid; gap: var(--space-2); padding: var(--space-5); align-content: start; flex: 1; }
+.eyebrow { font-size: var(--fs-xs); color: var(--color-ink-muted); }
+.title { font-size: var(--fs-md); }
+.link { text-decoration: none; }
+.link::after { content: ""; position: absolute; inset: 0; }
+.link:focus-visible { outline: none; }
+.linked:has(.link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.text { color: var(--color-ink-muted); font-size: var(--fs-sm); }
+.footer { margin-top: auto; padding-top: var(--space-3); }
+@media (--hover) {
+  .linked { transition: border-color var(--dur-fast) var(--ease-out); }
+  .linked:hover { border-color: var(--color-tint-strong); }
+}

@@ -1,0 +1,19 @@
+.field { display: grid; gap: var(--space-2); align-content: start; }
+@media (--md) { .wide { grid-column: 1 / -1; } }
+.label { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+.control {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--fs-base);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+textarea.control { resize: vertical; min-height: 8rem; }
+.control:hover { border-color: var(--color-tint-strong); }
+.control:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: transparent; }
+.control[aria-invalid="true"] { border-color: var(--color-error); }
+.hint { font-size: var(--fs-xs); color: var(--color-ink-muted); }
+.error { font-size: var(--fs-xs); color: var(--color-error); }

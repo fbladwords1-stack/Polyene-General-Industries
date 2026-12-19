@@ -1,0 +1,8 @@
+/* Shared breakpoints. Available in every CSS Module via postcss-custom-media.
+   Mobile first: write base styles for small screens, then widen. */
+@custom-media --sm (min-width: 40em);   /* 640px */
+@custom-media --md (min-width: 48em);   /* 768px */
+@custom-media --lg (min-width: 64em);   /* 1024px */
+@custom-media --xl (min-width: 80em);   /* 1280px */
+@custom-media --motion-ok (prefers-reduced-motion: no-preference);
+@custom-media --hover (hover: hover) and (pointer: fine);

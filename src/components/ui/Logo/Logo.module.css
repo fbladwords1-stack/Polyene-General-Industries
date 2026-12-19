@@ -1,0 +1,8 @@
+.logo { display: inline-flex; align-items: center; gap: 0.625rem; color: var(--logo-ink, var(--color-ink)); }
+.mark { width: auto; height: 2.75rem; flex: none; }
+.word { display: grid; gap: 1px; line-height: 1.1; }
+.name { font-family: var(--font-display); font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.legal { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; opacity: 0.7; white-space: nowrap; }
+.light { color: #fff; }
+@media (max-width: 23.99em) { .legal { display: none; } .name { font-size: 0.9rem; } }
+@media (min-width: 64em) and (max-width: 84.99em) { .name { font-size: 0.875rem; } .legal { font-size: 0.6875rem; } .mark { height: 2.5rem; } }

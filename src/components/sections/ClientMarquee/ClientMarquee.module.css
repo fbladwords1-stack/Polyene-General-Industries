@@ -1,0 +1,18 @@
+.section { padding-top: var(--section-gap); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-5); }
+.sub { max-width: 24rem; font-family: var(--font-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--color-ink-muted); }
+.wrap { overflow: hidden; margin-top: var(--space-8); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.track { display: flex; gap: var(--space-3); width: max-content; }
+@media (prefers-reduced-motion: no-preference) {
+  .track { animation: var(--kf-marquee) 40s linear infinite; }
+  .wrap:hover .track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .track { flex-wrap: wrap; width: auto; justify-content: center; } .track > [aria-hidden] { display: none; } }
+.tile { display: grid; place-items: center; width: 13rem; height: 6.5rem; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-tint); }
+.name { font-family: var(--font-display); font-size: var(--fs-base); font-weight: var(--fw-semibold); text-align: center; line-height: 1.2; color: var(--color-ink); }
+.logo { max-width: 100%; max-height: 3rem; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
+.tile:hover .logo { filter: none; opacity: 1; }
+.talk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+.talkText { display: grid; gap: var(--space-1); }
+.talkTitle { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--color-ink); }
+.talkSub { font-family: var(--font-ui); font-weight: var(--fw-medium); color: var(--color-ink-muted); }

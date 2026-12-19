@@ -1,0 +1,54 @@
+/* Solid button; with `arrow` a square chip sits inside on the right (Manufact style). */
+.button {
+  --btn-bg: var(--color-primary);
+  --btn-bg-hover: #000;
+  --btn-fg: #fff;
+  --btn-chip: var(--color-cta);
+  --btn-chip-fg: #fff;
+  --btn-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3.25rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--btn-border);
+  border-radius: 4px 4px 14px 4px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-ui);
+  font-weight: var(--fw-medium);
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.withArrow { padding: 6px 6px 6px 18px; }
+.label { display: inline-flex; align-items: center; }
+.arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 4px 4px 8px 4px;
+  background: var(--btn-chip);
+  color: var(--btn-chip-fg);
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.arrow svg { transition: transform var(--dur-fast) var(--ease-out); }
+.sm { min-height: 2.75rem; font-size: var(--fs-sm); }
+.sm .arrow { width: 2rem; height: 2rem; }
+.lg { min-height: 3.5rem; }
+
+.secondary { --btn-bg: transparent; --btn-bg-hover: var(--color-primary); --btn-fg: var(--color-ink); --btn-border: rgb(21 21 21 / 0.2); }
+.cta { --btn-bg: var(--color-cta); --btn-bg-hover: var(--color-cta-hover); --btn-chip: var(--color-primary); }
+.light { --btn-bg: #fff; --btn-bg-hover: var(--color-tint); --btn-fg: var(--color-ink); }
+.ghost { --btn-bg: rgb(255 255 255 / 0.08); --btn-bg-hover: rgb(255 255 255 / 0.18); --btn-border: rgb(255 255 255 / 0.3); }
+
+@media (--hover) {
+  .button:hover { background: var(--btn-bg-hover); }
+  .secondary:hover { color: #fff; border-color: var(--color-primary); }
+  .button:hover .arrow svg { transform: translateX(3px); }
+}
+.button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
