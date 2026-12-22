@@ -8,7 +8,7 @@
   border-radius: 2px;
 }
 .track { background: var(--color-line); }
-.line { background: var(--color-primary); transform-origin: top; }
+.line { background: var(--color-primary); transform-origin: top; transform: scaleY(var(--p, 0)); }
 @media (--lg) {
   .track, .line { left: 50%; translate: -1px 0; }
 }
@@ -61,8 +61,4 @@
 .media svg { width: auto; height: 60%; }
 .media img { width: 100%; height: 100%; object-fit: cover; }
 
-@media (--motion-ok) {
-  .item .card, .item .media { opacity: 0; transform: translate3d(0, var(--reveal-distance), 0); }
-  .visible .card { animation: var(--kf-fade-up) var(--dur-slow) var(--ease-out) both; }
-  .visible .media { animation: var(--kf-fade-up) var(--dur-slow) var(--ease-out) 120ms both; }
-}
+/* Card and photo reveals come from MotionEngine (data-fx). */

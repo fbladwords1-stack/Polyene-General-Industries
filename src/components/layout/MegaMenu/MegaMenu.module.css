@@ -1,129 +1,149 @@
-/* Static root: the panel positions against the sticky header so it can span its width. */
+/* Static root: the panel positions against the fixed header so it can span the full width. */
 .root { position: static; }
 .trigger { gap: var(--space-2); border: 0; background: none; cursor: pointer; }
 .chev { transition: transform var(--dur-fast) var(--ease-out); }
 .chevOpen { transform: rotate(180deg); }
 
+/* Full-width soft paper-glass band (blurred page behind) with a soft orange glow, content in the header's inner width. */
 .panel {
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translate(-50%, 0);
-  width: min(78rem, calc(100vw - var(--space-4)));
-  display: grid;
-  grid-template-columns: 21rem 1fr;
-  gap: var(--space-6);
-  padding: var(--space-4);
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-overlay);
-}
-/* Closed: invisible and inert. Opening fades in and slides down 8px; closing reverses. */
-.panel { visibility: hidden; opacity: 0; transform: translate(-50%, -8px); transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s; }
-.open { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
-@media (prefers-reduced-motion: reduce) { .panel { transform: translate(-50%, 0); transition: opacity 0.12s linear, visibility 0s linear 0.12s; } }
-
-/* Warm off-white panel with a soft orange glow; dark text. */
-.panel { background: #fbf8f4 radial-gradient(50rem 20rem at 100% 100%, rgb(200 55 11 / 0.10), transparent 70%); border-color: #ece4db; }
-.panel .link:hover, .panel .link:focus-visible, .panel .link[aria-current="page"] { background: #f3ece4; }
-.panel .head { border-bottom-color: #ece4db; }
-.panel .link:hover .go, .panel .link:focus-visible .go { background: var(--color-cta); border-color: var(--color-cta); color: #fff; }
-
-/* Feature photo card */
-.feature {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: end;
-  min-height: 22rem;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--color-dark);
-  color: #fff;
-  text-decoration: none;
-}
-.featureImage { object-fit: cover; z-index: -2; transition: transform var(--dur-slow) var(--ease-out); }
-.featureShade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(14 14 14 / 0.05) 20%, rgb(14 14 14 / 0.88) 100%); }
-.featureBody { display: grid; gap: var(--space-2); padding: var(--space-5); }
-.featureTitle { font-size: var(--fs-lg); font-weight: var(--fw-semibold); line-height: 1.15; }
-.featureText { font-size: var(--fs-sm); color: rgb(255 255 255 / 0.82); line-height: 1.5; }
-.featureCta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  justify-self: start;
-  margin-top: var(--space-2);
-  padding: 0.6rem 0.9rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-cta);
-  color: var(--color-cta-contrast);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-}
-.featureArrow { transition: transform var(--dur-base) var(--ease-out); }
-
-/* Link grid */
-.main { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-2) var(--space-2) var(--space-2) 0; }
-.head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-4);
-  padding-bottom: var(--space-3);
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
+  background:
+    radial-gradient(40rem 20rem at 100% 0%, rgb(243 201 183 / 0.28), transparent 70%),
+    linear-gradient(rgb(246 246 246 / 0.96), rgb(246 246 246 / 0.82) 5rem);
+  backdrop-filter: blur(28px);
+  color: var(--color-ink);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
 }
-.intro { font-size: var(--fs-sm); color: var(--color-ink-muted); }
-.all { flex: none; text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-primary); text-decoration: none; }
-.all:hover { text-decoration: underline; }
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
-.gridDense { grid-template-columns: repeat(3, 1fr); }
+.open { visibility: visible; opacity: 1; transition-delay: 0s; }
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: clamp(2rem, 1rem + 2.5vw, 3.5rem);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 1rem + 2vw, 2.75rem) var(--container-pad);
+  transform: translate3d(0, -8px, 0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.open .inner { transform: none; }
+@media (prefers-reduced-motion: reduce) { .inner { transform: none; transition: none; } }
+
+/* Links */
+.main { display: grid; align-content: start; gap: var(--space-5); }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid rgb(21 21 21 / 0.1); }
+.intro { font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 500; color: var(--color-ink-muted); }
+.all { display: inline-flex; flex: none; align-items: center; gap: 0.4rem; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; color: var(--color-ink); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.allArrow { transition: transform var(--dur-base) var(--ease-out); }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; }
+.gridDense { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 .link {
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  gap: var(--space-3);
+  gap: 1rem;
   align-items: center;
-  padding: var(--space-2);
-  border-radius: var(--radius-md);
+  padding: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
   text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.link:hover, .link:focus-visible, .link[aria-current="page"] { background: var(--color-tint); }
-.thumb {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--color-tint);
-}
+.thumb { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-md); background: #ececec; }
 .thumbImage { object-fit: cover; transition: transform var(--dur-base) var(--ease-out); }
-.text { display: grid; gap: 2px; min-width: 0; }
-.name { display: flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-ink); }
-.go {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-line);
-  color: var(--color-primary);
-  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-.link:hover .go, .link:focus-visible .go { transform: translateX(3px); background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-.all { display: inline-flex; align-items: center; gap: 0.35rem; }
-.allArrow { transition: transform var(--dur-base) var(--ease-out); }
-.all:hover .allArrow { transform: translateX(3px); }
-.desc { font-size: var(--fs-xs); color: var(--color-ink-muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.text { display: grid; gap: 0.25rem; min-width: 0; }
+.name { font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600; line-height: 1.25; color: var(--color-ink); transition: color var(--dur-fast) var(--ease-out); }
+.desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 500; line-height: 1.45; color: var(--color-ink-muted); }
+.go { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border: 1px solid rgb(21 21 21 / 0.16); border-radius: var(--radius-md); color: var(--color-ink); opacity: 0.6; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.link[aria-current="page"] { background: #fff; border-color: var(--color-line); }
+.link:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 2px; }
+
+/* Feature photo card */
+.feature { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 20rem; overflow: hidden; border-radius: var(--radius-lg); background: #000; color: #fff; text-decoration: none; }
+.featureImage { z-index: -2; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.featureShade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(14 14 14 / 0.05) 25%, rgb(14 14 14 / 0.9) 100%); }
+.featureBody { display: grid; gap: var(--space-2); padding: var(--space-5); }
+.featureTitle { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.featureText { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.5; color: rgb(255 255 255 / 0.8); }
+.featureCta { display: inline-flex; align-items: center; justify-self: start; gap: var(--space-2); margin-top: var(--space-3); padding: 0.65rem 0.95rem; border-radius: 4px 4px 14px; background: var(--color-cta); color: #fff; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.featureArrow { transition: transform var(--dur-base) var(--ease-out); }
+.feature:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 3px; }
 
 @media (--hover) {
-  .feature:hover .featureImage { transform: scale(1.04); }
-  .feature:hover .featureArrow { transform: translateX(4px); }
+  .link:hover { background: #fff; border-color: var(--color-line); }
+  .link:hover .name { color: var(--color-cta); }
   .link:hover .thumbImage { transform: scale(1.06); }
-  .panel .link:hover .name { color: var(--color-accent); }
+  .link:hover .go { opacity: 1; transform: translateX(2px); background: var(--color-cta); border-color: var(--color-cta); color: #fff; }
+  .all:hover { color: var(--color-cta); }
+  .all:hover .allArrow { transform: translateX(3px); }
+  .feature:hover .featureImage { transform: scale(1.04); }
+  .feature:hover .featureCta { background: #fff; color: var(--color-ink); }
+  .feature:hover .featureArrow { transform: translateX(4px); }
 }
-/* Nine items (About): same card style in three columns, slightly smaller thumb so names fit beside the arrow. */
-.gridDense .link { grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: var(--space-2); }
+
+/* Nine items (About): three columns, square thumbs, one-line descriptions. */
+.gridDense .link { grid-template-columns: 3.75rem minmax(0, 1fr) auto; gap: 0.875rem; }
 .gridDense .thumb { aspect-ratio: 1; }
-.gridDense .name { font-size: 0.8125rem; line-height: 1.25; }
 .gridDense .desc { -webkit-line-clamp: 1; }
-.gridDense .go { width: 1.5rem; height: 1.5rem; }
+
+/* Narrower desktops: drop the photo card so the links keep their room. */
+@media (max-width: 75em) {
+  .inner { grid-template-columns: 1fr; }
+  .feature { display: none; }
+}
+
+/* Dense grid: no arrow box, so names sit on one line and descriptions have room. */
+.gridDense { gap: 0.5rem 1rem; }
+.gridDense .link { grid-template-columns: 3.5rem minmax(0, 1fr); }
+.gridDense .go { display: none; }
+.gridDense .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Pointer: two thin orange chevrons stacked top to bottom on the panel's top edge,
+   under the hovered nav item (MainNav sets --notch-x). They cascade in on open and glide between items. */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--notch-x, 50%) - 7px);
+  width: 14px;
+  height: 8px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'><path d='M1 1l6 6 6-6' fill='none' stroke='%23c8370b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / contain;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s var(--ease-out);
+}
+.panel::before { top: -9px; }
+.panel::after { top: -2px; }
+.open::before { opacity: 0.45; transform: none; }
+.open::before { transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s var(--ease-out); }
+.open::after { opacity: 1; transform: none; transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.09s, opacity 0.24s var(--ease-out) 0.09s; }
+@media (prefers-reduced-motion: reduce) { .panel::before, .panel::after { transition: none; transform: none; } }
+
+/* Bright panel: near-solid white so the page behind (dark hero, photos) can no longer grey it out.
+   A soft warm glow top right; hover and current rows step to paper grey so they still show on white. */
+.panel.panel {
+  background:
+    radial-gradient(36rem 18rem at 100% 0%, rgb(255 228 214 / 0.55), transparent 70%),
+    rgb(255 255 255 / 0.97);
+  backdrop-filter: blur(20px);
+}
+.link[aria-current="page"] { background: var(--color-paper, #f6f6f6); }
+.thumb { background: #f1f1f1; }
+.go { opacity: 0.75; }
+@media (--hover) {
+  .link:hover { background: var(--color-paper, #f6f6f6); }
+}
+
+/* Dense menus (About Us, 12 links) keep their arrow chips too; long names wrap instead of being cut. */
+.gridDense .link { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+.gridDense .go { display: grid; width: 1.625rem; height: 1.625rem; }
+.gridDense .name { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }

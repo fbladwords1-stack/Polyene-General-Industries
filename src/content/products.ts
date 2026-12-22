@@ -1,5 +1,6 @@
 import type { Product, ProductLine } from "@/types";
-import { lineImages, productImages } from "@/content/images";
+import { catalogueImage, lineCoverSlug, lineImages, productImages } from "@/content/images";
+import { applyExtras, extraProducts } from "@/content/productDetails";
 
 /**
  * Sample catalogue taken from polychuteindia.com (December 2026) and the
@@ -472,7 +473,7 @@ export const products: Product[] = [
     specs: {
       material: "HDPE",
       colour: "Green",
-      extra: [{ label: "Suited to", value: "Low-rise buildings, 20 m to 60 m" }],
+      extra: [{ label: "Suited to", value: "Low-rise buildings" }],
     },
     priceINR: 9500,
     priceUnit: "metre",
@@ -598,10 +599,23 @@ export const capacityBands = [
   { id: "100-plus", label: "100 L and above", test: (l: number) => l >= 100 },
 ];
 
-// Attach placeholder photos (see src/content/images.ts).
-for (const line of productLines) line.image = lineImages[line.slug];
+// Add products missing from the first pass, each after the last one in its line.
+for (const e of extraProducts) {
+  const lastIdx = products.map((p) => p.line).lastIndexOf(e.line);
+  products.splice(lastIdx + 1, 0, { ...base, ...e, pdOption: false });
+}
+// Merge the full details from the client's current site.
+for (let i = 0; i < products.length; i++) products[i] = applyExtras(products[i]);
+
+// Attach photos: the client's catalogue photo where there is one, otherwise a placeholder (see src/content/images.ts).
 const seen: Record<string, number> = {};
 for (const p of products) {
   const i = (seen[p.line] = (seen[p.line] ?? -1) + 1);
-  if (!p.images.length) p.images = productImages(p.line, i).map((img) => ({ ...img, alt: `${p.name}: placeholder photo. ${img.alt}` }));
+  const own = catalogueImage(p.slug, p.name);
+  if (own) p.images = [own];
+  else if (!p.images.length) p.images = productImages(p.line, i).map((img) => ({ ...img, alt: `${p.name}: placeholder photo. ${img.alt}` }));
+}
+for (const line of productLines) {
+  const cover = products.find((p) => p.slug === lineCoverSlug[line.slug]);
+  line.image = cover ? { ...cover.images[0], alt: `${line.name}: ${cover.name}, product photo` } : lineImages[line.slug];
 }

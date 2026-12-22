@@ -1,13 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import type { ImageAsset } from "@/types";
 import styles from "./Hero.module.css";
 
 /** Full-screen background video (photo as poster and LCP, shown alone with reduced motion) with one statement. The photo and H1 paint on first load (LCP). */
-export function HeroSlider({ image, video, heading, eyebrow, text, cta, href, secondary }: {
+export function HeroSlider({ image, video, heading, eyebrow, text, cta, href }: {
   image: ImageAsset; video?: string; heading: string; eyebrow: string; text: string; cta: string; href: string;
-  secondary?: { label: string; href: string };
 }) {
   return (
     <div className={styles.slider}>
@@ -20,16 +18,17 @@ export function HeroSlider({ image, video, heading, eyebrow, text, cta, href, se
         )}
       </div>
       <div className={styles.shade} aria-hidden="true" />
+      {/* Same text block as the About banner: large title, then a ruled row with the label,
+          a thin vertical line, and the intro with the buttons. */}
       <div className={styles.content}>
-        <div className={styles.message}>
-          <h1 id="hero-title" className={styles.statement}>{heading}</h1>
-          <p className={styles.lead}>{text}</p>
-          <div className={styles.actions}>
-            <Link href={href} className={styles.more}>
-              {cta}
-              <span className={styles.moreArrow} aria-hidden="true"><ArrowRight size={18} /></span>
-            </Link>
-            {secondary && <Link href={secondary.href} className={styles.ghost}>{secondary.label}</Link>}
+        <h1 id="hero-title" className={styles.statement}>{heading}</h1>
+        <div className={styles.row}>
+          <p className={styles.kicker}>{eyebrow}</p>
+          <div className={styles.rowBody}>
+            <p className={styles.lead}>{text}</p>
+            <div className={styles.actions}>
+              <Button href={href} variant="ghost" arrow>{cta}</Button>
+            </div>
           </div>
         </div>
       </div>

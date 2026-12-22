@@ -53,3 +53,20 @@
 @media (--hover) {
   .card:hover .image { transform: scale(1.03); }
 }
+
+/* Hover that feels alive: a slight warm tint, a small lift, the arrow turns orange and
+   moves, and the number warms up. */
+.card { overflow: hidden; transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), transform 0.45s var(--ease-out); }
+.num, .title { transition: color 0.3s var(--ease-out); }
+.arrow { transition: transform 0.45s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+@media (--hover) {
+  .card:hover { background: #fdf3ee; border-color: rgb(200 55 11 / 0.25); transform: translate3d(0, -4px, 0); }
+  .card:hover .num { color: var(--color-accent); }
+  .card:hover .arrow { background: var(--color-cta); color: #fff; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+
+/* Small photo at the top of the card (Other industries). */
+.thumb { position: relative; width: 4.5rem; height: 3.5rem; margin-bottom: var(--space-2); border-radius: var(--radius-md); overflow: hidden; background: var(--color-tint); }
+.thumbImg { object-fit: cover; transition: transform 0.6s var(--ease-out); }
+@media (--hover) { .card:hover .thumbImg { transform: scale(1.08); } }

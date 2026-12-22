@@ -41,13 +41,13 @@ export function Button(props: LinkProps | NativeProps) {
     const { href, external } = props as LinkProps;
     if (external) {
       return (
-        <a className={classes} href={href} target="_blank" rel="noopener noreferrer">
+        <a className={classes} data-press="" href={href} target="_blank" rel="noopener noreferrer">
           {content}
         </a>
       );
     }
     return (
-      <Link className={classes} href={href}>
+      <Link className={classes} data-press="" href={href}>
         {content}
       </Link>
     );
@@ -56,7 +56,7 @@ export function Button(props: LinkProps | NativeProps) {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { variant: _v, arrow: _a, size: _s, className: _c, children: _ch, ...rest } = props as NativeProps;
   return (
-    <button className={classes} type={rest.type ?? "button"} {...rest}>
+    <button className={classes} data-press="" type={rest.type ?? "button"} {...rest}>
       {content}
     </button>
   );

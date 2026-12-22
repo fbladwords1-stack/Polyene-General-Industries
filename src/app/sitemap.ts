@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [entry("/capabilities/", 0.5), ...capabilities.map((c) => entry(`/capabilities/${c.slug}/`, 0.5))]
       : []),
     entry("/about/", 0.8),
+    ...about.map((a) => entry(`/about/${a.slug}/`, 0.6)),
     entry("/resources/", 0.6),
     ...resources.map((r) => entry(`/resources/${r.slug}/`, 0.6)),
     entry("/resources/news-events/", 0.6),

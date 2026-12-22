@@ -8,6 +8,9 @@ import { SkipLink } from "@/components/layout/SkipLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteSettings } from "@/lib/cms/fetchers";
 import { organizationSchema } from "@/lib/seo/schema";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { HashScroll } from "@/components/ui/HashScroll";
+import { MotionEngine } from "@/components/ui/MotionEngine";
 import { SITE_URL } from "@/lib/constants";
 
 const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-geist", weight: ["400", "500", "600"] });
@@ -49,6 +52,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <SmoothScroll />
+        <HashScroll />
+        <MotionEngine />
         <JsonLd data={organizationSchema(settings)} />
         {GA_ID && (
           <>

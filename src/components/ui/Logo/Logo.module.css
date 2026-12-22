@@ -6,3 +6,4 @@
 .light { color: #fff; }
 @media (max-width: 23.99em) { .legal { display: none; } .name { font-size: 0.9rem; } }
 @media (min-width: 64em) and (max-width: 84.99em) { .name { font-size: 0.875rem; } .legal { font-size: 0.6875rem; } .mark { height: 2.5rem; } }
+@media (min-width: 64em) and (max-width: 71.99em) { .name { font-size: 0.8125rem; } .legal { font-size: 0.625rem; } .mark { height: 2.25rem; } }

@@ -14,7 +14,7 @@
 .cardTop { display: grid; gap: var(--space-3); max-width: 28rem; }
 .title { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.6rem); font-weight: var(--fw-semibold); line-height: 1.15; color: #fff; }
 .text { font-family: var(--font-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--color-dark-muted); }
-.cardBottom { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); }
+.cardBottom { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
 .stat { font-family: var(--font-display); font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); font-weight: var(--fw-semibold); line-height: 1; letter-spacing: -0.03em; }
 .label { margin-top: var(--space-2); font-family: var(--font-ui); font-weight: var(--fw-medium); color: var(--color-dark-muted); }
 .photo { position: relative; min-height: 18rem; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-tint); }

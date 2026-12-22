@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { LinkGrid } from "@/components/sections/LinkGrid";
-import { NewsList } from "@/components/sections/NewsList";
+import { NewsStories } from "@/components/sections/NewsList";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { getNews } from "@/lib/cms/fetchers";
@@ -30,13 +30,13 @@ export default async function ResourcesPage() {
       <Section spacing="flush">
         <LinkGrid items={resourcesNav.map((r) => ({ ...r, description: descriptions[r.href] }))} />
       </Section>
-      <Section
-        kicker="News & events"
+      <NewsStories
+        items={news.slice(0, 3)}
         title="Latest from Polyene"
-        action={<Button href="/resources/news-events/" variant="secondary" arrow>All news</Button>}
-      >
-        <NewsList items={news.slice(0, 3)} />
-      </Section>
+        text="Exhibitions, the Polyene Endowment Lecture and training programmes."
+        filters={false}
+        action={<Button href="/resources/news-events/" variant="secondary" arrow>All news and events</Button>}
+      />
     </>
   );
 }

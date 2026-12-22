@@ -88,11 +88,15 @@
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Pactum's reveal spring (damping 0.8): in place at 0.7s, 1.5% overshoot, settled at 1.5s. */
+  --ease-spring: linear(0, 0.0215, 0.0762, 0.1522, 0.2401, 0.3327, 0.4249, 0.5131, 0.5949, 0.6689, 0.7344, 0.7912, 0.8397, 0.8803, 0.9137, 0.9407, 0.9621, 0.9787, 0.9912, 1.0004, 1.0069, 1.0111, 1.0137, 1.0149, 1.0152, 1.0147, 1.0138, 1.0126, 1.0113, 1.0099, 1.0085, 1.0072, 1.0059, 1.0048, 1.0039, 1.003, 1.0023, 1.0017, 1.0012, 1.0008, 1);
+  --dur-spring: 1.5s;
+  --reveal-shift: 30px;
   --dur-fast: 200ms;
   --dur-base: 500ms;
   --dur-slow: 700ms;
   --stagger: 70ms;
-  --reveal-distance: 24px;
+  --reveal-distance: 24px; /* Pactum headings rise 24px, blocks 30px */
 
   /* Keyframe names. CSS Modules rename literal animation names, so modules
      reference the shared keyframes below through these variables. */
@@ -138,3 +142,6 @@
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(-50%, 0, 0); }
 }
+
+/* Browsers without linear() fall back to the plain ease-out curve. */
+@supports not (transition-timing-function: linear(0, 1)) { :root { --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); } }

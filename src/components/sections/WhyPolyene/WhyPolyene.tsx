@@ -1,35 +1,52 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
 import { sectionImages } from "@/content/images";
 import styles from "./WhyPolyene.module.css";
 
 const reasons = [
-  { title: "Moulded in one piece", text: "Hollow products with no welded seams to fail." },
-  { title: "Tested in-house", text: "Leak, drop, stacking and wall-thickness checks at every stage." },
-  { title: "Prices and MOQ in the open", text: "List prices and minimum orders on every product page." },
-  { title: "Systems that move with you", text: "Polychute and Polyfloat are reused from one site to the next." },
+  { title: "Moulded in one piece", text: "Hollow products blow-moulded whole, with no welded seams to fail." },
+  { title: "Tested in our own lab", text: "Leak, drop, stacking and wall-thickness checks before anything leaves the plant." },
+  { title: "One maker, a wide range", text: "From 0.5 L cans to 260 L barrels, sharps collectors, chutes and floating docks." },
+  { title: "Systems that move with you", text: "Polychute and Polyfloat are taken apart and reused from one site to the next." },
 ];
 
-/** Full-width photo with a dark glass card and a checklist (Manufact "count on" section). */
+/**
+ * Why Polyene (layout after Pactum's "challenges" block): wide photo, an orange card overlapping
+ * its lower right corner and ending in a dark action bar, numbered reasons under the photo.
+ */
 export function WhyPolyene() {
   return (
     <section className={styles.section} aria-labelledby="why-title">
-      <Image src={sectionImages.why.src} alt="" fill sizes="100vw" className={styles.bg} />
-      <div className={styles.inner}>
-        <div className={styles.card}>
-          <p className={styles.chip}><span className={styles.square} aria-hidden="true" />Why Polyene</p>
-          <h2 id="why-title" className={styles.title}>Products you can <span className="accent-word">count on</span></h2>
-          <ul className={styles.list} role="list">
-            {reasons.map((r) => (
-              <li key={r.title} className={styles.item}>
-                <Check size={18} strokeWidth={2.5} className={styles.tick} aria-hidden="true" />
-                <span><strong className={styles.itemTitle}>{r.title}.</strong> {r.text}</span>
-              </li>
-            ))}
-          </ul>
-          <Button href="/about/" variant="cta" arrow>About the company</Button>
+      <div className={styles.wrap}>
+        <div className={styles.photo}>
+          <Image src={sectionImages.why.src} alt="" fill sizes="(min-width: 64em) 90vw, 100vw" className={styles.img} />
         </div>
+
+        <div className={styles.card}>
+          <div className={styles.cardBody}>
+            <p className={styles.kicker}><span className={styles.square} aria-hidden="true" />Why Polyene</p>
+            <h2 id="why-title" className={styles.title}>Products you can count on</h2>
+            <p className={styles.intro}>Blow-moulded in our own plant in Guindy, Chennai, since 1958, and tested in our own lab.</p>
+          </div>
+          <Link href="/about/" className={styles.bar}>
+            About the company
+            <span className={styles.chip} aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </Link>
+        </div>
+
+        <ol className={styles.reasons} role="list" data-stagger="">
+          {reasons.map((r, i) => (
+            <li key={r.title} className={styles.reason}>
+              <span className={styles.num} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className={styles.reasonTitle}>{r.title}</h3>
+              <p className={styles.reasonText}>{r.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

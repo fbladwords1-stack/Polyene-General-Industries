@@ -37,6 +37,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   const [product, line, allIndustries] = await Promise.all([getProduct(lineSlug, slug), getProductLine(lineSlug), getIndustries()]);
   if (!product || !line) notFound();
   const related = await getRelatedProducts(product);
+  const siblings = (await getProducts()).filter((p) => p.line === product.line);
   const industries = allIndustries.filter((i) => product.industries.includes(i.slug));
   const path = `/products/${line.slug}/${product.slug}/`;
 
@@ -45,11 +46,11 @@ export default async function ProductPage({ params }: { params: Params }) {
       <ProductDetail
         product={product}
         line={line}
-        industries={industries}
+        siblings={siblings}
+        industries={allIndustries.filter((i) => siblings.some((s) => s.industries.includes(i.slug)))}
         crumbs={[
           { name: "Products", href: "/products/" },
           { name: line.name, href: `/products/${line.slug}/` },
-          { name: product.name, href: path },
         ]}
       />
       {related.length > 0 && (

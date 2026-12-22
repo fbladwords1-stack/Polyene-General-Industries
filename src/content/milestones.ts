@@ -70,13 +70,14 @@ export const awards: Award[] = [
   { year: "2006-07", title: "World Bank Development Marketplace, finalist", description: "Floating arrangement for irrigation pump-sets." },
   { year: "2007", title: "L-RAMP Award for Excellence", description: "Grassroots Innovator category." },
   { year: "2009", title: "Plasticon Awards", description: "Floating platform for open wells, and the Polychute debris system for high-rise buildings. [CLIENT TO CONFIRM]" },
-  { year: "2012", title: "Plasticon Awards", description: "Innovative infrastructure category. [CLIENT TO CONFIRM: Polychute or Polyfloat]" },
+  { year: "2012", title: "Plasticon Awards", description: "Innovation in infrastructure. The current site names both the Polychute debris evacuation system and the Polyfloat floating platform. [CLIENT TO CONFIRM]" },
   { year: "2014", title: "Plasticon Awards, finalist", description: "Innovative machinery and process: the \"Jal Vayu\" blowing method." },
   { year: "2018", title: "Plastic Award", description: "Innovative use of polymer in infrastructure." },
 ];
 
 /** Memberships as listed on the current site. Full names: [CLIENT TO CONFIRM]. */
-export const memberships: string[] = ["AIPMA", "AIEMA", "PLEXCONCIL", "TAPMA", "SICCI"];
+export const memberships: string[] = ["AIPMA", "AIEMA", "PLEXCONCIL", "TAPMA", "SICCI", "IIP"];
+// Also: LEI, EPR, 3R certificate (L&T), IPI certifications and medals. Listed on the Awards & Memberships page.
 
 export const clients: Client[] = [
   { name: "L&T Construction", sector: "Construction", order: 1 },
@@ -86,6 +87,12 @@ export const clients: Client[] = [
   { name: "Madras Medical Mission", sector: "Healthcare", order: 5 },
   { name: "Sankara Nethralaya", sector: "Healthcare", order: 6 },
   { name: "Medical Research Foundation", sector: "Healthcare", order: 7 },
+  { name: "JMC Projects (India)", sector: "Construction", order: 8 },
+  { name: "ACC", sector: "Construction", order: 9 },
+  { name: "URC", sector: "Construction", order: 10 },
+  { name: "PS Group", sector: "Construction", order: 11 },
+  { name: "MECPL", sector: "Construction", order: 12 },
+  { name: "CICON", sector: "Construction", order: 13 },
 ];
 
 for (const m of milestones) m.image = milestoneImages[m.year];

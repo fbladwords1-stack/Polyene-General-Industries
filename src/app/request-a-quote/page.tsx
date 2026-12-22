@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { QuotePanel } from "@/components/sections/QuotePanel";
-import { getProducts } from "@/lib/cms/fetchers";
+import { getProductLines, getProducts } from "@/lib/cms/fetchers";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -11,7 +11,11 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function QuotePage() {
-  const products = await getProducts();
+  const [products, lines] = await Promise.all([getProducts(), getProductLines()]);
+  const lineName = Object.fromEntries(lines.map((l) => [l.slug, l.name]));
+  const productPhotos = Object.fromEntries(
+    products.filter((p) => p.images[0]).map((p) => [p.name, { src: p.images[0].src, line: lineName[p.line] ?? "", cap: p.capacityLitres }]),
+  );
   return (
     <>
       <PageHero
@@ -20,7 +24,7 @@ export default async function QuotePage() {
         intro="Tell us what you need. We reply with prices, MOQ and delivery terms."
         crumbs={[{ name: "Request a Quote", href: "/request-a-quote/" }]}
       />
-      <QuotePanel productOptions={products.map((p) => p.name)} />
+      <QuotePanel productOptions={products.map((p) => p.name)} productPhotos={productPhotos} />
     </>
   );
 }

@@ -1,34 +1,45 @@
-.wrap { display: grid; gap: var(--space-6); }
+.wrap { display: grid; gap: 1.5rem; }
 .bar {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  background: var(--color-tint);
+  gap: 1rem 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  position: relative;
+  z-index: 5;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-}
-.field { display: grid; gap: var(--space-1); font-size: var(--fs-xs); color: var(--color-ink-muted); }
-.field select {
-  min-height: 2.5rem;
-  min-width: 11rem;
-  padding: 0 var(--space-6) 0 var(--space-3);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: var(--fs-sm);
+  background: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
   color: var(--color-ink);
+  cursor: pointer;
 }
-.check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.5rem; font-size: var(--fs-sm); }
-.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-primary); }
+.toggle:hover { border-color: var(--color-ink); }
+.box { position: relative; width: 1rem; height: 1rem; border: 1.5px solid var(--color-ink-muted); border-radius: var(--radius-sm); }
+.toggle[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
+.toggle[aria-pressed="true"] .box { border-color: var(--color-orange); background: var(--color-orange); }
+.toggle[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 0.28rem; top: 0.08rem; width: 0.28rem; height: 0.55rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .reset {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   border: 0;
   background: none;
-  color: var(--color-primary);
-  font-size: var(--fs-sm);
+  color: var(--color-accent);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+  cursor: pointer;
 }
-.count { margin-left: auto; font-size: var(--fs-sm); color: var(--color-ink-muted); align-self: center; }
+.count { margin-left: auto; align-self: center; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 500; color: var(--color-ink-muted); }

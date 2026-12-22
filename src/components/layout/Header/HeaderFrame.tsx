@@ -1,16 +1,20 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * On the home page the header floats over the full-screen hero (transparent,
- * light text) and turns solid once the page scrolls. Elsewhere it is the
- * normal sticky header. Class names come from the server component.
+ * On any page whose hero is marked data-under-nav (home and every photo banner) the
+ * header floats over the photo (transparent, light text) and turns solid once the page
+ * scrolls. Elsewhere it is the normal sticky header. Class names come from the server component.
  */
 export function HeaderFrame({ base, overlay, solid, children }: { base: string; overlay: string; solid: string; children: ReactNode }) {
-  const home = usePathname() === "/";
+  const path = usePathname();
+  const [home, setHome] = useState(path === "/");
   const [scrolled, setScrolled] = useState(false);
+
+  // Re-check after every navigation: does this page start with a photo hero?
+  useLayoutEffect(() => { setHome(Boolean(document.querySelector("[data-under-nav]"))); }, [path]);
 
   useEffect(() => {
     if (!home) return;

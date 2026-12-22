@@ -5,7 +5,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  scroll-padding-top: calc(var(--header-height) + var(--space-6));
 }
 body {
   font-family: var(--font-sans);
@@ -66,3 +66,24 @@ button, .ui { font-family: var(--font-ui); }
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 .accent-word { color: var(--color-accent); }
 :where(.light, [data-tone="dark"]) .accent-word { color: var(--color-accent-soft); }
+
+/* Photos marked data-zoom ease from 1.2x to full size once they scroll into view (Pactum). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-zoom] img { transform: scale(1.2); transition: transform 1.8s var(--ease-out); }
+  [data-zoom][data-in] img { transform: none; }
+}
+
+/* Heading letters (MotionEngine): words never break mid-word; letters move on their own line box. */
+.hf-word { white-space: nowrap; }
+.hf-ch { display: inline-block; }
+
+/* Card arrow swap: the box stays still; on card hover the arrow leaves to the top right
+   and a second one slides in from the bottom left. Parent card must have :hover. */
+.arrow-swap { position: relative; display: grid; width: 18px; height: 18px; overflow: hidden; }
+.arrow-swap > svg { grid-area: 1 / 1; transition: transform 0.45s var(--ease-out); }
+.arrow-swap > svg:last-child { transform: translate(-130%, 130%); }
+@media (hover: hover) and (pointer: fine) {
+  a:hover .arrow-swap > svg:first-child, article:hover .arrow-swap > svg:first-child, li:hover > a .arrow-swap > svg:first-child { transform: translate(130%, -130%); }
+  a:hover .arrow-swap > svg:last-child, article:hover .arrow-swap > svg:last-child, li:hover > a .arrow-swap > svg:last-child { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .arrow-swap > svg { transition: none; } }

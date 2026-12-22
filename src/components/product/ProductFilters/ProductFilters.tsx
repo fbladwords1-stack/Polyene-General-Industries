@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { Select } from "@/components/ui/Select";
 import type { Product } from "@/types";
 import styles from "./ProductFilters.module.css";
 
@@ -43,38 +44,20 @@ export function ProductFilters({ products, capacityOptions, industryOptions }: P
     <div className={styles.wrap}>
       <form className={styles.bar} aria-label="Filter products" onSubmit={(e) => e.preventDefault()}>
         {capacityOptions.length > 1 && (
-          <label className={styles.field}>
-            <span>Capacity</span>
-            <select value={capacity} onChange={(e) => setCapacity(e.target.value)}>
-              <option value="">All capacities</option>
-              {capacityOptions.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
-              ))}
-            </select>
-          </label>
+          <Select label="Capacity" value={capacity} onChange={setCapacity} placeholder="All capacities" options={capacityOptions.map((o) => ({ value: o.id, label: o.label }))} />
         )}
         {industryOptions.length > 1 && (
-          <label className={styles.field}>
-            <span>Industry</span>
-            <select value={industry} onChange={(e) => setIndustry(e.target.value)}>
-              <option value="">All industries</option>
-              {industryOptions.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
-              ))}
-            </select>
-          </label>
+          <Select label="Industry" value={industry} onChange={setIndustry} placeholder="All industries" options={industryOptions.map((o) => ({ value: o.id, label: o.label }))} />
         )}
         {hasFood && (
-          <label className={styles.check}>
-            <input type="checkbox" checked={foodGrade} onChange={(e) => setFoodGrade(e.target.checked)} />
-            Food grade
-          </label>
+          <button type="button" className={styles.toggle} aria-pressed={foodGrade} onClick={() => setFoodGrade((v) => !v)}>
+            <span className={styles.box} aria-hidden="true" />Food grade
+          </button>
         )}
         {hasPd && (
-          <label className={styles.check}>
-            <input type="checkbox" checked={pd} onChange={(e) => setPd(e.target.checked)} />
-            Poly Dispenser option
-          </label>
+          <button type="button" className={styles.toggle} aria-pressed={pd} onClick={() => setPd((v) => !v)}>
+            <span className={styles.box} aria-hidden="true" />Poly Dispenser option
+          </button>
         )}
         {active && (
           <button

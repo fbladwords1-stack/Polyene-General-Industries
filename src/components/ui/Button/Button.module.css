@@ -22,7 +22,7 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 .withArrow { padding: 6px 6px 6px 18px; }
 .label { display: inline-flex; align-items: center; }
@@ -36,7 +36,7 @@
   color: var(--btn-chip-fg);
   transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.arrow svg { transition: transform var(--dur-fast) var(--ease-out); }
+.arrow svg { transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
 .sm { min-height: 2.75rem; font-size: var(--fs-sm); }
 .sm .arrow { width: 2rem; height: 2rem; }
 .lg { min-height: 3.5rem; }
@@ -49,6 +49,6 @@
 @media (--hover) {
   .button:hover { background: var(--btn-bg-hover); }
   .secondary:hover { color: #fff; border-color: var(--color-primary); }
-  .button:hover .arrow svg { transform: translateX(3px); }
+  .button:hover .arrow svg { transform: none; }
 }
 .button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }

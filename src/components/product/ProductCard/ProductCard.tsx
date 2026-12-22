@@ -1,15 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { ProductArt } from "@/components/product/ProductArt";
-import { Badge } from "@/components/ui/Badge";
 import { formatINR } from "@/lib/utils";
 import type { Product } from "@/types";
 import styles from "./ProductCard.module.css";
 
-/**
- * Product card. Same reading order as the home product line cards:
- * photo, meta (capacity and price), name, one line, arrow.
- */
+/** Product card: photo with capacity tag and the arrow sitting in a notch cut from its corner, then code, name, one line and price. */
 export function ProductCard({ product, headingLevel = 3 }: { product: Product; headingLevel?: 2 | 3 }) {
   const Title = `h${headingLevel}` as const;
   const href = `/products/${product.line}/${product.slug}/`;
@@ -23,27 +20,31 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
         ) : (
           <div className={styles.artWrap}><ProductArt kind={product.art} className={styles.art} /></div>
         )}
+        {product.specs.capacity && <span className={styles.capacity}>{product.specs.capacity}</span>}
         {(product.pdOption || product.foodGrade) && (
-          <div className={styles.badges}>
-            {product.pdOption && <Badge tone="primary">PD option</Badge>}
-            {product.foodGrade && <Badge tone="success">Food grade</Badge>}
-          </div>
+          <span className={styles.flags}>
+            {product.pdOption && <span className={styles.flag}>PD option</span>}
+            {product.foodGrade && <span className={styles.flag}>Food grade</span>}
+          </span>
         )}
+        <span className={styles.notch} aria-hidden="true"><span className={styles.arrow} aria-hidden="true"><span className="arrow-swap" aria-hidden="true"><ArrowUpRight size={18} strokeWidth={2} /><ArrowUpRight size={18} strokeWidth={2} /></span></span></span>
       </div>
       <div className={styles.body}>
-        <p className={styles.meta}>
-          {product.specs.capacity && <span className={styles.capacity}>{product.specs.capacity}</span>}
-          <span className={hasPrice ? styles.price : styles.onRequest}>
-            {hasPrice ? <>{formatINR(product.priceINR!)}<span className={styles.unit}> / {product.priceUnit ?? "piece"}</span></> : "Price on request"}
-          </span>
-        </p>
+        {product.productCode && <p className={styles.code}>{product.productCode}</p>}
         <Title className={styles.title}>
           <Link href={href} className={styles.link}>{product.name}</Link>
         </Title>
         <p className={styles.text}>{product.shortDescription}</p>
-        <span className={styles.arrow} aria-hidden="true">
-          <svg viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </span>
+      </div>
+      <div className={styles.foot}>
+        <p className={styles.priceWrap}>
+          {hasPrice ? (
+            <><span className={styles.price}>{formatINR(product.priceINR!)}</span><span className={styles.unit}> / {product.priceUnit ?? "piece"}</span></>
+          ) : (
+            <span className={styles.onRequest}>Price on request</span>
+          )}
+        </p>
+        <span className={styles.view} aria-hidden="true">View details</span>
       </div>
     </article>
   );

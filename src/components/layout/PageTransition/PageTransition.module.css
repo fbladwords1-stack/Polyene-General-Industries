@@ -1,3 +1,0 @@
-@media (--motion-ok) {
-  .fade { animation: var(--kf-fade-in) 400ms var(--ease-out) both; }
-}

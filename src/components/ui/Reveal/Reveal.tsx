@@ -1,32 +1,19 @@
-"use client";
-
 import type { ElementType, ReactNode } from "react";
-import { useInView } from "@/lib/hooks/useInView";
-import { cx } from "@/lib/utils";
-import styles from "./Reveal.module.css";
 
 interface RevealProps {
   children: ReactNode;
   as?: ElementType;
+  /** Kept for older call sites; every reveal now uses the shared rise. */
   variant?: "fade-up" | "mask";
   /** Position in a staggered group (0, 1, 2...). */
   index?: number;
   className?: string;
 }
 
-/** Plays a one-time CSS reveal when the element enters the viewport. */
-export function Reveal({ children, as: Tag = "div", variant = "fade-up", index = 0, className }: RevealProps) {
-  const { ref, inView } = useInView<HTMLElement>();
-  const i = Math.min(Math.max(index, 0), 7);
-  if (variant === "mask") {
-    return (
-      <Tag ref={ref} data-reveal="" className={cx(styles.mask, inView && styles.visible, className)} data-i={i}>
-        <span className={styles.maskInner}>{children}</span>
-      </Tag>
-    );
-  }
+/** Marks a block for the site-wide MotionEngine: it rises and fades in once it scrolls into view. */
+export function Reveal({ children, as: Tag = "div", index = 0, className }: RevealProps) {
   return (
-    <Tag ref={ref} data-reveal="" className={cx(styles.fadeUp, inView && styles.visible, className)} data-i={i}>
+    <Tag data-fx={String(Math.min(Math.max(index, 0), 4))} className={className}>
       {children}
     </Tag>
   );

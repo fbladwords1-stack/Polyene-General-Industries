@@ -60,6 +60,7 @@ export interface Product {
   productCode?: string;
   shortDescription: string;
   useCase: string;
+  highlights?: string[]; // short benefit points from the source site
   images: ImageAsset[];
   art: ArtKind;
   capacityLitres?: number; // for filters and sorting
@@ -124,8 +125,15 @@ export interface NewsItem {
   title: string;
   date?: string; // ISO date when known
   dateLabel: string; // what we can honestly say, e.g. "2024"
+  kind?: "Exhibition" | "Endowment Lecture" | "Training" | "Company news";
   summary: string;
   body: string[];
+  /** Card photo. [CLIENT TO PROVIDE: real event photos] */
+  cover?: ImageAsset;
+  /** Event programme, in order. */
+  programme?: { time: string; item: string }[];
+  /** Hashtags from the original post, without the # sign. */
+  tags?: string[];
   images?: ImageAsset[];
   seo?: Seo;
 }
@@ -148,7 +156,20 @@ export type ContentBlock =
   | { type: "clients" }
   | { type: "downloads"; filter: Download["type"] }
   | { type: "faqs" }
-  | { type: "links"; heading?: string; items: { label: string; href: string; description?: string }[] };
+  | { type: "links"; heading?: string; items: { label: string; href: string; description?: string }[] }
+  | { type: "video"; heading?: string; youtubeId: string; title: string; caption?: string }
+  | { type: "documents"; heading?: string; intro?: string; items: DocumentScan[] };
+
+/** A scanned letter or certificate shown as a paper thumbnail that opens full size. */
+export interface DocumentScan {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  from: string;
+  title: string;
+  year: string;
+}
 
 export interface ContentPage {
   slug: string;

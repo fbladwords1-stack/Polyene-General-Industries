@@ -15,15 +15,15 @@ const legacyRedirects: Array<[string, string]> = [
   ["/plastic-can-hdpe-5-ltr-jerry-can-square-model.html", "/products/jerry-cans/"],
   ["/plastic-jerry-can.html", "/products/jerry-cans/"],
   ["/hdpe-floating-docks.html", "/products/polyfloat/"],
-  ["/profile.html", "/about/"],
-  ["/our-milestones.html", "/about/#our-legacy"],
-  ["/our-founders.html", "/about/#founders-people"],
-  ["/registration-directors-info.html", "/about/"],
-  ["/corporate-video.html", "/about/"],
-  ["/infrastructure.html", "/about/#infrastructure"],
-  ["/quality.html", "/about/#quality-certifications"],
-  ["/testimonial.html", "/about/#clients-testimonials"],
-  ["/awards-and-memberships.html", "/about/#awards-memberships"],
+  ["/profile.html", "/about/company-profile/"],
+  ["/our-milestones.html", "/about/our-legacy/"],
+  ["/our-founders.html", "/about/founders-people/"],
+  ["/registration-directors-info.html", "/about/registration-directors/"],
+  ["/corporate-video.html", "/about/corporate-video/"],
+  ["/infrastructure.html", "/about/infrastructure/"],
+  ["/quality.html", "/about/quality-certifications/"],
+  ["/testimonial.html", "/about/clients-testimonials/"],
+  ["/awards-and-memberships.html", "/about/awards-memberships/"],
   ["/corporate-brochure.html", "/resources/brochure-catalogue/"],
   ["/news.html", "/resources/news-events/"],
   ["/photos.html", "/products/"],
@@ -31,9 +31,6 @@ const legacyRedirects: Array<[string, string]> = [
   ["/sitemap.html", "/sitemap/"],
 ];
 
-/** The About subpages are now sections of /about/ (one page). Old URLs jump to their section. */
-const aboutSections = ["our-legacy", "founders-people", "endowment-lecture", "infrastructure", "quality-certifications", "clients-testimonials", "awards-memberships", "sustainability-epr"];
-legacyRedirects.push(...aboutSections.map((s): [string, string] => [`/about/${s}/`, `/about/#${s}`]));
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -45,6 +42,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "cdn.sanity.io" },
       // Temporary placeholder photos (src/content/images.ts)
       { protocol: "https", hostname: "images.unsplash.com" },
+      // Corporate video poster frame
+      { protocol: "https", hostname: "i.ytimg.com" },
     ],
   },
   async redirects() {

@@ -13,7 +13,7 @@ interface ProductGalleryProps {
   name: string;
 }
 
-/** Main image with thumbnails. Falls back to a neutral illustration. */
+/** Main image with a column of thumbnails on its right; pointing at, focusing or clicking a thumbnail shows it. Falls back to an illustration. */
 export function ProductGallery({ images, art, name }: ProductGalleryProps) {
   const [active, setActive] = useState(0);
   if (!images.length) {
@@ -24,21 +24,26 @@ export function ProductGallery({ images, art, name }: ProductGalleryProps) {
       </div>
     );
   }
-  const current = images[active];
+  const many = images.length > 1;
   return (
-    <div className={styles.wrap}>
+    <div className={cx(styles.wrap, many && styles.withThumbs)}>
       <div className={styles.main}>
-        <Image
-          src={current.src}
-          alt={current.alt}
-          width={current.width}
-          height={current.height}
-          priority
-          sizes="(min-width: 64em) 50vw, 100vw"
-          className={styles.image}
-        />
+        {images.map((img, i) => (
+          <Image
+            key={img.src}
+            src={img.src}
+            alt={i === active ? img.alt : ""}
+            aria-hidden={i !== active}
+            width={img.width}
+            height={img.height}
+            priority={i === 0}
+            sizes="(min-width: 64em) 45vw, 100vw"
+            className={cx(styles.image, i === active && styles.shown)}
+          />
+        ))}
+        {many && <span className={styles.counter}>{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>}
       </div>
-      {images.length > 1 && (
+      {many && (
         <ul className={styles.thumbs} role="list" aria-label="Product photos">
           {images.map((img, i) => (
             <li key={img.src}>
@@ -46,10 +51,12 @@ export function ProductGallery({ images, art, name }: ProductGalleryProps) {
                 type="button"
                 className={cx(styles.thumb, i === active && styles.active)}
                 aria-pressed={i === active}
-                aria-label={`Show photo ${i + 1}: ${img.alt}`}
+                aria-label={`Show photo ${i + 1} of ${images.length}`}
                 onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
               >
-                <Image src={img.src} alt="" width={120} height={120} sizes="120px" />
+                <Image src={img.src} alt="" width={160} height={160} sizes="96px" loading="eager" />
               </button>
             </li>
           ))}

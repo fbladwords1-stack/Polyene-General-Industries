@@ -43,14 +43,17 @@ export const mainNav: NavItem[] = [
 
 export const aboutNav: NavItem[] = [
   { label: "Company Overview", href: "/about/" },
-  { label: "Our Legacy", href: "/about/#our-legacy" },
-  { label: "Founders & People", href: "/about/#founders-people" },
-  { label: "Endowment Lecture", href: "/about/#endowment-lecture" },
-  { label: "Infrastructure", href: "/about/#infrastructure" },
-  { label: "Quality & Certifications", href: "/about/#quality-certifications" },
-  { label: "Clients & Testimonials", href: "/about/#clients-testimonials" },
-  { label: "Awards & Memberships", href: "/about/#awards-memberships" },
-  { label: "Sustainability & EPR", href: "/about/#sustainability-epr" },
+  { label: "Company Profile", href: "/about/company-profile/" },
+  { label: "Our Legacy", href: "/about/our-legacy/" },
+  { label: "Founders & People", href: "/about/founders-people/" },
+  { label: "Endowment Lecture", href: "/about/endowment-lecture/" },
+  { label: "Infrastructure", href: "/about/infrastructure/" },
+  { label: "Quality & Certifications", href: "/about/quality-certifications/" },
+  { label: "Clients & Testimonials", href: "/about/clients-testimonials/" },
+  { label: "Awards & Memberships", href: "/about/awards-memberships/" },
+  { label: "Sustainability & EPR", href: "/about/sustainability-epr/" },
+  { label: "Registration & Directors", href: "/about/registration-directors/" },
+  { label: "Corporate Video", href: "/about/corporate-video/" },
 ];
 
 export const resourcesNav: NavItem[] = [

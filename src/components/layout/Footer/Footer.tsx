@@ -73,9 +73,9 @@ export async function Footer() {
           </ul>
         </div>
 
-        {/* Large wordmark; letters rise in as it scrolls into view (CSS scroll-driven, decorative). */}
+        {/* Large wordmark; letters climb in one after another as it scrolls into view (MotionEngine, decorative). */}
         <div className={styles.wordWrap} aria-hidden="true">
-          <p className={styles.wordmark}>
+          <p className={styles.wordmark} data-stagger="rise">
             {"POLYENE".split("").map((c, i) => <span key={i} className={styles.letter}>{c}</span>)}
           </p>
         </div>

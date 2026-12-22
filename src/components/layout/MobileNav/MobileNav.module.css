@@ -31,43 +31,85 @@
 }
 .list { display: grid; border-top: 1px solid var(--color-line); }
 .list > li { border-bottom: 1px solid var(--color-line); }
+
+/* Top-level row: number, label, item count, chevron */
 .top {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto auto;
   align-items: center;
-  padding: var(--space-4) 0;
-  font-size: var(--fs-lg);
+  gap: var(--space-2);
+  min-height: 3.75rem;
+  padding-block: var(--space-3);
+  color: var(--color-ink);
   text-decoration: none;
   cursor: pointer;
   list-style: none;
 }
 .top::-webkit-details-marker { display: none; }
-.topIcon, .chev { color: var(--color-primary); transition: transform var(--dur-fast) var(--ease-out); }
+.top:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a.top { grid-template-columns: 1.75rem 1fr auto; }
+.num { font-family: var(--font-ui); font-size: 0.75rem; font-weight: var(--fw-semibold); letter-spacing: 0.04em; color: var(--color-cta); }
+.topLabel { font-family: var(--font-display); font-size: 1.375rem; font-weight: var(--fw-semibold); letter-spacing: -0.02em; line-height: 1.1; }
+.top[aria-current="page"] .topLabel, .group[open] .topLabel { color: var(--color-ink); }
+.count { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding-inline: 0.4rem; border-radius: 4px; background: #ececec; font-family: var(--font-ui); font-size: 0.75rem; font-weight: var(--fw-semibold); color: var(--color-ink-muted); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.group[open] .count { background: var(--color-ink); color: #fff; }
+.chev { color: var(--color-ink); transition: transform var(--dur-fast) var(--ease-out); }
 .group[open] .chev { transform: rotate(180deg); }
-.sub { display: grid; gap: var(--space-1); padding: 0 0 var(--space-4); }
-.subLink {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-2);
-  border-radius: var(--radius-sm);
-  color: var(--color-ink);
-  font-weight: var(--fw-medium);
-  text-decoration: none;
+
+/* Our button arrow chip */
+.chip { display: inline-grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 4px 4px 8px 4px; background: var(--color-cta); color: #fff; }
+.chipSm { width: 1.75rem; height: 1.75rem; }
+.chip svg { transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
+
+/* Dropdown body */
+.drop { display: grid; gap: var(--space-3); padding: 0 0 var(--space-5); }
+@media (--motion-ok) {
+  .group[open] .drop { animation: dropIn 0.32s var(--ease-out) both; }
 }
-.subLink:active, .subLink:hover { background: var(--color-tint); }
-.subGo { color: var(--color-primary); }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.dropHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: 4px; background: #fff; border: 1px solid var(--color-line); }
+.intro { font-family: var(--font-ui); font-size: 0.8125rem; font-weight: var(--fw-medium); line-height: 1.4; color: var(--color-ink-muted); }
+.all { display: inline-flex; flex: none; align-items: center; gap: var(--space-2); font-family: var(--font-ui); font-size: 0.875rem; font-weight: var(--fw-semibold); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+
+/* Photo grid (products, industries) */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.card { display: grid; gap: 0; height: 100%; padding: 0.3rem; border: 1px solid var(--color-line); border-radius: 4px; background: #fff; color: var(--color-ink); text-decoration: none; transition: border-color var(--dur-fast) var(--ease-out); }
+.cardImg { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; background: #ececec; }
+.cardName { padding: 0.55rem 0.35rem 0.35rem; font-family: var(--font-ui); font-size: 0.875rem; font-weight: var(--fw-semibold); line-height: 1.25; }
+.card[aria-current="page"], .card:active { border-color: var(--color-ink); }
+.img { object-fit: cover; transition: transform 0.4s var(--ease-out); }
+
+/* Compact rows (about, resources) */
+.rows { display: grid; gap: 2px; }
+.row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: 0.45rem; border: 1px solid transparent; border-radius: 4px; color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.rowImg { position: relative; display: block; width: 3rem; height: 3rem; overflow: hidden; border-radius: 2px; background: #ececec; }
+.rowText { display: grid; gap: 0.15rem; min-width: 0; }
+.rowName { font-family: var(--font-ui); font-size: 0.9375rem; font-weight: var(--fw-semibold); line-height: 1.25; }
+.rowDesc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: var(--fw-medium); color: var(--color-ink-muted); }
+.row[aria-current="page"], .row:active { background: #fff; border-color: var(--color-line); }
+.row[aria-current="page"] .rowName { color: var(--color-cta); }
+
+@media (--hover) {
+  .card:hover { border-color: rgb(21 21 21 / 0.3); }
+  .card:hover .img { transform: scale(1.05); }
+  .row:hover { background: #fff; border-color: var(--color-line); }
+  .top:hover .chip svg, .all:hover .chip svg, .cta:hover .chip svg { transform: none; }
+}
+
+/* Request a Quote: our CTA button shape with the dark arrow chip */
 .cta {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  gap: var(--space-3);
   margin-top: var(--space-6);
   min-height: 3.25rem;
-  border-radius: var(--radius-pill);
-  gap: var(--space-2);
+  padding: 6px 6px 6px 18px;
+  border-radius: 4px 4px 14px;
   background: var(--color-cta);
-  color: var(--color-cta-contrast);
-  text-decoration: none;
+  color: #fff;
+  font-family: var(--font-ui);
   font-weight: var(--fw-semibold);
+  text-decoration: none;
 }
+.cta .chip { width: 2.5rem; height: 2.5rem; background: var(--color-primary); }

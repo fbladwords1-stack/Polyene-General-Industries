@@ -2,42 +2,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Heading } from "@/components/ui/Heading";
 import { Button } from "@/components/ui/Button";
 import type { ImageAsset } from "@/types";
 import styles from "./MadeHere.module.css";
 
-interface Item { name: string; line: string; href: string; image?: ImageAsset }
+interface LineItem { name: string; text: string; href: string; image?: ImageAsset }
 
-/** Dark panel with an orange glow: a large figure beside the heading, then featured product cards. */
-export function MadeHere({ figure, figureText, items }: { figure: string; figureText: string; items: Item[] }) {
+/**
+ * "What we make": a photo-led bento grid. The first line leads as a large
+ * tile, the others are photo tiles with the name over the picture, and a dark
+ * tile with the range size closes the grid.
+ */
+export function MadeHere({ figure, figureText, items }: { figure: string; figureText: string; items: LineItem[] }) {
   return (
-    <section className={styles.section}>
-      <span className={styles.glow} aria-hidden="true" />
-      <Container className={styles.inner}>
-        <div className={styles.top}>
-          <Heading kicker="What we make" title="Popular products from our plant" tone="light" />
-          <div className={styles.figure}>
-            <p className={styles.figureValue}>{figure}</p>
-            <p className={styles.figureText}>{figureText}</p>
-            <div className={styles.figureAction}><Button href="/products/" variant="cta" arrow>All products</Button></div>
-          </div>
+    <section className={styles.section} aria-labelledby="made-title">
+      <Container>
+        <div className={styles.head}>
+          <p className={styles.tag}><span className={styles.dot} aria-hidden="true" />What we make</p>
+          <h2 id="made-title" className={styles.title}>
+            Hollow HDPE products for liquids, hospitals, water and <span className="accent-word">building sites</span>.
+          </h2>
         </div>
         <ul className={styles.grid} role="list">
-          {items.map((p) => (
-            <li key={p.href}>
-              <Link href={p.href} className={styles.card}>
-                <span className={styles.photo}>
-                  {p.image && <Image src={p.image.src} alt="" fill sizes="(min-width: 64em) 22vw, (min-width: 40em) 45vw, 100vw" className={styles.img} />}
-                  <span className={styles.go} aria-hidden="true"><ArrowUpRight size={18} /></span>
-                </span>
-                <span className={styles.meta}>
-                  <span className={styles.line}>{p.line}</span>
-                  <span className={styles.name}>{p.name}</span>
+          {items.map((it, i) => (
+            <li key={it.href} className={styles.cell} data-lead={i === 0 ? "" : undefined} data-reveal="" data-fx={i % 4}>
+              <Link href={it.href} className={styles.card}>
+                {it.image && <Image src={it.image.src} alt="" fill sizes={i === 0 ? "(min-width: 64em) 48vw, 100vw" : "(min-width: 64em) 24vw, 50vw"} className={styles.img} />}
+                <span className={styles.shade} aria-hidden="true" />
+                <span className={styles.num} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span className={styles.go} aria-hidden="true"><span className="arrow-swap" aria-hidden="true"><ArrowUpRight size={18} strokeWidth={2} /><ArrowUpRight size={18} strokeWidth={2} /></span></span>
+                <span className={styles.body}>
+                  <span className={styles.name}>{it.name}</span>
+                  <span className={styles.text}>{it.text}</span>
                 </span>
               </Link>
             </li>
           ))}
+          <li className={`${styles.cell} ${styles.more}`} data-reveal="" data-fx="3">
+            <p className={styles.moreText}><strong className={styles.figure}>{figure}</strong> {figureText}</p>
+            <Button href="/products/" variant="cta" arrow>All products</Button>
+          </li>
         </ul>
       </Container>
     </section>

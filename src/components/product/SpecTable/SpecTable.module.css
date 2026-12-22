@@ -1,6 +1,10 @@
-.table { font-size: var(--fs-sm); }
-.table tr { border-bottom: 1px solid var(--color-line); }
-.table tr:first-child { border-top: 1px solid var(--color-line); }
-.table th { text-align: left; font-weight: var(--fw-regular); color: var(--color-ink-muted); padding: var(--space-3) var(--space-4) var(--space-3) 0; width: 42%; vertical-align: top; }
-.table td { padding: var(--space-3) 0; color: var(--color-ink); }
-.empty { color: var(--color-ink-muted); font-size: var(--fs-sm); }
+.table { width: 100%; border-collapse: collapse; border-radius: var(--radius-lg); background: #fff; overflow: hidden; font-family: var(--font-ui); font-size: 0.9375rem; }
+.table tr + tr { border-top: 1px solid var(--color-line); }
+.table th { width: 38%; padding: 1rem 1.5rem; text-align: left; vertical-align: top; font-weight: 500; color: var(--color-ink-muted); }
+.table td { padding: 1rem 1.5rem 1rem 0; font-weight: 500; line-height: 1.45; color: var(--color-ink); }
+.table tr:hover { background: #fafafa; }
+.empty { padding: 1.5rem; border-radius: var(--radius-lg); background: #fff; color: var(--color-ink-muted); font-size: 0.9375rem; }
+@media (max-width: 39.99em) {
+  .table th, .table td { display: block; width: auto; padding: 0.875rem 1rem 0; }
+  .table td { padding-bottom: 0.875rem; padding-top: 0.25rem; }
+}

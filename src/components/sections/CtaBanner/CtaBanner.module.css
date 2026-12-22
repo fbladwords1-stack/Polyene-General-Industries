@@ -1,14 +1,16 @@
-/* Manufact "Get in touch" band: photo under a flat rgba(21,21,21,0.85) layer, 200px padding,
-   dark tag with a gradient square, 58px heading, 18px text. */
-.section { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(6rem, 3rem + 9vw, 12.5rem); background: #151515; color: #fff; }
+/* Pactum "Let's talk": tall photo under a soft dark wash, huge centered heading, one row of buttons. */
+.section { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(32rem, 24rem + 30vw, 56rem); overflow: hidden; padding-block: clamp(5rem, 3rem + 6vw, 9rem); background: #151515; color: #fff; }
 .bgImage { z-index: -2; object-fit: cover; }
-.shade { position: absolute; inset: 0; z-index: -1; background: rgb(21 21 21 / 0.85); }
-.inner { display: grid; justify-items: center; gap: 2.5rem; }
-.head { display: grid; justify-items: center; gap: 1.5rem; max-width: 47.5rem; text-align: center; }
-.chip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-lg); background: #151515; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.2; color: #fff; }
-.square { width: 0.4375rem; height: 0.4375rem; background: linear-gradient(46deg, #c8370b 0%, #f66234 100%); }
-.title { font-family: var(--font-display); font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.625rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; color: #fff; }
-.accent { color: var(--color-accent); }
-.text { max-width: 36rem; font-family: var(--font-ui); font-size: 1.125rem; font-weight: 500; line-height: 1.2; color: rgb(255 255 255 / 0.75); }
+.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(21 21 21 / 0.55) 0%, rgb(21 21 21 / 0.35) 45%, rgb(21 21 21 / 0.8) 100%); }
+.inner { display: grid; justify-items: center; gap: 2.25rem; }
+.head { display: grid; justify-items: center; gap: 1.5rem; max-width: 60rem; text-align: center; }
+.title { font-family: var(--font-display); font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.625rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; color: #fff; }
+.titleBig { font-size: clamp(4rem, 1.5rem + 9vw, 9rem); line-height: 0.95; letter-spacing: -0.06em; }
+.accent { color: var(--color-accent-soft); }
+.text { max-width: 36rem; font-family: var(--font-ui); font-size: 1.125rem; font-weight: 500; line-height: 1.4; color: rgb(255 255 255 / 0.8); }
 .form { width: min(100%, 47.5rem); }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+/* Scroll-linked shrink from 2x to 1x (Pactum), set by ScrollScale. */
+.title { transform: scale(var(--scroll-scale, 1)); transform-origin: 50% 50%; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .title { transform: none; } }

@@ -129,14 +129,17 @@ export const pageImages: Record<string, ImageAsset> = {
   "/products/": photos.cratesWarehouse,
   "/industries/": photos.warehousePallets,
   "/about/": photos.emptyHall,
-  "/about/#our-legacy": photos.warehouseLit,
-  "/about/#founders-people": photos.metalCeiling,
-  "/about/#endowment-lecture": photos.lab,
-  "/about/#infrastructure": photos.largeMachine,
-  "/about/#quality-certifications": photos.inspection,
-  "/about/#clients-testimonials": photos.towerCranes,
-  "/about/#awards-memberships": photos.machineRow,
-  "/about/#sustainability-epr": photos.bottlesCage,
+  "/about/company-profile/": photos.factoryFloor,
+  "/about/registration-directors/": photos.metalCeiling,
+  "/about/corporate-video/": photos.machineRow,
+  "/about/our-legacy/": photos.warehouseLit,
+  "/about/founders-people/": photos.metalCeiling,
+  "/about/endowment-lecture/": photos.lab,
+  "/about/infrastructure/": photos.largeMachine,
+  "/about/quality-certifications/": photos.inspection,
+  "/about/clients-testimonials/": photos.towerCranes,
+  "/about/awards-memberships/": photos.machineRow,
+  "/about/sustainability-epr/": photos.bottlesCage,
   "/capabilities/": photos.inspection,
   "/capabilities/product-design-development/": photos.machineRow,
   "/capabilities/testing-quality-lab/": photos.labTubes,
@@ -161,15 +164,80 @@ export const sectionImages = {
 /** Second photo inside About and Capabilities subpages, shown beside the opening text. */
 export const contentImages: Record<string, ImageAsset> = {
   "/about/": photos.inspection,
-  "/about/#our-legacy": photos.machineRow,
-  "/about/#founders-people": photos.inspection,
-  "/about/#endowment-lecture": photos.labTubes,
-  "/about/#infrastructure": photos.factoryFloor,
-  "/about/#quality-certifications": photos.lab,
-  "/about/#clients-testimonials": photos.craneLift,
-  "/about/#awards-memberships": photos.warehouseLit,
-  "/about/#sustainability-epr": photos.crates,
+  "/about/company-profile/": photos.emptyHall,
+  "/about/registration-directors/": photos.shelving,
+  "/about/corporate-video/": photos.largeMachine,
+  "/about/our-legacy/": photos.machineRow,
+  "/about/founders-people/": photos.inspection,
+  "/about/endowment-lecture/": photos.labTubes,
+  "/about/infrastructure/": photos.factoryFloor,
+  "/about/quality-certifications/": photos.lab,
+  "/about/clients-testimonials/": photos.craneLift,
+  "/about/awards-memberships/": photos.warehouseLit,
+  "/about/sustainability-epr/": photos.crates,
   "/capabilities/product-design-development/": photos.inspection,
   "/capabilities/testing-quality-lab/": photos.lab,
   "/capabilities/pioneered-applications/": photos.siteAerial,
+};
+
+/** Client catalogue photos (1600 × 1200, studio background), one per product, in public/images/products/<slug>.jpg. */
+const CATALOGUE = new Set<string>([
+  "0-5-l-jerry-can",
+  "1-l-lube-jerry-can",
+  "1-l-rectangular-jerry-can",
+  "1-l-sharps-collector",
+  "10-l-sharps-collector",
+  "100-l-barrel",
+  "12-l-sitwell",
+  "12-l-wide-mouth-container",
+  "2-5-l-jerry-can",
+  "20-l-cylindrical",
+  "20-l-stackable",
+  "260-l-water-barrel",
+  "35-l-stackable",
+  "5-l-jerry-can",
+  "5-l-picnic-jerry-can",
+  "5-l-rectangular-box",
+  "5-l-sharps-collector",
+  "5-l-stackable",
+  "connector-pin-tool",
+  "connector-pins",
+  "imported-floating-pontoons",
+  "mounting-structure",
+  "poly-dispenser",
+  "polychute",
+  "polyfloat-cube",
+  "polygreen",
+  "polylring-210-l",
+  "polylring-220-l",
+  "polylring-235-l",
+  "sliding-nut-rope",
+  "trocar-collector"
+]);
+
+/** Products without their own catalogue photo yet: show the closest one. [CLIENT TO PROVIDE: own photos] */
+const CATALOGUE_STAND_IN: Record<string, string> = {
+  "polylring-220-l-water": "polylring-220-l",
+  "polylring-230-l-water": "polylring-220-l",
+  "polylring-230-l": "polylring-220-l",
+  // Closest catalogue photo until the blue glass sharps containers are photographed (prompts in docs/product-image-prompts.md).
+  "5-l-glass-sharps-container": "5-l-sharps-collector",
+  "10-l-glass-sharps-container": "10-l-sharps-collector",
+};
+
+export function catalogueImage(slug: string, name: string): ImageAsset | undefined {
+  const file = CATALOGUE.has(slug) ? slug : CATALOGUE_STAND_IN[slug];
+  if (!file) return undefined;
+  return { src: `/images/products/${file}.jpg`, alt: `${name}, product photo on a plain studio background`, width: 1600, height: 1200 };
+}
+
+/** Product line cover: the catalogue photo of one representative product. */
+export const lineCoverSlug: Record<string, string> = {
+  "jerry-cans": "5-l-jerry-can",
+  barrels: "polylring-220-l",
+  "wide-mouth-containers": "12-l-wide-mouth-container",
+  polysharps: "5-l-sharps-collector",
+  "polychute-system": "polychute",
+  polyfloat: "polyfloat-cube",
+  closures: "poly-dispenser",
 };

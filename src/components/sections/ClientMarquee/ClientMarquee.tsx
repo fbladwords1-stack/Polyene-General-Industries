@@ -38,17 +38,20 @@ export function ClientMarquee({ clients }: { clients: Client[] }) {
   );
   return (
     <section className={styles.section} aria-labelledby="clients-title">
-      <Container size="wide" className={styles.head}>
-        <Heading kicker="Our clients" title={<span id="clients-title">Builders and hospitals that work with <span className="accent-word">us</span></span>} />
+      <Container className={styles.head}>
+        <Heading tone="light" kicker="Our clients" title={<span id="clients-title">Builders and hospitals that work with <span className="accent-word">us</span></span>} />
         <p className={styles.sub}>Construction companies, hospitals and manufacturers across India.</p>
       </Container>
-      <div className={styles.wrap}>
-        <ul className={styles.track} role="list" aria-label="Clients">
-          {withLogos.map((c) => tile(c))}
-          {withLogos.map((c) => tile(c, true))}
-        </ul>
-      </div>
-      <Container size="wide">
+      {/* The slider runs inside the inner container, so its ends line up with the heading. */}
+      <Container>
+        <div className={styles.wrap}>
+          <ul className={styles.track} role="list" aria-label="Clients">
+            {withLogos.map((c) => tile(c))}
+            {withLogos.map((c) => tile(c, true))}
+          </ul>
+        </div>
+      </Container>
+      <Container>
         <div className={styles.talk}>
           <div className={styles.talkText}>
             <p className={styles.talkTitle}>Open a conversation</p>

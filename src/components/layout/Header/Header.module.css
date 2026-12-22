@@ -2,9 +2,17 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
+}
+/* The blur sits on a layer behind the bar, so the mega menu can blur the page too
+   (a backdrop-filter on the header itself would stop its children seeing past it). */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgb(246 246 246 / 0.9);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background-color 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
 }
 .inner {
   display: flex;
@@ -52,8 +60,6 @@
   position: fixed;
   inset-inline: 0;
   background: linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0));
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   transition: background-color 0.3s var(--ease-out);
   --header-ink: #fff;
   --header-line: rgb(255 255 255 / 0.35);
@@ -63,10 +69,10 @@
 .overlay:not(.solid) .navLink:hover { color: var(--color-accent-soft); }
 .overlay:not(.solid) .active { color: #fff; }
 .overlay:not(.solid) .active::before { background: var(--color-accent-soft); }
+.overlay:not(.solid)::before { opacity: 0; }
+.overlay.solid::before { background: rgb(246 246 246 / 0.92); }
 .overlay.solid {
-  background: rgb(246 246 246 / 0.92);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: none;
   --header-ink: var(--color-ink);
   --header-line: var(--color-line);
   --logo-ink: var(--color-ink);
@@ -80,3 +86,15 @@
   .navLink { padding: 0 0.5rem; }
   .inner { gap: var(--space-3); }
 }
+@media (min-width: 64em) and (max-width: 71.99em) {
+  .navLink { padding: 0 0.3rem; font-size: 0.875rem; }
+  .navList { gap: 0; }
+}
+/* Home over the hero: opening a mega menu turns the bar solid so the tab and panel match it. */
+.overlay:not(.solid):has([aria-expanded="true"])::before { opacity: 1; }
+.overlay:not(.solid):has([aria-expanded="true"]) { background: none; --header-ink: var(--color-ink); --header-line: var(--color-line); --logo-ink: var(--color-ink); }
+.overlay:not(.solid):has([aria-expanded="true"]) .navLink { color: var(--color-ink); }
+.overlay:not(.solid):has([aria-expanded="true"]) .navLink:hover,
+.overlay:not(.solid):has([aria-expanded="true"]) .active { color: var(--color-accent); }
+.overlay:not(.solid):has([aria-expanded="true"]) .active::before { background: var(--color-orange); }
+

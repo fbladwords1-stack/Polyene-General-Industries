@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Download } from "@/types";
+import { Select } from "@/components/ui/Select";
 import styles from "./DownloadList.module.css";
 
 interface DownloadListProps {
@@ -20,13 +21,9 @@ export function DownloadList({ downloads, lines, filterable = false }: DownloadL
   return (
     <div className={styles.wrap}>
       {filterable && usedLines.length > 1 && (
-        <label className={styles.filter}>
-          <span>Product line</span>
-          <select value={line} onChange={(e) => setLine(e.target.value)}>
-            <option value="">All product lines</option>
-            {usedLines.map((l) => <option key={l.slug} value={l.slug}>{l.name}</option>)}
-          </select>
-        </label>
+        <div className={styles.filter}>
+          <Select label="Product line" value={line} onChange={setLine} placeholder="All product lines" options={usedLines.map((l) => ({ value: l.slug, label: l.name }))} />
+        </div>
       )}
       <ul className={styles.list} role="list">
         {shown.map((d) => (

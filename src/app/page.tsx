@@ -9,11 +9,13 @@ import { ClientMarquee } from "@/components/sections/ClientMarquee";
 import { Results, type ResultCard } from "@/components/sections/Results";
 import { Container } from "@/components/ui/Container";
 import { lineImages, photos } from "@/content/images";
+import { AboutMotion } from "@/components/about/AboutMotion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { getClients, getIndustries, getMilestones, getProductLines, getProducts } from "@/lib/cms/fetchers";
 import { buildMetadata } from "@/lib/seo/metadata";
+import home from "./home.module.css";
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -33,20 +35,15 @@ const results: ResultCard[] = [
   { title: "Packing for lubricants and liquids", text: "Jerry cans for oils, chemicals and edible products, stackable and cylindrical.", stat: "0.5 to 35 L", label: "Jerry can sizes", href: "/products/jerry-cans/", image: lineImages["jerry-cans"] },
 ];
 
-/** Products shown in the dark "What we make" panel. */
-const featured = ["20-l-stackable", "polylring-220-l", "5-l-sharps-collector", "polychute"];
-
 export default async function HomePage() {
   const [lines, industries, milestones, clients, products] = await Promise.all([
     getProductLines(), getIndustries(), getMilestones(), getClients(), getProducts(),
   ]);
-  const lineOf = (slug: string) => lines.find((l) => l.slug === slug);
   const href = (p: { line: string; slug: string }) => `/products/${p.line}/${p.slug}/`;
 
-  const madeItems = featured
-    .map((s) => products.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    .map((p) => ({ name: p.name, line: lineOf(p.line)?.name ?? "", href: href(p), image: p.images[0] ?? lineOf(p.line)?.image }));
+  const madeItems = [...lines]
+    .sort((a, b) => a.order - b.order)
+    .map((l) => ({ name: l.name, text: l.tagline, href: `/products/${l.slug}/`, image: l.image ?? products.find((p) => p.line === l.slug)?.images[0] }));
 
   const tabs: IndustryTab[] = industries.map((i) => ({
     slug: i.slug, name: i.name, intro: i.intro, need: i.need, image: i.image,
@@ -56,17 +53,18 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <AboutIntro lineCount={lines.length} />
+      <AboutIntro lineCount={lines.length} productCount={products.length} />
       <MadeHere figure={`${products.length}+`} figureText="Products in the range today, from small cans to modular chute segments." items={madeItems} />
       <Section
         kicker="Built for every industry"
         title="Find the right container for your sector"
         action={<Button href="/industries/" variant="secondary" arrow>All industries</Button>}
+        className={home.fit}
       >
         <IndustryTabs items={tabs} />
       </Section>
       <section aria-label="Products at work">
-        <Container size="wide">
+        <Container>
           <Results items={results} />
         </Container>
       </section>
@@ -74,6 +72,7 @@ export default async function HomePage() {
       <WhyPolyene />
       <LegacyTeaser milestones={milestones} />
       <CtaBanner />
+      <AboutMotion />
     </>
   );
 }

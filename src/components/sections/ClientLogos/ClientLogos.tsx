@@ -25,7 +25,11 @@ export function ClientLogos({ clients, label = "Clients", showCta = true }: { cl
         <li className={`${styles.cell} ${styles.cta}`}>
           <Link href="/request-a-quote/" className={styles.ctaLink}>
             Your project next
-            <span aria-hidden="true" className={styles.arrow}>→</span>
+            <span aria-hidden="true" className={styles.arrow}>
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
+                <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
           </Link>
         </li>
       )}

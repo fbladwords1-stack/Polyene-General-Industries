@@ -9,13 +9,19 @@ import { photos } from "@/content/images";
 import styles from "./AboutIntro.module.css";
 
 /**
- * "Who we are" (Manufact layout): tag and one photo on the left, a bold statement
- * with orange words on the right, then three circles with key facts.
+ * "Who we are": tag and photo on the left, a bold statement on the right,
+ * then four stepped figures (Pactum layout).
  */
-export function AboutIntro({ lineCount }: { lineCount: number }) {
+export function AboutIntro({ lineCount, productCount }: { lineCount: number; productCount: number }) {
+  const stats: { label: string; count?: number; suffix?: string; text?: string; note: string }[] = [
+    { label: "Since 1958", count: 60, suffix: "+", note: "Years of HDPE moulding in Chennai, family run from the start." },
+    { label: "Product lines", count: lineCount, note: "Lines for industry, hospitals, water and building sites." },
+    { label: "Products", count: productCount, suffix: "+", note: "Products in the range, from small cans to chute segments." },
+    { label: "Polychute", count: 12, note: "Cities where our debris chutes are in use on site." },
+  ];
   return (
     <section className={styles.section} aria-labelledby="about-intro" id="main-next">
-      <Container size="wide">
+      <Container>
         <div className={styles.top}>
           <div className={styles.side}>
             <p className={styles.chip}><span className={styles.square} aria-hidden="true" />Who we are</p>
@@ -42,21 +48,19 @@ export function AboutIntro({ lineCount }: { lineCount: number }) {
           </div>
         </div>
 
-        <ul className={styles.circles} role="list">
-          <li className={`${styles.circle} ${styles.white}`}>
-            <span className={styles.brand}>POLYENE</span>
-            <span className={styles.value}><CountUp to={60} />+</span>
-            <span className={styles.text}>Years of HDPE blow moulding in Chennai</span>
-          </li>
-          <li className={`${styles.circle} ${styles.photoCircle}`} aria-hidden="true">
-            <Image src={photos.largeMachine.src} alt="" fill sizes="(min-width: 64em) 30vw, 80vw" className={styles.img} />
-          </li>
-          <li className={`${styles.circle} ${styles.orange}`}>
-            <span className={styles.small}>// Cans to chutes //</span>
-            <span className={styles.value}><CountUp to={lineCount} /></span>
-            <span className={styles.text}>Product lines for industry, hospitals and building sites</span>
-          </li>
+        {/* Pactum stepped figures on a light band: a soft peach top panel steps down to an orange
+            rule that grows across, then the figure counts up and the note sits at the foot. */}
+        <ul className={styles.stats} role="list" data-reveal="" data-fx="0">
+          {stats.map((s, i) => (
+            <li key={s.label} className={styles.stat} data-step={i}>
+              <span className={styles.panel}><span className={styles.statLabel}>{s.label}</span></span>
+              <span className={styles.rule} aria-hidden="true" />
+              <span className={styles.value}>{s.count !== undefined ? <><CountUp to={s.count} />{s.suffix}</> : s.text}</span>
+              <span className={styles.text}>{s.note}</span>
+            </li>
+          ))}
         </ul>
+        <p className={styles.statsNote}>Every product is made and checked at our plant in Guindy, Chennai.</p>
       </Container>
     </section>
   );

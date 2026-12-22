@@ -3,34 +3,46 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { ImageAsset } from "@/types";
-import styles from "./About.module.css";
+import styles from "./People.module.css";
 
 export interface PersonRow { name: string; role: string; note: string; image: ImageAsset }
 
-/** "Meet our people": heading + photo on the left (follows the hovered row), name / role / note rows on the right. */
+/**
+ * "Meet our people" (Pactum team layout): small label left, large heading right;
+ * then a tall portrait on the left that swaps to the hovered or focused row,
+ * and the list on the right (name, role, note). The active row is dark and underlined.
+ */
 export function People({ rows }: { rows: PersonRow[] }) {
   const [on, setOn] = useState(0);
   return (
-    <section id="founders-people" className={styles.leaders} aria-labelledby="leaders-title">
-      <div className={`${styles.wrap} ${styles.leadersGrid}`}>
-        <div className={styles.leadersSide}>
-          <p className={styles.chip}><span className={styles.square} aria-hidden="true" />Meet our people</p>
-          <h2 id="leaders-title" className={styles.h2}>The people behind <span className="accent-word">Polyene</span></h2>
-          <div className={styles.leadersPhoto}>
+    <section id="founders-people" className={styles.section} aria-labelledby="leaders-title">
+      <div className={styles.wrap}>
+        <div className={styles.head} data-reveal="" data-fx="0">
+          <p className={styles.tag}><span className={styles.dot} aria-hidden="true" />Meet our people</p>
+          <h2 id="leaders-title" className={styles.title}>The people behind Polyene, from the founder to the <span className="accent-word">quality lab</span>.</h2>
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.photo} data-reveal="" data-fx="0">
             {rows.map((r, n) => (
-              <Image key={r.name} src={r.image.src} alt={n === on ? r.image.alt : ""} fill sizes="300px" className={`${styles.img} ${styles.fade} ${n === on ? styles.fadeOn : ""}`} />
+              <Image key={r.name} src={r.image.src} alt={n === on ? r.image.alt : ""} fill sizes="(min-width: 64em) 33vw, 100vw" className={`${styles.img} ${n === on ? styles.imgOn : ""}`} />
             ))}
           </div>
+          <ul className={styles.list} role="list" data-reveal="" data-fx="1">
+            {rows.map((r, n) => (
+              <li
+                key={r.name}
+                className={`${styles.row} ${n === on ? styles.rowOn : ""}`}
+                onMouseEnter={() => setOn(n)}
+                onFocus={() => setOn(n)}
+                tabIndex={0}
+              >
+                <h3 className={styles.name}>{r.name}</h3>
+                <p className={styles.role}>{r.role}</p>
+                <p className={styles.note}>{r.note}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className={styles.peopleList} role="list">
-          {rows.map((r, n) => (
-            <li key={r.name} className={`${styles.person} ${n === on ? styles.personOn : ""}`} onMouseEnter={() => setOn(n)} onFocus={() => setOn(n)} tabIndex={0}>
-              <h3 className={styles.personName}>{r.name}</h3>
-              <p className={styles.personRole}>{r.role}</p>
-              <p className={styles.personNote}>{r.note}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

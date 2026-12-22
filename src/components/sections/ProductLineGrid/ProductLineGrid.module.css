@@ -48,3 +48,10 @@
   .card:hover .artWrap, .card:hover .image { transform: scale(1.03); }
   .card:hover .arrow { transform: translateX(6px); background: var(--color-primary); color: #fff; }
 }
+
+/* Whole card is the link: the title link's ::after now covers the card (the photo too), since
+   .body is no longer a positioned box. The arrow keeps its place beside the title via the grid. */
+.body.body { position: static; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); padding-right: 0; }
+.body > :not(.arrow) { grid-column: 1; }
+.arrow.arrow { position: static; grid-column: 2; grid-row: 1 / span 3; align-self: start; margin-top: var(--space-4); }
+.card { cursor: pointer; }

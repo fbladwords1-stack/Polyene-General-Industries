@@ -1,7 +1,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { ImageAsset } from "@/types";
-import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
+import type { Crumb } from "@/components/ui/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 import { Container } from "@/components/ui/Container";
 import { pageImages } from "@/content/images";
 import { cx } from "@/lib/utils";
@@ -15,19 +17,21 @@ interface PageHeroProps {
   aside?: ReactNode;
   image?: ImageAsset;
   children?: ReactNode;
+  /** Kept for older call sites: every photo banner now sits under the floating header. */
+  underNav?: boolean;
 }
 
 /**
- * Inner page header. With a photo it is an inset image panel (same gutter and
- * corners as the home hero) carrying the breadcrumb, label, H1 and intro, so
- * every page opens with one clear focal point. Without a photo (legal pages)
- * it falls back to a plain text header. The H1 is visible on first paint.
+ * Inner page header (Pactum layout). With a photo: an edge-to-edge image with the
+ * breadcrumb at the top, a very large H1 near the foot, then a ruled row with the
+ * label on the left and the intro beside it. Without a photo (legal pages) the same
+ * layout sits on the page colour. The H1 is visible on first paint.
  */
 export function PageHero({ kicker, title, intro, crumbs, aside, image: imageProp, children }: PageHeroProps) {
   const image = imageProp ?? pageImages[crumbs[crumbs.length - 1]?.href ?? ""];
   const withImage = Boolean(image);
   return (
-    <section className={cx(styles.hero, withImage && styles.withImage)}>
+    <section className={cx(styles.hero, withImage && styles.withImage, withImage && styles.underNav)} data-under-nav={withImage ? "" : undefined}>
       {image && (
         <>
           <div className={styles.media}>
@@ -37,20 +41,19 @@ export function PageHero({ kicker, title, intro, crumbs, aside, image: imageProp
         </>
       )}
       <Container className={styles.inner}>
-        <Breadcrumbs items={crumbs} tone={withImage ? "light" : "dark"} />
-        <div className={styles.grid}>
-          <div className={styles.text}>
-            <p className={styles.kicker}>
-              <span aria-hidden="true">// </span>{kicker}<span aria-hidden="true"> //</span>
-            </p>
-            <h1 className={styles.title}>{title}</h1>
+        {/* No visible trail on banners; the BreadcrumbList data stays for search. */}
+        <JsonLd data={breadcrumbSchema([{ name: "Home", href: "/" }, ...crumbs])} />
+        <div className={styles.foot}>
+          <h1 className={cx(styles.title, title.length > 34 && styles.titleLong)}>{title}</h1>
+          <div className={styles.row}>
+            <p className={styles.kicker}>{kicker}</p>
+            {(intro || children) && (
+              <div className={styles.side}>
+                {intro && <p className={styles.intro}>{intro}</p>}
+                {children && <div className={styles.extra}>{children}</div>}
+              </div>
+            )}
           </div>
-          {(intro || children) && (
-            <div className={styles.side}>
-              {intro && <p className={styles.intro}>{intro}</p>}
-              {children && <div className={styles.extra}>{children}</div>}
-            </div>
-          )}
         </div>
         {aside && <div className={styles.aside}>{aside}</div>}
       </Container>

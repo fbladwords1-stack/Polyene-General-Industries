@@ -1,5 +1,6 @@
 "use client";
 
+import { animate } from "animejs";
 import { useEffect, useRef } from "react";
 import { useInView } from "@/lib/hooks/useInView";
 import styles from "./StatsStrip.module.css";
@@ -25,19 +26,15 @@ function Counter({ stat, run }: { stat: Stat; run: boolean }) {
 
   useEffect(() => {
     if (!run || reduced()) return;
-    let stop: (() => void) | undefined;
-    // Motion is loaded on demand, only on pages that show stats.
-    import("motion").then(({ animate }) => {
-      const controls = animate(0, stat.value, {
-        duration: 1.4,
-        ease: [0.22, 1, 0.36, 1],
-        onUpdate: (v) => {
-          if (ref.current) ref.current.textContent = format(v);
-        },
-      });
-      stop = () => controls.stop();
+    // Same engine as the rest of the site's motion (anime.js).
+    const counter = { v: 0 };
+    const a = animate(counter, {
+      v: stat.value,
+      duration: 1400,
+      ease: "outExpo",
+      onUpdate: () => { if (ref.current) ref.current.textContent = format(counter.v); },
     });
-    return () => stop?.();
+    return () => { a.pause(); };
   }, [run, stat.value]);
 
   return (

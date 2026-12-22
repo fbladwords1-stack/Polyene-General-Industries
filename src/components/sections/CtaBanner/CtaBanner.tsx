@@ -3,6 +3,7 @@ import { photos } from "@/content/images";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { ScrollScale } from "./ScrollScale";
 import styles from "./CtaBanner.module.css";
 
 interface CtaBannerProps {
@@ -13,9 +14,9 @@ interface CtaBannerProps {
   withForm?: boolean;
 }
 
-/** Full-width dark photo band: centered tag and heading, then a form or the quote buttons. */
+/** Pactum "Let's talk" band: tall edge-to-edge photo, a very large centered heading, then buttons or a form. */
 export function CtaBanner({
-  title = "Ready to talk specifications?",
+  title = "Let's talk",
   text = "Tell us the product, quantity and where it ships. Our team replies with a quotation within one working day.",
   product,
   withForm = false,
@@ -29,8 +30,7 @@ export function CtaBanner({
       <div className={styles.shade} aria-hidden="true" />
       <Container className={styles.inner}>
         <div className={styles.head}>
-          <p className={styles.chip}><span className={styles.square} aria-hidden="true" />Get in touch</p>
-          <h2 id="cta-title" className={styles.title}>{words.join(" ")} <span className={styles.accent}>{last}</span></h2>
+          <h2 id="cta-title" className={`${styles.title} ${title.length <= 16 ? styles.titleBig : ""}`}>{words.join(" ")} <span className={styles.accent}>{last}</span></h2>
           <p className={styles.text}>{text}</p>
         </div>
         {withForm ? (
@@ -42,6 +42,7 @@ export function CtaBanner({
           </div>
         )}
       </Container>
+      <ScrollScale target="cta-title" />
     </section>
   );
 }

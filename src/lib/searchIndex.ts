@@ -39,7 +39,7 @@ export async function buildSearchIndex(): Promise<SearchItem[]> {
     })),
     { label: "Company overview", href: "/about/", type: "Company", summary: "Founded in 1958 by the late M. Parthasarathy, led today by Managing Director M. Narayan.", text: "Founder, leadership and managing director. Plant in the T.V.K. Industrial Estate, Guindy, Chennai." },
     ...milestones.map((m) => ({
-      label: `${m.year}: ${m.title}`, href: "/about/#our-legacy", type: "Legacy", summary: m.description, text: "",
+      label: `${m.year}: ${m.title}`, href: "/about/our-legacy/", type: "Legacy", summary: m.description, text: "",
     })),
     ...industries.map((i) => ({
       label: i.name, href: `/industries/${i.slug}/`, type: "Industry", summary: i.need, text: clip(i.intro), image: thumb(i.image?.src),

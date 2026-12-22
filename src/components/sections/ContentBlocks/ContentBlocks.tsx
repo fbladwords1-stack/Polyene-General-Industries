@@ -6,10 +6,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { DownloadList } from "@/components/sections/DownloadList";
 import { FaqList } from "@/components/sections/FaqList";
+import { VideoEmbed } from "@/components/sections/VideoEmbed";
+import { DocumentGallery } from "@/components/sections/DocumentGallery";
 import type { Award, Client, ContentBlock, Download, Faq, ImageAsset, Milestone } from "@/types";
 import styles from "./ContentBlocks.module.css";
 
-// Loaded only when a page has a timeline block, so Motion stays out of other pages.
+// Loaded only when a page has a timeline block.
 const Timeline = dynamic(() => import("@/components/sections/Timeline").then((m) => m.Timeline));
 
 export interface BlockData {
@@ -23,9 +25,9 @@ export interface BlockData {
 }
 
 /** Renders editorial content blocks for About, Capabilities and Resources pages. */
-export function ContentBlocks({ blocks, data = {}, image }: { blocks: ContentBlock[]; data?: BlockData; image?: ImageAsset }) {
+export function ContentBlocks({ blocks, data = {}, image, compact = false }: { blocks: ContentBlock[]; data?: BlockData; image?: ImageAsset; compact?: boolean }) {
   return (
-    <div className={styles.blocks}>
+    <div className={styles.blocks} data-compact={compact ? "" : undefined}>
       {blocks.map((block, i) => {
         const node = renderBlock(block, i);
         // A wide photo follows the first block on every page that has one.
@@ -160,6 +162,22 @@ export function ContentBlocks({ blocks, data = {}, image }: { blocks: ContentBlo
                     </li>
                   ))}
                 </ul>
+              </section>
+            );
+          case "documents":
+            return (
+              <section key={i} className={styles.block}>
+                {block.heading && <h2 className={styles.heading}>{block.heading}</h2>}
+                {block.intro && <p className={styles.prose}>{block.intro}</p>}
+                <DocumentGallery items={block.items} />
+              </section>
+            );
+          case "video":
+            return (
+              <section key={i} className={styles.block}>
+                {block.heading && <h2 className={styles.heading}>{block.heading}</h2>}
+                <VideoEmbed id={block.youtubeId} title={block.title} />
+                {block.caption && <p className={styles.prose}>{block.caption}</p>}
               </section>
             );
           default:
