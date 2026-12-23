@@ -1,21 +1,18 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import type { ImageAsset } from "@/types";
+import { HeroVideos } from "./HeroVideos";
 import styles from "./Hero.module.css";
 
-/** Full-screen background video (photo as poster and LCP, shown alone with reduced motion) with one statement. The photo and H1 paint on first load (LCP). */
-export function HeroSlider({ image, video, heading, eyebrow, text, cta, href }: {
-  image: ImageAsset; video?: string; heading: string; eyebrow: string; text: string; cta: string; href: string;
+/** Full-screen background videos, one after another (photo as poster and LCP, shown alone with reduced motion) with one statement. The photo and H1 paint on first load (LCP). */
+export function HeroSlider({ image, videos, heading, eyebrow, text, cta, href }: {
+  image: ImageAsset; videos?: string[]; heading: string; eyebrow: string; text: string; cta: string; href: string;
 }) {
   return (
     <div className={styles.slider}>
       <div className={`${styles.slide} ${styles.slideOn}`}>
         <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="100vw" className={styles.slideImg} />
-        {video && (
-          <video className={styles.video} autoPlay muted loop playsInline preload="auto" poster={image.src} aria-hidden="true">
-            <source src={video} type="video/mp4" />
-          </video>
-        )}
+        {videos && <HeroVideos videos={videos} poster={image.src} />}
       </div>
       <div className={styles.shade} aria-hidden="true" />
       {/* Same text block as the About banner: large title, then a ruled row with the label,

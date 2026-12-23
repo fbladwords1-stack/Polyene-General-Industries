@@ -76,3 +76,8 @@
   .row.row > * { padding-top: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
   .row.row > .kicker { padding-top: calc(clamp(1.25rem, 1rem + 1vw, 1.75rem) + 0.25rem); border-right-width: 0.5px; border-right-color: rgb(255 255 255 / 0.35); }
 }
+
+/* Clips take turns: the new one fades in on top while the old one stays put underneath, so nothing flashes through. */
+.slide { isolation: isolate; }
+.video { opacity: 0; transition: opacity 0s linear 1s; }
+.videoOn { z-index: 1; opacity: 1; transition: opacity 1s var(--ease-out); }
