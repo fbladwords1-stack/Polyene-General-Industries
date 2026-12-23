@@ -107,7 +107,6 @@ export function MilestoneBars({
     <div className={styles.wrap} data-seen={seen ? "" : undefined}>
       {heading}
       <div className={styles.bar}>
-        <p className={styles.label}>{label}</p>
         <p className={styles.range}>{milestones[0]?.year} <span aria-hidden="true" /> {milestones[n - 1]?.year}</p>
         <div className={styles.nav}>
           <button type="button" className={styles.navBtn} onClick={() => step(-1)} disabled={edge.start} aria-label="Earlier milestones"><ArrowLeft size={18} strokeWidth={2} aria-hidden="true" /></button>

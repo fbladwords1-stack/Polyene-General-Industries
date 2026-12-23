@@ -5,7 +5,6 @@ import { cx } from "@/lib/utils";
 import styles from "./Section.module.css";
 
 interface SectionProps {
-  kicker?: string;
   title?: ReactNode;
   intro?: string;
   action?: ReactNode;
@@ -20,15 +19,15 @@ interface SectionProps {
 
 /** Standard page section: optional heading row, then content. */
 export function Section({
-  kicker, title, intro, action, children, tone = "sheet", align = "start", size = "default", spacing = "default", id, className,
+  title, intro, action, children, tone = "sheet", align = "start", size = "default", spacing = "default", id, className,
 }: SectionProps) {
   return (
     <section id={id} className={cx(styles.section, styles[tone], styles[spacing], align === "center" && styles.centered, className)}>
       <Container size={size}>
-        {(title || kicker) && (
+        {title && (
           <div className={styles.head}>
             <div className={styles.headText}>
-              {title ? <Heading kicker={kicker} title={title} size="lg" align={align} /> : null}
+              {title ? <Heading title={title} size="lg" align={align} /> : null}
               {intro && <p className={styles.intro}>{intro}</p>}
             </div>
             {action && <div className={styles.action}>{action}</div>}

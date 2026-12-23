@@ -4,8 +4,6 @@ import { AboutIntro } from "@/components/sections/AboutIntro";
 import { MadeHere } from "@/components/sections/MadeHere";
 import { WhyPolyene } from "@/components/sections/WhyPolyene";
 import { IndustryTabs, type IndustryTab } from "@/components/sections/IndustryTabs";
-import { LegacyTeaser } from "@/components/sections/LegacyTeaser";
-import { ClientMarquee } from "@/components/sections/ClientMarquee";
 import { Results, type ResultCard } from "@/components/sections/Results";
 import { Container } from "@/components/ui/Container";
 import { lineImages, photos } from "@/content/images";
@@ -13,7 +11,7 @@ import { AboutMotion } from "@/components/about/AboutMotion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
-import { getClients, getIndustries, getMilestones, getProductLines, getProducts } from "@/lib/cms/fetchers";
+import { getIndustries, getProductLines, getProducts } from "@/lib/cms/fetchers";
 import { buildMetadata } from "@/lib/seo/metadata";
 import home from "./home.module.css";
 
@@ -36,8 +34,8 @@ const results: ResultCard[] = [
 ];
 
 export default async function HomePage() {
-  const [lines, industries, milestones, clients, products] = await Promise.all([
-    getProductLines(), getIndustries(), getMilestones(), getClients(), getProducts(),
+  const [lines, industries, products] = await Promise.all([
+    getProductLines(), getIndustries(), getProducts(),
   ]);
   const href = (p: { line: string; slug: string }) => `/products/${p.line}/${p.slug}/`;
 
@@ -53,24 +51,21 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <AboutIntro lineCount={lines.length} productCount={products.length} />
       <MadeHere figure={`${products.length}+`} figureText="Products in the range today, from small cans to modular chute segments." items={madeItems} />
       <Section
-        kicker="Built for every industry"
         title="Find the right container for your sector"
         action={<Button href="/industries/" variant="secondary" arrow>All industries</Button>}
         className={home.fit}
       >
         <IndustryTabs items={tabs} />
       </Section>
+      <AboutIntro />
+      <WhyPolyene />
       <section aria-label="Products at work">
         <Container>
           <Results items={results} />
         </Container>
       </section>
-      <ClientMarquee clients={clients} />
-      <WhyPolyene />
-      <LegacyTeaser milestones={milestones} />
       <CtaBanner />
       <AboutMotion />
     </>

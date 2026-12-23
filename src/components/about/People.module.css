@@ -2,12 +2,9 @@
    472 x 674 portrait at the left edge, list from x=620 (765 wide), rows 73px apart,
    22px names, 16px roles; inactive rows faded, the active row dark with a 2px rule. */
 .section { padding-block: clamp(4.5rem, 1.5rem + 7vw, 8.25rem); background: #fff; scroll-margin-top: var(--header-height); }
-.wrap { width: min(100% - 2 * clamp(1.25rem, 2.8vw, 2.5rem), 90rem); margin-inline: auto; }
+.wrap { width: 100%; max-width: var(--container-max); padding-inline: var(--container-pad); margin-inline: auto; }
 .head { display: grid; gap: var(--space-5); margin-bottom: clamp(2.5rem, 1.5rem + 2.5vw, 4.5rem); }
-@media (--lg) { .head { grid-template-columns: 472fr 765fr; column-gap: clamp(3rem, 7.5vw, 6.75rem); align-items: center; } }
-.tag { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-ui); font-size: 1rem; font-weight: 500; color: var(--color-ink-muted); }
-.dot { width: 0.375rem; height: 0.375rem; background: var(--color-orange); }
-.title { max-width: 40rem; font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--color-ink); text-wrap: balance; }
+.title { max-width: 46rem; font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--color-ink); text-wrap: balance; }
 
 .grid { display: grid; gap: var(--space-8); }
 @media (--lg) { .grid { grid-template-columns: 472fr 765fr; column-gap: clamp(3rem, 7.5vw, 6.75rem); align-items: start; } }

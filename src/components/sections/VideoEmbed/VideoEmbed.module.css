@@ -1,12 +1,12 @@
 .frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: var(--color-dark); }
 .iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .poster { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.poster::after { content: ""; position: absolute; inset: 0; background: rgb(21 21 21 / 0.35); transition: background-color 0.3s var(--ease-out); }
+.poster::after { content: ""; position: absolute; inset: 0; background: rgb(3 34 51 / 0.35); transition: background-color 0.3s var(--ease-out); }
 .img { object-fit: cover; transition: transform 0.7s var(--ease-out); }
-.play { position: relative; z-index: 1; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding-left: 4px; border-radius: 4px 4px 14px; background: var(--color-cta); color: #fff; transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+.play { position: relative; z-index: 1; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding-left: 4px; border-radius: 4px 4px 14px; background: var(--color-cta); color: var(--color-cta-contrast); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
 .poster:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 @media (--hover) {
   .poster:hover .img { transform: scale(1.03); }
-  .poster:hover::after { background: rgb(21 21 21 / 0.2); }
+  .poster:hover::after { background: rgb(3 34 51 / 0.2); }
   .poster:hover .play { background: #fff; color: var(--color-ink); }
 }

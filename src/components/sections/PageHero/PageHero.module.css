@@ -18,7 +18,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgb(14 14 14 / 0.45) 0%, rgb(14 14 14 / 0.25) 35%, rgb(14 14 14 / 0.85) 100%);
+  background: linear-gradient(180deg, rgb(3 34 51 / 0.45) 0%, rgb(3 34 51 / 0.25) 35%, rgb(3 34 51 / 0.85) 100%);
 }
 .inner { display: grid; align-content: space-between; gap: var(--space-9); width: 100%; }
 
@@ -54,7 +54,7 @@
 @media (--md) {
   .row.row { padding-top: 0; }
   .row.row > * { padding-top: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
-  .row.row > .kicker { padding-top: calc(clamp(1.25rem, 1rem + 1vw, 1.75rem) + 0.25rem); border-right-width: 0.5px; border-right-color: rgb(21 21 21 / 0.25); }
+  .row.row > .kicker { padding-top: calc(clamp(1.25rem, 1rem + 1vw, 1.75rem) + 0.25rem); border-right-width: 0.5px; border-right-color: rgb(5 63 92 / 0.25); }
   .withImage .row.row > .kicker { border-right-color: rgb(255 255 255 / 0.35); }
 }
 

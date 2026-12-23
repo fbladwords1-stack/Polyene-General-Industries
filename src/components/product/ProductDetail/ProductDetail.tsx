@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, FileText } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -21,14 +20,27 @@ interface ProductDetailProps {
 }
 
 /**
- * Product page. Right side, top to bottom:
- * line eyebrow, name, one line, size picker, ordering details (price, quote button, datasheet), specifications.
+ * Product page. Left: photo, then specifications under it. Right (stays in view on desktop):
+ * name, one line, size picker, ordering details (price, quote button, datasheet).
+ * On phones the specifications come last.
  * Price sits right under the picker so a size change shows its price on the same screen.
  * Picking another size swaps the whole sheet on this page (no navigation, no URL change).
  * `industries` covers every item in the line; `crumbs` stops at the line (the product crumb is added here).
  */
 export function ProductDetail({ product: initial, line, siblings, industries: lineIndustries, crumbs: baseCrumbs }: ProductDetailProps) {
   const [slug, setSlug] = useState(initial.slug);
+  const infoRef = useRef<HTMLDivElement>(null);
+
+  // The pinned column can be taller than the screen (long size lists). Its height lets the CSS
+  // pin it by its bottom edge then, so the price and quote button are never cut off.
+  useEffect(() => {
+    const el = infoRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => el.style.setProperty("--info-h", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const p = siblings.find((s) => s.slug === slug) ?? initial;
   const industries = lineIndustries.filter((i) => p.industries.includes(i.slug));
   const crumbs = [...baseCrumbs, { name: p.name, href: `/products/${line.slug}/${p.slug}/` }];
@@ -60,11 +72,8 @@ export function ProductDetail({ product: initial, line, siblings, industries: li
             <ProductGallery key={p.slug} images={p.images} art={p.art} name={p.name} />
           </div>
 
-          <div className={styles.info}>
+          <div className={styles.info} ref={infoRef}>
             <header className={styles.head}>
-              <Link href={`/products/${line.slug}/`} className={styles.eyebrow}>
-                {line.name}
-              </Link>
               <h1 className={styles.title}>{p.name}</h1>
               <p className={styles.lead}>{p.shortDescription}</p>
               {siblings.length > 1 && <VariantPicker current={p} items={siblings} lineName={line.name} onPick={setSlug} />}
@@ -103,27 +112,28 @@ export function ProductDetail({ product: initial, line, siblings, industries: li
                 <p className={styles.datasheet}><FileText size={20} strokeWidth={1.6} aria-hidden="true" />Datasheet coming soon</p>
               )}
             </section>
-            <details className={styles.specs} open>
-              <summary className={styles.summary}>
-                <h2 className={styles.h2}>Specifications</h2>
-                <span className={styles.chev}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" /></span>
-              </summary>
-              <dl className={styles.rows}>
-                {rows.map((r) => (
-                  <div key={r.label} className={styles.row}>
-                    <dt>{r.label}</dt>
-                    <dd>{r.value}</dd>
-                  </div>
-                ))}
-                {industries.length > 0 && (
-                  <div className={styles.row}>
-                    <dt>{industries.length > 1 ? "Industries served" : "Industry served"}</dt>
-                    <dd>{industryNames}</dd>
-                  </div>
-                )}
-              </dl>
-            </details>
           </div>
+
+          <details className={styles.specs} open>
+            <summary className={styles.summary}>
+              <h2 className={styles.h2}>Specifications</h2>
+              <span className={styles.chev}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" /></span>
+            </summary>
+            <dl className={styles.rows}>
+              {rows.map((r) => (
+                <div key={r.label} className={styles.row}>
+                  <dt>{r.label}</dt>
+                  <dd>{r.value}</dd>
+                </div>
+              ))}
+              {industries.length > 0 && (
+                <div className={styles.row}>
+                  <dt>{industries.length > 1 ? "Industries served" : "Industry served"}</dt>
+                  <dd>{industryNames}</dd>
+                </div>
+              )}
+            </dl>
+          </details>
         </div>
       </Container>
     </section>

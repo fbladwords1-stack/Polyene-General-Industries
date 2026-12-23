@@ -94,7 +94,6 @@ export function ContactPanel({ settings: s }: { settings: SiteSettings }) {
             height="460"
           />
           <div className={styles.mapCard}>
-            <p className={styles.mapLabel}>Find us</p>
             <p className={styles.mapAddress}>{fullAddress}</p>
             <Button href={directions} external variant="primary" arrow>Get directions</Button>
           </div>

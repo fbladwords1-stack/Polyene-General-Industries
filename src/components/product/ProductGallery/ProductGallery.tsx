@@ -37,7 +37,7 @@ export function ProductGallery({ images, art, name }: ProductGalleryProps) {
             width={img.width}
             height={img.height}
             priority={i === 0}
-            sizes="(min-width: 64em) 45vw, 100vw"
+            sizes="(min-width: 64em) 50vw, 100vw"
             className={cx(styles.image, i === active && styles.shown)}
           />
         ))}

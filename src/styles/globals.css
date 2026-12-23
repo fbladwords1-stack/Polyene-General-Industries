@@ -64,7 +64,7 @@ button, .ui { font-family: var(--font-ui); }
 
 /* Manufact type: Mona Sans headings, orange accent word. */
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
-.accent-word { color: var(--color-accent); }
+.accent-word { color: var(--color-blue); }
 :where(.light, [data-tone="dark"]) .accent-word { color: var(--color-accent-soft); }
 
 /* Photos marked data-zoom ease from 1.2x to full size once they scroll into view (Pactum). */

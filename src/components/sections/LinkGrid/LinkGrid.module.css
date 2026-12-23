@@ -14,7 +14,7 @@
   border: 1px solid var(--color-line);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-.num { font-size: var(--fs-xs); color: var(--color-ink-faint); font-variant-numeric: tabular-nums; }
+.num { font-size: var(--fs-xs); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
 .title { font-size: var(--fs-md); padding-right: var(--space-7); }
 .link { text-decoration: none; }
 .link::after { content: ""; position: absolute; inset: 0; }
@@ -60,9 +60,9 @@
 .num, .title { transition: color 0.3s var(--ease-out); }
 .arrow { transition: transform 0.45s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
 @media (--hover) {
-  .card:hover { background: #fdf3ee; border-color: rgb(200 55 11 / 0.25); transform: translate3d(0, -4px, 0); }
+  .card:hover { background: #f6f6f6; border-color: rgb(0 121 203 / 0.25); transform: translate3d(0, -4px, 0); }
   .card:hover .num { color: var(--color-accent); }
-  .card:hover .arrow { background: var(--color-cta); color: #fff; transform: none; }
+  .card:hover .arrow { background: var(--color-cta); color: var(--color-cta-contrast); transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
 

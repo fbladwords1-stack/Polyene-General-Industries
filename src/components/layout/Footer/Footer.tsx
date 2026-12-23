@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { getProductLines, getSiteSettings } from "@/lib/cms/fetchers";
@@ -20,10 +21,7 @@ export async function Footer() {
             <Logo tone="light" />
             <p className={styles.big}>Let&apos;s talk about your next order.</p>
             <p className={styles.note}>Questions about sizes, prices or delivery? Our team is happy to help.</p>
-            <Link href="/request-a-quote/" className={styles.cta}>
-              Request a Quote
-              <span className={styles.ctaArrow} aria-hidden="true"><ArrowRight size={16} /></span>
-            </Link>
+            <Button href="/request-a-quote/" variant="cta" arrow className={styles.cta}>Request a Quote</Button>
           </div>
 
           <nav aria-label="Product lines" className={styles.col}>

@@ -19,7 +19,6 @@ export function QuotePanel({ productOptions, productPhotos }: { productOptions: 
       <div className={styles.grid}>
         <aside className={styles.aside} aria-label="How quotes work">
           <div className={styles.how}>
-            <p className={styles.kicker}><span className={styles.square} aria-hidden="true" />How it works</p>
             <p className={styles.howTitle}>From request to quotation in three steps</p>
             <ol className={styles.steps} role="list">
               {steps.map((s, i) => (

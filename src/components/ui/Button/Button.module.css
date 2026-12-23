@@ -1,10 +1,10 @@
 /* Solid button; with `arrow` a square chip sits inside on the right (Manufact style). */
 .button {
   --btn-bg: var(--color-primary);
-  --btn-bg-hover: #000;
+  --btn-bg-hover: var(--color-primary-hover);
   --btn-fg: #fff;
   --btn-chip: var(--color-cta);
-  --btn-chip-fg: #fff;
+  --btn-chip-fg: var(--color-cta-contrast);
   --btn-border: transparent;
   display: inline-flex;
   align-items: center;
@@ -41,8 +41,8 @@
 .sm .arrow { width: 2rem; height: 2rem; }
 .lg { min-height: 3.5rem; }
 
-.secondary { --btn-bg: transparent; --btn-bg-hover: var(--color-primary); --btn-fg: var(--color-ink); --btn-border: rgb(21 21 21 / 0.2); }
-.cta { --btn-bg: var(--color-cta); --btn-bg-hover: var(--color-cta-hover); --btn-chip: var(--color-primary); }
+.secondary { --btn-bg: transparent; --btn-bg-hover: var(--color-primary); --btn-fg: var(--color-ink); --btn-border: rgb(5 63 92 / 0.2); }
+.cta { --btn-bg: var(--color-cta); --btn-bg-hover: var(--color-cta-hover); --btn-fg: var(--color-cta-contrast); --btn-chip: var(--color-primary); --btn-chip-fg: #fff; }
 .light { --btn-bg: #fff; --btn-bg-hover: var(--color-tint); --btn-fg: var(--color-ink); }
 .ghost { --btn-bg: rgb(255 255 255 / 0.08); --btn-bg-hover: rgb(255 255 255 / 0.18); --btn-border: rgb(255 255 255 / 0.3); }
 

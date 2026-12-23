@@ -4,7 +4,6 @@ import { cx } from "@/lib/utils";
 import styles from "./Heading.module.css";
 
 interface HeadingProps {
-  kicker?: string;
   title: ReactNode;
   level?: 1 | 2 | 3;
   size?: "display" | "xl" | "lg" | "md";
@@ -15,7 +14,7 @@ interface HeadingProps {
   className?: string;
 }
 
-/** Colours the last word of a plain-text title orange. */
+/** Colours the last word of a plain-text title in the accent colour. */
 function accent(title: ReactNode) {
   if (typeof title !== "string") return title;
   const t = title.trim().replace(/\.$/, "");
@@ -25,16 +24,14 @@ function accent(title: ReactNode) {
 }
 
 /**
- * Section heading (Manufact style): a small tag with an orange square, then a
- * bold title whose last word is orange.
+ * Section heading: a bold title whose last word takes the accent colour.
  */
 export function Heading({
-  kicker, title, level = 2, size = "xl", tone = "dark", align = "start", reveal = level !== 1, className,
+  title, level = 2, size = "xl", tone = "dark", align = "start", reveal = level !== 1, className,
 }: HeadingProps) {
   const Tag = `h${level}` as const;
   return (
     <div className={cx(styles.wrap, styles[tone], styles[align], className)}>
-      {kicker && <p className={styles.chip}><span className={styles.square} aria-hidden="true" />{kicker.replace(/\.$/, "")}</p>}
       {reveal ? (
         <Reveal as={Tag} variant="mask" className={cx(styles.title, styles[size])}>{accent(title)}</Reveal>
       ) : (

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { AboutHero, ClientsRecognition, Journey, PhotoBand, Practice } from "@/components/about/About";
-import { Legacy } from "@/components/about/Legacy";
+import { AboutHero, Journey, PhotoBand, Practice, Recognition } from "@/components/about/About";
 import { People } from "@/components/about/People";
+import { ClientMarquee } from "@/components/sections/ClientMarquee";
+import { LegacyTeaser } from "@/components/sections/LegacyTeaser";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { getAwards, getClients, getContentPages, getMilestones } from "@/lib/cms/fetchers";
-import { memberships } from "@/content/milestones";
-import { milestoneImages, photos } from "@/content/images";
+import { photos } from "@/content/images";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { AboutMotion } from "@/components/about/AboutMotion";
 import type { ContentBlock, ContentPage } from "@/types";
@@ -33,7 +33,7 @@ const POINTS = [
   "Clear prices on every product",
 ];
 
-/** About page in one scroll (Pactum order): hero, story, timeline, image band, people, how we work, clients. */
+/** About page in one scroll (Pactum order): hero, story, timeline, image band, people, how we work, clients, awards. */
 export default async function AboutPage() {
   const [pages, milestones, awards, clients] = await Promise.all([getContentPages("about"), getMilestones(), getAwards(), getClients()]);
   const page = (slug: string) => pages.find((p) => p.slug === slug);
@@ -58,7 +58,7 @@ export default async function AboutPage() {
         ]}
       />
 
-      <Legacy milestones={milestones} images={milestoneImages} intro={page("our-legacy")?.intro ?? ""} />
+      <LegacyTeaser milestones={milestones} />
 
       <PhotoBand image={photos.siteAerial} />
       <People
@@ -71,7 +71,8 @@ export default async function AboutPage() {
         ]}
       />
       <Practice items={practice} />
-      <ClientsRecognition clients={clients} awards={awards} memberships={memberships} />
+      <ClientMarquee clients={clients} />
+      <Recognition awards={awards} />
       <CtaBanner />
       <AboutMotion />
     </>

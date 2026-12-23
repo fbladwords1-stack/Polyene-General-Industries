@@ -2,7 +2,7 @@
 .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5); }
 .title { font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.875rem); font-weight: var(--fw-semibold); line-height: 1.15; letter-spacing: -0.02em; color: var(--color-ink); }
 .line { display: flex; align-items: center; gap: var(--space-3); }
-.arrow { flex: none; width: 0.85em; height: 0.85em; color: var(--color-orange); }
+.arrow { flex: none; width: 0.85em; height: 0.85em; color: var(--color-accent); }
 .note { margin-top: var(--space-5); max-width: 40rem; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-ink-muted); line-height: 1.6; }
 .grid { display: grid; gap: var(--space-8) var(--space-5); margin-top: var(--space-10); }
 @media (--sm) { .grid { grid-template-columns: repeat(2, 1fr); } }
@@ -16,7 +16,7 @@
 .desc { font-size: var(--fs-sm); line-height: 1.55; color: var(--color-ink-muted); }
 @media (hover: hover) {
   .card:hover .img { transform: scale(1.03); }
-  .card:hover .plus { background: var(--color-cta); border-color: var(--color-cta); color: #fff; transform: rotate(90deg); }
+  .card:hover .plus { background: var(--color-cta); border-color: var(--color-cta); color: var(--color-cta-contrast); transform: rotate(90deg); }
   .card:hover .name { color: var(--color-primary); }
 }
 .card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-lg); }

@@ -1,7 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
-import type { Award, Client, ImageAsset } from "@/types";
+import { MapPin } from "lucide-react";
+import type { Award, ImageAsset } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import { CountUp } from "@/components/ui/CountUp";
@@ -16,9 +15,7 @@ const stripNotes = (s: string) => s.replace(/\s*\[[^\]]*\]/g, "").trim();
 /** Pactum about hero: edge-to-edge photo, large H1, "Our story" label with the company statement. */
 export function AboutHero({ image }: { image: ImageAsset }) {
   return (
-    <PageHero
-      kicker="Our story"
-      title="About Polyene"
+    <PageHero kicker="Our story" title="About Polyene"
       intro="We are a family-run engineering company in Chennai, making hollow HDPE products in one piece since 1958. Our work is built on one process, clear prices and products that last on site."
       crumbs={[{ name: "Home", href: "/" }, { name: "About Us", href: "/about/" }]}
       image={image}
@@ -43,13 +40,14 @@ export function Journey({ story, points, facts }: { story: string[]; points: str
           Moulding trust and <span className={styles.chAccent}>quality</span> through six decades of hollow HDPE in Chennai.
         </h2>
         <div className={styles.journeyRow}>
-          <p className={`${styles.plainTag} ${styles.fx}`} data-reveal="" data-fx="0"><span className={styles.square} aria-hidden="true" />Our journey since 1958</p>
           <div className={`${styles.journeyText} ${styles.fx}`} data-reveal="" data-fx="1">
             <p className={styles.journeyLead}>{lead}</p>
-            {rest.map((p) => <p key={p.slice(0, 20)} className={styles.journeyMuted}>{p}</p>)}
-            <div className={styles.journeyActions}>
-              <Button href="/products/" arrow>View all products</Button>
-              <Button href="/resources/brochure-catalogue/" variant="secondary">Download brochure</Button>
+            <div className={styles.journeyRest}>
+              {rest.map((p) => <p key={p.slice(0, 20)} className={styles.journeyMuted}>{p}</p>)}
+              <div className={styles.journeyActions}>
+                <Button href="/products/" arrow>View all products</Button>
+                <Button href="/resources/brochure-catalogue/" variant="secondary">Download brochure</Button>
+              </div>
             </div>
           </div>
         </div>
@@ -64,8 +62,7 @@ export function Practice({ items }: { items: { id: string; kicker: string; title
   return (
     <section className={styles.practice} aria-labelledby="practice-title">
       <div className={styles.wrap}>
-        <div className={`${styles.split13} ${styles.sectionHead} ${styles.fx}`} data-reveal="" data-fx="0">
-          <div><Chip light>How we work</Chip></div>
+        <div className={`${styles.sectionHead} ${styles.fx}`} data-reveal="" data-fx="0">
           <h2 id="practice-title" className={styles.h2}>Plant, quality and responsibility, built into every <span className={styles.accentSoft}>product</span></h2>
         </div>
         <ul className={styles.practiceGrid} role="list">
@@ -73,7 +70,6 @@ export function Practice({ items }: { items: { id: string; kicker: string; title
             <li key={it.id} id={it.id} className={`${styles.card} ${styles.fx}`} data-reveal="" data-fx={i}>
               <span className={styles.cardNum}>{String(i + 1).padStart(2, "0")}</span>
               <div className={styles.cardHead}>
-                <span className={styles.cardKicker}>{it.kicker}</span>
                 <h3 className={styles.cardTitle}>{it.title}</h3>
               </div>
               <p className={styles.cardIntro}>{it.intro}</p>
@@ -90,32 +86,15 @@ export function Practice({ items }: { items: { id: string; kicker: string; title
   );
 }
 
-/** Stand-in artwork for client logos and award marks. Replace with the real files before launch. */
+/** Stand-in artwork for award marks. Replace with the real files before launch. */
 const PLACEHOLDER_LOGO = "/images/clients/placeholder-logo.svg";
 
-export function ClientsRecognition({ clients, awards, memberships }: { clients: Client[]; awards: Award[]; memberships: string[] }) {
-  const tiles = clients;
+export function Recognition({ awards }: { awards: Award[] }) {
   return (
-    <section className={styles.clients} id="clients-testimonials" aria-labelledby="clients-title">
+    <section className={styles.clients} aria-labelledby="awards-title">
       <div className={styles.wrap}>
-        <div className={`${styles.split13} ${styles.sectionHead} ${styles.fx}`} data-reveal="" data-fx="0">
-          <div><Chip>Our clients</Chip></div>
-          <h2 id="clients-title" className={styles.h2}>Trusted by builders and <span className="accent-word">hospitals</span></h2>
-        </div>
-        <ul className={styles.logoGrid} role="list">
-          {tiles.map((c) => (
-            <li key={c.name} className={`${styles.logoTile} ${styles.fx}`} data-reveal="" data-fx={tiles.indexOf(c) % 5}>
-              {/* Placeholder logo for every client until Polyene supplies the real files. */}
-              <Image src={PLACEHOLDER_LOGO} alt={c.name} width={109} height={34} className={styles.logo} unoptimized />
-            </li>
-          ))}
-          <li className={styles.logoMore}>
-            <p className={styles.logoMoreText}>And builders, hospitals and manufacturers across India.</p>
-            <Link href="/request-a-quote/" className={styles.logoMoreLink}>Work with us <ArrowRight size={16} aria-hidden="true" /></Link>
-          </li>
-        </ul>
         <div className={`${styles.recognition} ${styles.fx}`} id="awards-memberships" data-reveal="" data-fx="0">
-          <h3 className={styles.h3}><span className="accent-word">60+ Years</span> of moulding, awards and recognition</h3>
+          <h2 id="awards-title" className={styles.h3}><span className="accent-word">60+ Years</span> of moulding, awards and recognition</h2>
           <ul className={styles.badges} role="list">
             {awards.map((a) => (
               <li key={a.year + a.title} className={styles.badge} title={stripNotes(a.description)}>

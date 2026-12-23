@@ -2,45 +2,13 @@
 .top { display: grid; gap: var(--space-8); }
 @media (--lg) { .top { grid-template-columns: 1fr 2.4fr; gap: var(--space-10); } }
 .side { display: grid; align-content: start; justify-items: start; gap: var(--space-4); }
-.chip { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0.45rem 0.85rem; border-radius: var(--radius-lg); background: #fff; font-family: var(--font-ui); font-size: 0.875rem; font-weight: var(--fw-medium); color: var(--color-ink); }
-.square { width: 0.4rem; height: 0.4rem; background: var(--color-orange); }
-.photo { position: relative; width: 100%; max-width: 20rem; aspect-ratio: 4 / 3; margin-top: var(--space-3); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-tint); }
+.photo { position: relative; width: 100%; max-width: 20rem; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-tint); }
 .img { object-fit: cover; }
 .caption { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-ink); }
 .main { display: grid; align-content: start; gap: var(--space-6); }
 .statement { font-family: var(--font-display); font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.75rem); font-weight: var(--fw-semibold); line-height: 1.05; letter-spacing: -0.03em; color: var(--color-ink); }
-.accent { color: var(--color-accent); }
+.accent { color: var(--color-blue); }
 .lead { max-width: 44rem; font-family: var(--font-ui); font-size: var(--fs-base); font-weight: var(--fw-medium); line-height: 1.55; color: var(--color-ink-muted); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
 .textLink { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-ui); font-weight: var(--fw-medium); color: var(--color-accent); text-decoration: none; }
 .textLink:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-
-/* Stepped figures (Pactum): dark ruled band, top panels of stepped heights, orange rule, figure, note. */
-.stats { display: grid; margin-top: var(--space-10); border: 1px solid var(--color-line);  border-radius: var(--radius-lg); overflow: hidden; background: #fff; }
-.stats.stats { list-style: none; padding-left: 0; margin-bottom: 0; }
-@media (--md) { .stats { grid-template-columns: repeat(2, 1fr); } }
-@media (--lg) { .stats { grid-template-columns: repeat(4, 1fr); } }
-.stat { --panel: 4.5rem; display: grid; grid-template-rows: var(--panel) 4px auto 1fr; min-height: clamp(18rem, 14rem + 8vw, 22rem); border-top: 1px solid var(--color-line); }
-.stat:first-child { border-top: 0; }
-@media (--md) { .stat { border-top: 0; border-left: 1px solid var(--color-line); } .stat:nth-child(odd) { border-left: 0; } .stat:nth-child(n + 3) { border-top: 1px solid var(--color-line); } }
-@media (--lg) {
-  .stat:nth-child(odd) { border-left: 1px solid var(--color-line); } .stat:first-child { border-left: 0; } .stat:nth-child(n + 3) { border-top: 0; }
-  .stat[data-step="0"] { --panel: 5rem; } .stat[data-step="1"] { --panel: 7.5rem; } .stat[data-step="2"] { --panel: 5rem; } .stat[data-step="3"] { --panel: 9rem; }
-}
-.panel { display: block; background: #fdf3ee; }
-.stat[data-step="3"] .panel { background: #fbe3d8; }
-.statLabel { display: block; padding: 1.25rem 1.25rem 0; font-family: var(--font-ui); font-size: 0.875rem; font-weight: var(--fw-semibold); color: var(--color-ink); }
-.rule { display: block; background: var(--color-cta); transform-origin: left; }
-.value { padding: 1.25rem 1.25rem 0; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: clamp(2.75rem, 2rem + 2vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; color: var(--color-cta); }
-.text { align-self: end; max-width: 16rem; padding: 1.25rem; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.45; color: var(--color-ink-muted); }
-.statsNote { margin-top: var(--space-5); text-align: center; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-ink-muted); }
-
-/* Motion (Pactum): the band fades up, then each orange rule grows across from the left, 0.1s apart. */
-@media (prefers-reduced-motion: no-preference) {
-  .stats[data-in] { opacity: 1; transform: none; }
-  .stats[data-fx] .rule { transform: scaleX(0.25); transition: transform 1.4s var(--ease-out); }
-  .stats[data-in] .rule { transform: none; }
-  .stats[data-in] .stat[data-step="1"] .rule { transition-delay: 100ms; }
-  .stats[data-in] .stat[data-step="2"] .rule { transition-delay: 200ms; }
-  .stats[data-in] .stat[data-step="3"] .rule { transition-delay: 300ms; }
-}

@@ -8,7 +8,7 @@
   background: var(--color-paper);
   transition: background-color var(--dur-base) var(--ease-out);
 }
-.media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-md); background: #e9e9e9; overflow: hidden; }
+.media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-md); background: #f6f6f6; overflow: hidden; }
 .image, .artWrap { width: 100%; height: 100%; transition: transform 0.6s var(--ease-out); }
 .image { object-fit: cover; }
 .artWrap { display: grid; place-items: center; }
@@ -36,7 +36,7 @@
 .link:focus-visible { outline: none; }
 .card:has(.link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .text { font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: var(--color-ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0.875rem; padding: 1rem 0 0.5rem; border-top: 1px solid #e3e3e3; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0.875rem; padding: 1rem 0 0.5rem; border-top: 1px solid var(--color-line); }
 .priceWrap { font-family: var(--font-ui); }
 .price { font-size: 1.125rem; font-weight: 600; color: var(--color-ink); }
 .unit { font-size: 0.8125rem; font-weight: 500; color: var(--color-ink-muted); }
@@ -54,7 +54,7 @@
 }
 @media (--hover) {
   .card:hover .image, .card:hover .artWrap { transform: scale(1.04); }
-  .card:hover .arrow { background: var(--color-cta); color: #fff; }
+  .card:hover .arrow { background: var(--color-cta); color: var(--color-cta-contrast); }
 }
 @media (prefers-reduced-motion: reduce) { .image, .artWrap, .arrow { transition: none; } }
 
@@ -95,20 +95,20 @@
   font-weight: 600;
   color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: rgb(21 21 21 / 0.3);
+  text-decoration-color: rgb(5 63 92 / 0.3);
   text-underline-offset: 0.3em;
   transition: color 0.3s var(--ease-out), text-decoration-color 0.3s var(--ease-out);
 }
 @media (--hover) {
-  .card:hover { --card-bg: #fff; background: #fff; border-color: rgb(21 21 21 / 0.22); }
-  .card:hover .title, .card:hover .view { color: var(--color-cta); }
+  .card:hover { --card-bg: #fff; background: #fff; border-color: rgb(3 34 51 / 0.22); }
+  .card:hover .title, .card:hover .view { color: var(--color-accent); }
   .card:hover .view { text-decoration-color: currentColor; }
 }
-.card:has(.link:focus-visible) .view { color: var(--color-cta); }
+.card:has(.link:focus-visible) .view { color: var(--color-accent); }
 
 /* Capacity tag: white with ink text so it reads on any photo and matches the other tags. */
 .capacity.capacity { background: #fff; color: var(--color-ink); font-weight: 600; }
 
 /* Notch arrow: orange by default, deep ink on card hover. */
-.notch .arrow.arrow { background: var(--color-cta); color: #fff; transition: background-color 0.3s var(--ease-out); }
+.notch .arrow.arrow { background: var(--color-cta); color: var(--color-cta-contrast); transition: background-color 0.3s var(--ease-out); }
 @media (--hover) { .card:hover .notch .arrow.arrow { background: var(--color-ink); } }

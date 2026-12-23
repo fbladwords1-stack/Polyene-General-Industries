@@ -123,10 +123,6 @@ export function AboutArticle({
       <div ref={panelRef} className={styles.panelWrap}>
         <article key={page.slug} className={styles.panel} aria-live="polite">
           <header className={styles.head}>
-            <div className={styles.headMeta}>
-              <span className={styles.chip}>{page.kicker}</span>
-              <span className={styles.count}>{num(index)} / {num(pages.length - 1)}</span>
-            </div>
             <h2 className={styles.title}>{page.title}</h2>
             <p className={styles.intro}>{page.intro}</p>
           </header>
@@ -139,7 +135,6 @@ export function AboutArticle({
 
           {leadBlock && (
             <section className={cx(styles.card, styles.leadCard)}>
-              {leadBlock.heading && <p className={styles.leadLabel}>{leadBlock.heading}</p>}
               <p className={styles.lead}><Highlight text={leadBlock.body[0]} /></p>
               {leadBlock.body.length > 1 && <div className={styles.prose}>{leadBlock.body.slice(1).map((p) => <p key={p}><Highlight text={p} /></p>)}</div>}
             </section>

@@ -17,7 +17,7 @@ export default async function NotFound() {
       >
         <ProductSearch items={items} />
       </PageHero>
-      <Section kicker="Product lines" title="Browse the range">
+      <Section title="Browse the range">
         <ProductLineGrid lines={lines} />
       </Section>
     </>

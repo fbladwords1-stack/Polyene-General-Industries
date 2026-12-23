@@ -59,7 +59,7 @@
 .overlay {
   position: fixed;
   inset-inline: 0;
-  background: linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0));
+  background: linear-gradient(rgb(3 34 51 / 0.55), rgb(3 34 51 / 0));
   transition: background-color 0.3s var(--ease-out);
   --header-ink: #fff;
   --header-line: rgb(255 255 255 / 0.35);

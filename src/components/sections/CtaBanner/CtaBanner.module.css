@@ -1,7 +1,7 @@
 /* Pactum "Let's talk": tall photo under a soft dark wash, huge centered heading, one row of buttons. */
-.section { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(32rem, 24rem + 30vw, 56rem); overflow: hidden; padding-block: clamp(5rem, 3rem + 6vw, 9rem); background: #151515; color: #fff; }
+.section { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(32rem, 24rem + 30vw, 56rem); overflow: hidden; padding-block: clamp(5rem, 3rem + 6vw, 9rem); background: var(--color-dark); color: #fff; }
 .bgImage { z-index: -2; object-fit: cover; }
-.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(21 21 21 / 0.55) 0%, rgb(21 21 21 / 0.35) 45%, rgb(21 21 21 / 0.8) 100%); }
+.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(3 34 51 / 0.55) 0%, rgb(3 34 51 / 0.35) 45%, rgb(3 34 51 / 0.8) 100%); }
 .inner { display: grid; justify-items: center; gap: 2.25rem; }
 .head { display: grid; justify-items: center; gap: 1.5rem; max-width: 60rem; text-align: center; }
 .title { font-family: var(--font-display); font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.625rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; color: #fff; }

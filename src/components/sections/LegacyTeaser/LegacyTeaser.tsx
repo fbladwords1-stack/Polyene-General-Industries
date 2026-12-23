@@ -14,11 +14,10 @@ import styles from "./LegacyTeaser.module.css";
 export function LegacyTeaser({ milestones }: { milestones: Milestone[] }) {
   return (
     <>
-    <div className={styles.band}>
+    <div className={styles.band} id="our-legacy">
     <section className={styles.section} aria-labelledby="legacy-teaser">
       <div className={`${styles.panel} ${styles.light}`}>
         <div className={styles.lightTop} data-reveal="" data-fx="0">
-          <p className={styles.tag}><span className={styles.dot} aria-hidden="true" />Our legacy</p>
           <h2 id="legacy-teaser" className={styles.title}>From blown film to <span className="accent-word">debris chutes</span></h2>
           <p className={styles.lead}>
             Founded in Chennai in 1958, Polyene has moved from blown film to blow-moulded water pots, railway

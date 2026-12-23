@@ -29,7 +29,7 @@
 .box { position: relative; width: 1rem; height: 1rem; border: 1.5px solid var(--color-ink-muted); border-radius: var(--radius-sm); }
 .toggle[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
 .toggle[aria-pressed="true"] .box { border-color: var(--color-orange); background: var(--color-orange); }
-.toggle[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 0.28rem; top: 0.08rem; width: 0.28rem; height: 0.55rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.toggle[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 0.28rem; top: 0.08rem; width: 0.28rem; height: 0.55rem; border: solid var(--color-cta-contrast); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .reset {
   min-height: 2.75rem;
   border: 0;

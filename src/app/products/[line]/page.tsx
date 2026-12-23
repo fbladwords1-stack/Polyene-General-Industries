@@ -57,17 +57,17 @@ export default async function ProductLinePage({ params }: { params: Params }) {
         <p>{line.audience}</p>
       </PageHero>
 
-      <Section spacing="flush" kicker={`${products.length} products`} title="The range">
+      <Section spacing="flush" title="The range">
         <ProductFilters products={withBands} capacityOptions={capacityOptions} industryOptions={industryOptions} />
       </Section>
 
       {line.showComparison && products.length > 1 && (
-        <Section kicker="Compare" title="Key specifications">
+        <Section title="Key specifications">
           <ComparisonTable products={products} caption={`${line.name}: key specifications`} />
         </Section>
       )}
 
-      <Section kicker="Next steps" title="Datasheets and quotes" spacing="tight">
+      <Section title="Datasheets and quotes" spacing="tight">
         <LinkGrid
           headingLevel={3}
           items={[

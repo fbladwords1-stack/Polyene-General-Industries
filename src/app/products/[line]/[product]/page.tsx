@@ -55,7 +55,6 @@ export default async function ProductPage({ params }: { params: Params }) {
       />
       {related.length > 0 && (
         <Section
-          kicker={line.name}
           title="Related products"
           action={<Button href={`/products/${line.slug}/`} variant="secondary" arrow>All {line.name.toLowerCase()}</Button>}
         >

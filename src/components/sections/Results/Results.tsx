@@ -18,7 +18,7 @@ export function Results({ items }: { items: ResultCard[] }) {
   return (
     <div className={styles.wrap}>
       <div className={styles.head}>
-        <Heading kicker="Real-world use" title="Our products at work on real sites" />
+        <Heading title="Our products at work on real sites" />
         <div className={styles.nav}>
           <button type="button" className={styles.navBtn} onClick={() => go(-1)} aria-label="Previous example"><ArrowLeft size={18} /></button>
           <button type="button" className={styles.navBtn} onClick={() => go(1)} aria-label="Next example"><ArrowRight size={18} /></button>

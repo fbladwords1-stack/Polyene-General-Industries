@@ -16,7 +16,7 @@
 .headTitle { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-ink); }
 .seeAll { display: inline-flex; align-items: center; gap: 0.375rem; flex-shrink: 0; padding-bottom: 2px; border-bottom: 1px solid currentColor; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; color: var(--color-ink); text-decoration: none; transition: color 0.25s var(--ease-out); }
 .seeAll svg { transition: transform 0.3s var(--ease-out); }
-@media (--hover) { .seeAll:hover { color: var(--color-cta); } .seeAll:hover svg { transform: translateX(3px); } }
+@media (--hover) { .seeAll:hover { color: var(--color-accent); } .seeAll:hover svg { transform: translateX(3px); } }
 
 /* Meta: type with dot, date with icon */
 .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 500; color: var(--color-ink-muted); }
@@ -29,8 +29,7 @@
 /* ---------- Featured split hero ---------- */
 .hero { position: relative; display: grid; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-dark); }
 @media (--lg) { .hero { grid-template-columns: 1fr 1fr; min-height: 30rem; } }
-.heroText { position: relative; z-index: 1; display: grid; align-content: center; gap: var(--space-5); padding: clamp(1.75rem, 1rem + 3vw, 4rem); background: radial-gradient(90% 80% at 0% 100%, rgb(200 55 11 / 0.28), transparent 60%), var(--color-dark); }
-.heroKicker { font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-soft); }
+.heroText { position: relative; z-index: 1; display: grid; align-content: center; gap: var(--space-5); padding: clamp(1.75rem, 1rem + 3vw, 4rem); background: radial-gradient(90% 80% at 0% 100%, rgb(0 121 203 / 0.28), transparent 60%), var(--color-dark); }
 .heroTitle { max-width: 18ch; font-family: var(--font-display); font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
 .heroSummary { max-width: 34rem; font-family: var(--font-ui); font-size: 1.0625rem; font-weight: 500; line-height: 1.5; color: rgb(255 255 255 / 0.72); }
 .hero .meta { justify-content: flex-start; }
@@ -39,7 +38,7 @@
 .hero:has(.link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 @media (--hover) {
   .hero:hover .img { transform: scale(1.04); }
-  .hero:hover .heroCta { background: var(--color-cta); color: #fff; }
+  .hero:hover .heroCta { background: var(--color-cta); color: var(--color-cta-contrast); }
 }
 
 /* ---------- Photo cards ---------- */
@@ -57,8 +56,8 @@
 .card:has(.link:focus-visible) .cardMedia { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 @media (--hover) {
   .card:hover .img { transform: scale(1.05); }
-  .card:hover .cardTitle { color: var(--color-cta); }
-  .card:hover .cardChip { opacity: 1; transform: none; background: var(--color-cta); color: #fff; }
+  .card:hover .cardTitle { color: var(--color-accent); }
+  .card:hover .cardChip { opacity: 1; transform: none; background: var(--color-cta); color: var(--color-cta-contrast); }
 }
 
 /* ---------- Table + compact list ---------- */
@@ -70,7 +69,7 @@
 .table th { padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--color-line); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-align: left; text-transform: uppercase; color: var(--color-ink-muted); }
 .table td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--color-line); }
 .table tbody tr { position: relative; transition: background-color 0.25s var(--ease-out); }
-.table tbody tr:nth-child(odd) { background: #fbf8f5; }
+.table tbody tr:nth-child(odd) { background: #f6f6f6; }
 .table tbody tr:last-child td { border-bottom: 0; }
 .rank { display: inline-block; width: 1.5rem; color: var(--color-ink-muted); }
 .tableLink { font-weight: 600; color: var(--color-ink); text-decoration: none; }
@@ -78,8 +77,8 @@
 .tableLink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .tableGo { width: 3rem; color: var(--color-ink-muted); text-align: right; }
 @media (--hover) {
-  .table tbody tr:hover { background: #fdf3ee; }
-  .table tbody tr:hover .tableLink, .table tbody tr:hover .tableGo { color: var(--color-cta); }
+  .table tbody tr:hover { background: var(--color-tint-strong); }
+  .table tbody tr:hover .tableLink, .table tbody tr:hover .tableGo { color: var(--color-accent); }
 }
 
 .compactGrid { display: grid; gap: var(--space-4) var(--space-5); list-style: none; margin: 0; padding: 0; }
@@ -91,7 +90,7 @@
 .compact:has(.link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (--hover) {
   .compact:hover { background: #fff; border-color: var(--color-line); }
-  .compact:hover .compactTitle { color: var(--color-cta); }
+  .compact:hover .compactTitle { color: var(--color-accent); }
   .compact:hover .img { transform: scale(1.08); }
 }
 
@@ -104,16 +103,16 @@
 .filterOn { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
 .filterOn .count { color: rgb(255 255 255 / 0.65); }
 .filter:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@media (--hover) { .filter:hover { border-color: rgb(21 21 21 / 0.4); } }
+@media (--hover) { .filter:hover { border-color: rgb(5 63 92 / 0.4); } }
 
 /* ---------- Photo banner ---------- */
 .banner { position: relative; display: grid; align-items: end; overflow: hidden; min-height: clamp(22rem, 16rem + 16vw, 30rem); border-radius: var(--radius-lg); background: var(--color-dark); cursor: pointer; }
-.banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(21 21 21 / 0.1) 20%, rgb(21 21 21 / 0.85) 100%); }
+.banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(3 34 51 / 0.1) 20%, rgb(3 34 51 / 0.85) 100%); }
 .bannerText { position: relative; z-index: 1; display: grid; gap: var(--space-3); max-width: 46rem; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
 .bannerLabel { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; color: rgb(255 255 255 / 0.78); }
 .bannerTitle { font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; color: #fff; text-wrap: balance; }
 .bannerSummary { font-family: var(--font-ui); font-size: 1rem; font-weight: 500; line-height: 1.5; color: rgb(255 255 255 / 0.75); }
-.bannerChip { position: absolute; z-index: 1; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--color-cta); color: #fff; transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+.bannerChip { position: absolute; z-index: 1; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--color-cta); color: var(--color-cta-contrast); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
 .banner:has(.link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 @media (--hover) {
   .banner:hover .img { transform: scale(1.04); }
@@ -137,8 +136,8 @@
 .lecture:has(.link:focus-visible) .lectureMedia { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 @media (--hover) {
   .lecture:hover .img { transform: scale(1.05); }
-  .lecture:hover .lectureYear { color: var(--color-cta); }
-  .lecture:hover .cardChip { opacity: 1; transform: none; background: var(--color-cta); color: #fff; }
+  .lecture:hover .lectureYear { color: var(--color-accent); }
+  .lecture:hover .cardChip { opacity: 1; transform: none; background: var(--color-cta); color: var(--color-cta-contrast); }
 }
 /* Posters: keep the top (titles) in view */
 .cardMedia .img { object-position: center 30%; }

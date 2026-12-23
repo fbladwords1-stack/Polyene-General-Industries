@@ -18,7 +18,6 @@ export function People({ rows }: { rows: PersonRow[] }) {
     <section id="founders-people" className={styles.section} aria-labelledby="leaders-title">
       <div className={styles.wrap}>
         <div className={styles.head} data-reveal="" data-fx="0">
-          <p className={styles.tag}><span className={styles.dot} aria-hidden="true" />Meet our people</p>
           <h2 id="leaders-title" className={styles.title}>The people behind Polyene, from the founder to the <span className="accent-word">quality lab</span>.</h2>
         </div>
         <div className={styles.grid}>

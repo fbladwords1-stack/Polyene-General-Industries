@@ -8,19 +8,19 @@
   .slideOn .slideImg { animation: var(--kf-settle, none) 7s var(--ease-out) both; }
 }
 .shade { position: absolute; inset: 0; background:
-  linear-gradient(90deg, rgb(10 10 10 / 0.72) 0%, rgb(10 10 10 / 0.3) 55%, rgb(10 10 10 / 0) 100%),
-  linear-gradient(0deg, rgb(10 10 10 / 0.75) 0%, transparent 50%); }
+  linear-gradient(90deg, rgb(3 34 51 / 0.72) 0%, rgb(3 34 51 / 0.3) 55%, rgb(3 34 51 / 0) 100%),
+  linear-gradient(0deg, rgb(3 34 51 / 0.75) 0%, transparent 50%); }
 
 .content { position: absolute; inset: 0; display: grid; align-content: end; gap: var(--space-5);
   padding: calc(var(--header-height) + var(--space-8)) var(--container-pad) clamp(6rem, 14vh, 9rem);
-  width: 100%; max-width: 96rem; margin-inline: auto; }
+  width: 100%; max-width: var(--container-max); margin-inline: auto; }
 .h1Label { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-semibold); letter-spacing: 0.02em; color: rgb(255 255 255 / 0.85); display: flex; align-items: center; gap: var(--space-3); }
 .h1Label::before { content: ""; width: 2rem; height: 2px; background: var(--color-orange); }
 .message { display: grid; gap: var(--space-4); max-width: 46rem; }
 .eyebrow { font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-accent-soft); }
 .statement { font-family: var(--font-display); font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); font-weight: var(--fw-semibold); line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
-.more { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 3rem; padding: 0 var(--space-2) 0 var(--space-5); border-radius: var(--radius-md); background: var(--color-cta); color: #fff; font-family: var(--font-ui); font-weight: var(--fw-semibold); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out); }
+.more { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 3rem; padding: 0 var(--space-2) 0 var(--space-5); border-radius: var(--radius-md); background: var(--color-cta); color: var(--color-cta-contrast); font-family: var(--font-ui); font-weight: var(--fw-semibold); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out); }
 .more:hover { background: var(--color-cta-hover); }
 .moreArrow { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: rgb(0 0 0 / 0.16); transition: transform var(--dur-fast) var(--ease-out); }
 .more:hover .moreArrow { transform: translateX(3px); }
@@ -33,9 +33,9 @@
 .lead { font-family: var(--font-ui); font-weight: var(--fw-medium); }
 .more { border-radius: 4px 4px 14px 4px; padding: 6px 6px 6px 18px; font-weight: var(--fw-medium); background: #fff; color: var(--color-ink); }
 .more:hover { background: var(--color-tint); }
-.moreArrow { width: 2.5rem; height: 2.5rem; border-radius: 4px 4px 8px 4px; background: var(--color-cta); color: #fff; }
+.moreArrow { width: 2.5rem; height: 2.5rem; border-radius: 4px 4px 8px 4px; background: var(--color-cta); color: var(--color-cta-contrast); }
 .ghost { border-radius: 4px 4px 14px 4px; min-height: 3.25rem; font-weight: var(--fw-medium); }
-.meta { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; gap: var(--space-4); width: 100%; max-width: 96rem; margin-inline: auto; padding: var(--space-5) var(--container-pad); border-top: 1px solid rgb(255 255 255 / 0.15); font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: rgb(255 255 255 / 0.8); }
+.meta { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; gap: var(--space-4); width: 100%; max-width: var(--container-max); margin-inline: auto; padding: var(--space-5) var(--container-pad); border-top: 1px solid rgb(255 255 255 / 0.15); font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: rgb(255 255 255 / 0.8); }
 .scroll { display: inline-flex; align-items: center; gap: var(--space-2); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-xs); }
 .scroll:hover { color: var(--color-accent-soft); }
 @media (min-width: 96rem) { .meta { left: 50%; translate: -50% 0; } }

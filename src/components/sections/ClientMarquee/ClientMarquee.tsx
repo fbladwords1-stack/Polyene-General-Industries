@@ -37,9 +37,9 @@ export function ClientMarquee({ clients }: { clients: Client[] }) {
     </li>
   );
   return (
-    <section className={styles.section} aria-labelledby="clients-title">
+    <section id="clients-testimonials" className={styles.section} aria-labelledby="clients-title">
       <Container className={styles.head}>
-        <Heading tone="light" kicker="Our clients" title={<span id="clients-title">Builders and hospitals that work with <span className="accent-word">us</span></span>} />
+        <Heading title={<span id="clients-title">Builders and hospitals that work with <span className="accent-word">us</span></span>} />
         <p className={styles.sub}>Construction companies, hospitals and manufacturers across India.</p>
       </Container>
       {/* The slider runs inside the inner container, so its ends line up with the heading. */}

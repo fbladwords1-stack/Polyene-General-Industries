@@ -26,7 +26,6 @@ export function NewsHero({ item }: { item: NewsItem }) {
     <Container>
       <article className={styles.hero}>
         <div className={styles.heroText}>
-          <p className={styles.heroKicker}>Latest from Polyene</p>
           <h2 className={styles.heroTitle}>
             <Link href={href(item)} className={styles.link}>{item.title}</Link>
           </h2>

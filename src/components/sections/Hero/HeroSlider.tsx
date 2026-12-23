@@ -16,7 +16,7 @@ export function HeroSlider({ image, videos, heading, eyebrow, text, cta, href }:
       </div>
       <div className={styles.shade} aria-hidden="true" />
       {/* Same text block as the About banner: large title, then a ruled row with the label,
-          a thin vertical line, and the intro with the buttons. */}
+          a thin vertical line, and the intro with the button. */}
       <div className={styles.content}>
         <h1 id="hero-title" className={styles.statement}>{heading}</h1>
         <div className={styles.row}>

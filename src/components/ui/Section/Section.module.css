@@ -14,7 +14,7 @@
   background: var(--color-primary);
   color: #fff;
   --band-kicker: var(--color-accent-soft);
-  --band-muted: #cfcbca;
+  --band-muted: #c9dce5;
   --band-line: rgb(255 255 255 / 0.18);
   --band-cell: rgb(255 255 255 / 0.04);
   --band-ink: #fff;

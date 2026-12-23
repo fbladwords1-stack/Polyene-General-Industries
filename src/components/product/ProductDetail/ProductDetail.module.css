@@ -10,9 +10,7 @@
 
 /* Name */
 .head { display: grid; gap: 1.25rem; padding-bottom: 2.25rem; border-bottom: 1px solid var(--color-line); }
-.eyebrow { display: inline-flex; align-items: center; gap: 1rem; width: fit-content; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-ink); text-decoration: none; }
-.eyebrow:hover { color: var(--color-accent); }
-.title { font-family: var(--font-display); font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; color: var(--color-accent); text-wrap: balance; }
+.title { font-family: var(--font-display); font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; color: var(--color-blue); text-wrap: balance; }
 .lead { font-family: var(--font-ui); font-size: 1.1875rem; font-weight: 500; line-height: 1.45; color: var(--color-ink-muted); }
 
 /* Sections */
@@ -49,7 +47,7 @@ a.datasheet:hover { color: var(--color-ink); }
 .summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 0.5rem; list-style: none; cursor: pointer; }
 .summary::-webkit-details-marker { display: none; }
 .summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-.chev { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid rgb(21 21 21 / 0.2); border-radius: var(--radius-md); color: var(--color-ink); transition: transform 0.25s var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.chev { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid rgb(3 34 51 / 0.2); border-radius: var(--radius-md); color: var(--color-ink); transition: transform 0.25s var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 .summary:hover .chev { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
 .specs[open] .chev { transform: rotate(180deg); }
 .specs:not([open]) .summary { padding-bottom: 0; }
@@ -63,3 +61,25 @@ a.datasheet:hover { color: var(--color-ink); }
 }
 @keyframes priceIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .block { padding-bottom: 2.25rem; border-bottom: 1px solid var(--color-line); }
+
+/* Desktop: specifications fill the space under the photo; name, price and quote stay in view on the right. */
+@media (--lg) {
+  .grid.grid { grid-template-areas: "gallery info" "specs info"; grid-template-rows: auto 1fr; row-gap: 2.5rem; }
+  .gallery.gallery { grid-area: gallery; position: static; }
+  .specs { grid-area: specs; align-self: start; }
+  .info { grid-area: info; align-self: start; position: sticky; top: min(var(--header-height) + 1.5rem, 100dvh - var(--info-h, 0px) - 1.5rem); }
+  .info .block { padding-bottom: 0; border-bottom: 0; }
+}
+
+/* Large screens: wider photo side, bigger name and price, specifications in two columns. */
+@media (min-width: 100em) {
+  .grid.grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(4rem, 4.5vw, 6rem); }
+  .title { font-size: clamp(2.75rem, 1rem + 2vw, 3.5rem); }
+  .lead { font-size: 1.3125rem; }
+  .price { font-size: clamp(2.75rem, 1.25rem + 1.6vw, 3.25rem); }
+  .moq { font-size: 2rem; line-height: 1.6; }
+  .rows.rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+  .row { grid-template-columns: 1fr; align-content: start; gap: 0.2rem; }
+  .row dt { font-size: 1rem; }
+  .row:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

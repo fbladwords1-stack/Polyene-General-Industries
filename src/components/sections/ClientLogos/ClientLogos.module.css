@@ -24,7 +24,7 @@
 .ctaLink { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--band-accent-ink, #fff); font-weight: var(--fw-medium); text-decoration: none; }
 .ctaLink::after { content: ""; position: absolute; inset: 0; }
 .cta { position: relative; }
-.arrow { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 4px 4px 8px 4px; background: var(--color-cta); color: #fff; transition: background-color var(--dur-fast) var(--ease-out); }
+.arrow { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 4px 4px 8px 4px; background: var(--color-cta); color: var(--color-cta-contrast); transition: background-color var(--dur-fast) var(--ease-out); }
 .arrow svg { transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
 .ctaLink { gap: var(--space-3); }
 @media (--hover) { .cta:hover .arrow svg { transform: none; } }

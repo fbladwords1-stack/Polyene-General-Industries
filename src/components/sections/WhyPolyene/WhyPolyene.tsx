@@ -24,7 +24,6 @@ export function WhyPolyene() {
 
         <div className={styles.card}>
           <div className={styles.cardBody}>
-            <p className={styles.kicker}><span className={styles.square} aria-hidden="true" />Why Polyene</p>
             <h2 id="why-title" className={styles.title}>Products you can count on</h2>
             <p className={styles.intro}>Blow-moulded in our own plant in Guindy, Chennai, since 1958, and tested in our own lab.</p>
           </div>

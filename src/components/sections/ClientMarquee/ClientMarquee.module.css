@@ -1,4 +1,4 @@
-.section { padding-top: var(--section-gap); }
+.section { padding-top: var(--section-gap); background: #fff; scroll-margin-top: var(--header-height); }
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-5); }
 .sub { max-width: 24rem; font-family: var(--font-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--color-ink-muted); }
 .wrap { overflow: hidden; margin-top: var(--space-8); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -8,7 +8,7 @@
   .wrap:hover .track { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) { .track { flex-wrap: wrap; width: auto; justify-content: center; } .track > [aria-hidden] { display: none; } }
-.tile { display: grid; place-items: center; width: 13rem; height: 6.5rem; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-tint); }
+.tile { display: grid; place-items: center; width: 13rem; height: 6.5rem; padding: var(--space-4); border-radius: 4px; background: var(--color-tint); }
 .name { font-family: var(--font-display); font-size: var(--fs-base); font-weight: var(--fw-semibold); text-align: center; line-height: 1.2; color: var(--color-ink); }
 .logo { max-width: 100%; max-height: 3rem; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
 .tile:hover .logo { filter: none; opacity: 1; }
@@ -16,21 +16,6 @@
 .talkText { display: grid; gap: var(--space-1); }
 .talkTitle { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--color-ink); }
 .talkSub { font-family: var(--font-ui); font-weight: var(--fw-medium); color: var(--color-ink-muted); }
-
-/* Dark band: breaks the run of light sections between Results and Why Polyene. */
-.section.section { padding-block: var(--section-gap); background: #151515; color: #fff; }
-.sub.sub { color: var(--color-dark-muted, rgb(255 255 255 / 0.68)); }
-.wrap.wrap { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.tile.tile { border: 1px solid rgb(255 255 255 / 0.1); border-radius: 4px; background: rgb(255 255 255 / 0.05); transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
-.name.name { color: #fff; }
-.logo.logo { filter: grayscale(1) brightness(0) invert(1); opacity: 0.8; }
-@media (--hover) {
-  .tile.tile:hover { border-color: rgb(255 255 255 / 0.22); background: rgb(255 255 255 / 0.09); }
-  .tile.tile:hover .logo { filter: grayscale(1) brightness(0) invert(1); opacity: 1; }
-}
-.talk.talk { border-top-color: rgb(255 255 255 / 0.14); }
-.talkTitle.talkTitle { color: #fff; }
-.talkSub.talkSub { color: var(--color-dark-muted, rgb(255 255 255 / 0.68)); }
 
 /* Inside the container: a short fade at each end only, so the cards stop at the container edges. */
 .wrap.wrap.wrap { mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }

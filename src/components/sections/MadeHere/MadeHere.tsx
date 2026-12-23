@@ -18,7 +18,6 @@ export function MadeHere({ figure, figureText, items }: { figure: string; figure
     <section className={styles.section} aria-labelledby="made-title">
       <Container>
         <div className={styles.head}>
-          <p className={styles.tag}><span className={styles.dot} aria-hidden="true" />What we make</p>
           <h2 id="made-title" className={styles.title}>
             Hollow HDPE products for liquids, hospitals, water and <span className="accent-word">building sites</span>.
           </h2>

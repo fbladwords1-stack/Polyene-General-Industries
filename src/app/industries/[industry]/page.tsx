@@ -42,10 +42,10 @@ export default async function IndustryPage({ params }: { params: Params }) {
       >
         <p>{industry.intro}</p>
       </PageHero>
-      <Section spacing="flush" kicker={`${products.length} products`} title="Products for this industry">
+      <Section spacing="flush" title="Products for this industry">
         <ProductGrid products={products} />
       </Section>
-      <Section kicker="More" title="Other industries">
+      <Section title="Other industries">
         <LinkGrid
           headingLevel={3}
           items={others.map((i) => ({ label: i.name, href: `/industries/${i.slug}/`, description: i.need, thumb: i.image }))}
