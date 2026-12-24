@@ -2,7 +2,6 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, CornerDownLeft, Search as SearchIcon, X } from "lucide-react";
 import styles from "./Search.module.css";
 
@@ -50,7 +49,6 @@ export function Search({ items }: { items: SearchItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
 
@@ -109,7 +107,7 @@ export function Search({ items }: { items: SearchItem[] }) {
     if (!results.length) return;
     if (e.key === "ArrowDown") { e.preventDefault(); setSel((s) => (s + 1) % results.length); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => (s - 1 + results.length) % results.length); }
-    else if (e.key === "Enter") { e.preventDefault(); close(); router.push(results[sel].href); }
+    else if (e.key === "Enter") { e.preventDefault(); listRef.current?.querySelector<HTMLElement>(`[data-index="${sel}"]`)?.click(); }
   };
 
   let index = -1;

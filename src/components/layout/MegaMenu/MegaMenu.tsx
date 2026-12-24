@@ -120,7 +120,7 @@ export function MegaMenu({ label, data, active }: MegaMenuProps) {
         <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className={cx(styles.chev, open && styles.chevOpen)} />
       </button>
 
-      <div ref={panelRef} id={id} className={cx(styles.panel, open && styles.open)} inert={!open} aria-hidden={!open}>
+      <div ref={panelRef} id={id} className={cx(styles.panel, open && styles.open)} inert={!open} aria-hidden={!open} onClick={(e) => { if ((e.target as Element).closest("a")) { clear(); setOpen(false); } }}>
         <div className={styles.inner}>
           <div className={styles.main}>
             <div className={styles.head}>

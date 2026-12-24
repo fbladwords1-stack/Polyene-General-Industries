@@ -35,7 +35,7 @@ export async function buildSearchIndex(): Promise<SearchItem[]> {
       text: clip(`${l.description} ${l.audience ?? ""}`), image: thumb(l.image?.src),
     })),
     ...about.map((p) => ({
-      label: p.kicker, href: `/about/#${p.slug}`, type: "Company", summary: p.intro, text: clip(`${p.title} ${textOf(p.blocks)}`),
+      label: p.kicker, href: `/about/${p.slug}/#content`, type: "Company", summary: p.intro, text: clip(`${p.title} ${textOf(p.blocks)}`),
     })),
     { label: "Company overview", href: "/about/", type: "Company", summary: "Founded in 1958 by the late M. Parthasarathy, led today by Managing Director M. Narayan.", text: "Founder, leadership and managing director. Plant in the T.V.K. Industrial Estate, Guindy, Chennai." },
     ...milestones.map((m) => ({

@@ -79,7 +79,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
         if (url.origin !== window.location.origin || !url.hash) return;
         const id = decodeURIComponent(url.hash.slice(1));
         e.preventDefault();
-        e.stopPropagation();
+        // The click still reaches menus and the search popup, so they can close themselves;
+        // next/link skips its own navigation once the default is prevented.
         if (url.pathname === window.location.pathname) {
           // Same page: just glide to the section.
           const target = document.getElementById(id);

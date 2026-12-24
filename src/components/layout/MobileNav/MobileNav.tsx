@@ -69,7 +69,7 @@ export function MobileNav({ items, menus }: MobileNavProps) {
           <span />
         </span>
       </button>
-      <div id="mobile-nav" ref={panelRef} className={styles.panel} hidden={!open}>
+      <div id="mobile-nav" ref={panelRef} className={styles.panel} hidden={!open} onClick={(e) => { if ((e.target as Element).closest("a")) setOpen(false); }}>
         <nav aria-label="Mobile">
           <ul className={styles.list} role="list">
             {items.map((item, idx) => {
