@@ -10,6 +10,6 @@
   white-space: nowrap;
 }
 .neutral { background: var(--color-surface); color: var(--color-ink-muted); border: 1px solid var(--color-line); }
-.primary { background: var(--color-tint); color: var(--color-primary); }
+.primary { background: var(--color-tint); color: var(--color-ink); }
 .success { background: #e5f3ec; color: var(--color-success); }
 .warning { background: #fff4dc; color: #7a5300; }

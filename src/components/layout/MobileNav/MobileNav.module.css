@@ -14,7 +14,7 @@
   z-index: calc(var(--z-overlay) + 1);
 }
 .bars { display: grid; gap: 5px; width: 18px; }
-.bars span { display: block; height: 1.5px; background: var(--color-ink); border-radius: 2px; transition: transform var(--dur-fast) var(--ease-out); }
+.bars span { display: block; height: 1.5px; background: var(--color-primary); border-radius: 2px; transition: transform var(--dur-fast) var(--ease-out); }
 .bars[data-open="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
 .bars[data-open="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 .panel {
@@ -48,16 +48,16 @@
 .top::-webkit-details-marker { display: none; }
 .top:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 a.top { grid-template-columns: 1.75rem 1fr auto; }
-.num { font-family: var(--font-ui); font-size: 0.75rem; font-weight: var(--fw-semibold); letter-spacing: 0.04em; color: var(--color-accent); }
+.num { font-family: var(--font-ui); font-size: 0.75rem; font-weight: var(--fw-semibold); letter-spacing: 0.04em; color: var(--color-ink-muted); }
 .topLabel { font-family: var(--font-display); font-size: 1.375rem; font-weight: var(--fw-semibold); letter-spacing: -0.02em; line-height: 1.1; }
 .top[aria-current="page"] .topLabel, .group[open] .topLabel { color: var(--color-ink); }
 .count { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding-inline: 0.4rem; border-radius: 4px; background: #f6f6f6; font-family: var(--font-ui); font-size: 0.75rem; font-weight: var(--fw-semibold); color: var(--color-ink-muted); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-.group[open] .count { background: var(--color-ink); color: #fff; }
+.group[open] .count { background: var(--color-primary); color: #fff; }
 .chev { color: var(--color-ink); transition: transform var(--dur-fast) var(--ease-out); }
 .group[open] .chev { transform: rotate(180deg); }
 
 /* Our button arrow chip */
-.chip { display: inline-grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 4px 4px 8px 4px; background: var(--color-cta); color: var(--color-cta-contrast); }
+.chip { display: inline-grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 4px 4px 8px 4px; background: var(--color-blue); color: #fff; }
 .chipSm { width: 1.75rem; height: 1.75rem; }
 .chip svg { transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
 
@@ -76,7 +76,7 @@ a.top { grid-template-columns: 1.75rem 1fr auto; }
 .card { display: grid; gap: 0; height: 100%; padding: 0.3rem; border: 1px solid var(--color-line); border-radius: 4px; background: #fff; color: var(--color-ink); text-decoration: none; transition: border-color var(--dur-fast) var(--ease-out); }
 .cardImg { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; background: #f6f6f6; }
 .cardName { padding: 0.55rem 0.35rem 0.35rem; font-family: var(--font-ui); font-size: 0.875rem; font-weight: var(--fw-semibold); line-height: 1.25; }
-.card[aria-current="page"], .card:active { border-color: var(--color-ink); }
+.card[aria-current="page"], .card:active { border-color: var(--color-primary); }
 .img { object-fit: cover; transition: transform 0.4s var(--ease-out); }
 
 /* Compact rows (about, resources) */
@@ -96,7 +96,7 @@ a.top { grid-template-columns: 1.75rem 1fr auto; }
   .top:hover .chip svg, .all:hover .chip svg, .cta:hover .chip svg { transform: none; }
 }
 
-/* Request a Quote: our CTA button shape with the dark arrow chip */
+/* Request a Quote: same clear outline style as the menu bar button */
 .cta {
   display: flex;
   justify-content: space-between;
@@ -106,10 +106,11 @@ a.top { grid-template-columns: 1.75rem 1fr auto; }
   min-height: 3.25rem;
   padding: 6px 6px 6px 18px;
   border-radius: 4px 4px 14px;
-  background: var(--color-cta);
-  color: var(--color-cta-contrast);
+  border: 1px solid rgb(5 63 92 / 0.35);
+  background: none;
+  color: var(--color-ink);
   font-family: var(--font-ui);
   font-weight: var(--fw-semibold);
   text-decoration: none;
 }
-.cta .chip { width: 2.5rem; height: 2.5rem; background: var(--color-primary); color: #fff; }
+.cta .chip { width: 2.5rem; height: 2.5rem; background: var(--color-blue); color: #fff; }

@@ -33,12 +33,13 @@
 .heroTitle { max-width: 18ch; font-family: var(--font-display); font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
 .heroSummary { max-width: 34rem; font-family: var(--font-ui); font-size: 1.0625rem; font-weight: 500; line-height: 1.5; color: rgb(255 255 255 / 0.72); }
 .hero .meta { justify-content: flex-start; }
-.heroCta { display: inline-flex; align-items: center; gap: 0.625rem; justify-self: start; padding: 0.7rem 0.75rem 0.7rem 1.125rem; border-radius: 4px 4px 14px; background: #fff; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+.heroChip { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 4px 4px 8px; background: var(--color-cta); color: var(--color-cta-contrast); }
+.heroCta { display: inline-flex; align-items: center; gap: 0.625rem; justify-self: start; padding: 6px 6px 6px 1.125rem; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 4px 4px 14px; background: rgb(255 255 255 / 0.08); color: #fff; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600; transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
 .heroMedia { position: relative; min-height: 16rem; }
 .hero:has(.link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 @media (--hover) {
   .hero:hover .img { transform: scale(1.04); }
-  .hero:hover .heroCta { background: var(--color-cta); color: var(--color-cta-contrast); }
+  .hero:hover .heroCta { background: rgb(255 255 255 / 0.18); }
 }
 
 /* ---------- Photo cards ---------- */
@@ -57,7 +58,7 @@
 @media (--hover) {
   .card:hover .img { transform: scale(1.05); }
   .card:hover .cardTitle { color: var(--color-accent); }
-  .card:hover .cardChip { opacity: 1; transform: none; background: var(--color-cta); color: var(--color-cta-contrast); }
+  .card:hover .cardChip { opacity: 1; transform: none; background: var(--color-blue); color: #fff; }
 }
 
 /* ---------- Table + compact list ---------- */
@@ -100,7 +101,7 @@
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .filter { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.875rem; border: 1px solid var(--color-line); border-radius: var(--radius-md); background: #fff; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; color: var(--color-ink); cursor: pointer; transition: border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out), color 0.25s var(--ease-out); }
 .count { color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
-.filterOn { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
+.filterOn { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
 .filterOn .count { color: rgb(255 255 255 / 0.65); }
 .filter:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (--hover) { .filter:hover { border-color: rgb(5 63 92 / 0.4); } }
@@ -137,7 +138,7 @@
 @media (--hover) {
   .lecture:hover .img { transform: scale(1.05); }
   .lecture:hover .lectureYear { color: var(--color-accent); }
-  .lecture:hover .cardChip { opacity: 1; transform: none; background: var(--color-cta); color: var(--color-cta-contrast); }
+  .lecture:hover .cardChip { opacity: 1; transform: none; background: var(--color-blue); color: #fff; }
 }
 /* Posters: keep the top (titles) in view */
 .cardMedia .img { object-position: center 30%; }

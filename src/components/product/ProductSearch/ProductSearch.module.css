@@ -11,5 +11,5 @@
 .results { display: grid; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); overflow: hidden; }
 .results li a { display: block; padding: var(--space-3) var(--space-5); text-decoration: none; }
 .results li + li { border-top: 1px solid var(--color-line); }
-.results li a:hover { background: var(--color-paper); color: var(--color-primary); }
+.results li a:hover { background: var(--color-paper); color: var(--color-ink); }
 .empty { padding: var(--space-3) var(--space-5); color: var(--color-ink-muted); font-size: var(--fs-sm); }

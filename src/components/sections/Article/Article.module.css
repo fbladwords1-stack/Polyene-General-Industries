@@ -2,4 +2,4 @@
 .article section { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
 .article h2 { font-size: var(--fs-lg); }
 .article p { color: var(--color-ink-muted); }
-.article a { color: var(--color-primary); }
+.article a { color: var(--color-ink); }

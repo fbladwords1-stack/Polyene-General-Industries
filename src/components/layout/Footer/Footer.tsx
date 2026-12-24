@@ -21,7 +21,7 @@ export async function Footer() {
             <Logo tone="light" />
             <p className={styles.big}>Let&apos;s talk about your next order.</p>
             <p className={styles.note}>Questions about sizes, prices or delivery? Our team is happy to help.</p>
-            <Button href="/request-a-quote/" variant="cta" arrow className={styles.cta}>Request a Quote</Button>
+            <Button href="/request-a-quote/" variant="ghost" arrow className={styles.cta}>Request a Quote</Button>
           </div>
 
           <nav aria-label="Product lines" className={styles.col}>

@@ -31,7 +31,7 @@
   height: 2.25rem;
   border-radius: var(--radius-md);
   background: var(--color-tint);
-  color: var(--color-primary);
+  color: var(--color-ink);
   transition: transform var(--dur-base) var(--ease-out);
 }
 @media (--hover) {
@@ -62,7 +62,7 @@
 @media (--hover) {
   .card:hover { background: #f6f6f6; border-color: rgb(0 121 203 / 0.25); transform: translate3d(0, -4px, 0); }
   .card:hover .num { color: var(--color-accent); }
-  .card:hover .arrow { background: var(--color-cta); color: var(--color-cta-contrast); transform: none; }
+  .card:hover .arrow { background: var(--color-blue); color: #fff; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
 

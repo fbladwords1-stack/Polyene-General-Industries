@@ -106,7 +106,7 @@ export async function Header() {
         <MainNav items={items} menus={menus} />
         <div className={styles.actions}>
           <Search items={searchItems} />
-          <Button href="/request-a-quote/" variant="cta" arrow className={styles.cta}>Request a Quote</Button>
+          <Button href="/request-a-quote/" arrow className={styles.cta}>Request a Quote</Button>
           <MobileNav items={items} menus={menus} />
         </div>
       </Container>

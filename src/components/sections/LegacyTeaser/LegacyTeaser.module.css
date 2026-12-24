@@ -6,9 +6,9 @@
 .lightTop { display: grid; gap: var(--space-5); max-width: 34rem; }
 .title { font-family: var(--font-display); font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem); font-weight: var(--fw-semibold); line-height: 1.08; letter-spacing: -0.03em; color: var(--color-ink); text-wrap: balance; }
 .lead { font-family: var(--font-ui); font-size: var(--fs-base); font-weight: var(--fw-medium); line-height: 1.55; color: var(--color-ink-muted); }
-.figures { display: grid; grid-template-columns: 1fr 1fr; max-width: 30rem; margin: 0; border: 1px solid var(--color-ink); border-bottom-width: 4px; background: #fff; }
+.figures { display: grid; grid-template-columns: 1fr 1fr; max-width: 30rem; margin: 0; border: 1px solid var(--color-primary); border-bottom-width: 4px; background: #fff; }
 .figure { display: grid; align-content: space-between; gap: var(--space-6); min-height: 11rem; padding: 1.5rem; }
-.figure + .figure { border-left: 1px solid var(--color-ink); }
+.figure + .figure { border-left: 1px solid var(--color-primary); }
 .figureValue { font-family: var(--font-display); font-size: clamp(2.5rem, 2rem + 1.6vw, 3.5rem); font-weight: var(--fw-semibold); line-height: 1; letter-spacing: -0.03em; color: var(--color-ink); }
 .figureText { margin: 0; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.45; color: var(--color-ink-muted); }
 

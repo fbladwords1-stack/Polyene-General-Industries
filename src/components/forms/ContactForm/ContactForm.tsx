@@ -34,7 +34,7 @@ export function ContactForm({ dark = false, submitLabel = "Send message" }: { da
       </div>
       <Turnstile />
       <div>
-        <Button type="submit" variant={dark ? "cta" : "primary"} arrow disabled={pending}>{pending ? "Sending..." : submitLabel}</Button>
+        <Button type="submit" variant={dark ? "ghost" : "outline"} arrow disabled={pending}>{pending ? "Sending..." : submitLabel}</Button>
       </div>
     </form>
   );

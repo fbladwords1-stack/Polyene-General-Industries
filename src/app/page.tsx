@@ -54,7 +54,7 @@ export default async function HomePage() {
       <MadeHere figure={`${products.length}+`} figureText="Products in the range today, from small cans to modular chute segments." items={madeItems} />
       <Section
         title="Find the right container for your sector"
-        action={<Button href="/industries/" variant="secondary" arrow>All industries</Button>}
+        action={<Button href="/industries/" arrow>All industries</Button>}
         className={home.fit}
       >
         <IndustryTabs items={tabs} />

@@ -10,7 +10,7 @@
   flex: none;
   border-radius: var(--radius-sm);
   background: var(--color-tint);
-  color: var(--color-primary);
+  color: var(--color-ink);
   font-size: 0.6875rem;
   font-weight: var(--fw-semibold);
   letter-spacing: 0.05em;
@@ -18,5 +18,5 @@
 .text { display: grid; flex: 1; }
 .title { font-weight: var(--fw-medium); }
 .meta { font-size: var(--fs-xs); color: var(--color-ink-muted); }
-.link { color: var(--color-primary); font-weight: var(--fw-medium); font-size: var(--fs-sm); }
+.link { color: var(--color-ink); font-weight: var(--fw-medium); font-size: var(--fs-sm); }
 .soon { font-size: var(--fs-xs); color: var(--color-ink-muted); }

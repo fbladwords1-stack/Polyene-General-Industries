@@ -5,7 +5,7 @@
 .range { display: flex; flex: 1; align-items: center; gap: 0.75rem; min-width: 10rem; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; color: var(--color-ink); }
 .range span { flex: 1; height: 1px; background: var(--color-line); }
 .nav { display: flex; gap: 0.5rem; }
-.navBtn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 4px 4px 14px; background: var(--color-ink); color: #fff; cursor: pointer; transition: background-color 0.3s var(--ease-out), opacity 0.3s var(--ease-out); }
+.navBtn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 4px 4px 14px; background: var(--color-primary); color: #fff; cursor: pointer; transition: background-color 0.3s var(--ease-out), opacity 0.3s var(--ease-out); }
 .navBtn:disabled { opacity: 0.25; cursor: default; }
 .navBtn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (--hover) { .navBtn:not(:disabled):hover { background: var(--color-cta); color: var(--color-cta-contrast); } }
@@ -27,7 +27,7 @@
 .on .img { filter: none; transform: scale(1.05); }
 
 /* Axis */
-.year { position: relative; margin-right: -0.5rem; padding: 0.85rem 0.5rem 0.75rem 0; border-bottom: 1px solid var(--color-ink); }
+.year { position: relative; margin-right: -0.5rem; padding: 0.85rem 0.5rem 0.75rem 0; border-bottom: 1px solid var(--color-primary); }
 .year span { position: relative; z-index: 1; display: inline-block; padding: 0.2rem 0.6rem; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); white-space: nowrap; transition: color 0.35s var(--ease-out); }
 .year::before { content: ""; position: absolute; inset: 0 0.5rem -1px 0; background: var(--color-cta); transform: scaleY(0); transform-origin: top; transition: transform 0.45s var(--ease-out); }
 .on .year::before { transform: none; }
@@ -36,7 +36,7 @@
 .text { display: grid; align-content: start; gap: 0.5rem; padding: 0.9rem 0.25rem 0 0; transition: opacity 0.35s var(--ease-out); }
 .title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: var(--color-ink); }
 .desc { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.55; color: var(--color-ink-muted); }
-.on .title { color: var(--color-accent); }
+.on .title { color: var(--color-ink); }
 .col[data-level="4"] { --lv: 4; }
 .col[data-level="5"] { --lv: 5; }
 .col[data-level="6"] { --lv: 6; }

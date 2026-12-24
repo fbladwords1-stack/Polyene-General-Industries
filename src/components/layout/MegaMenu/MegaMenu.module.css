@@ -74,7 +74,8 @@
 .featureBody { display: grid; gap: var(--space-2); padding: var(--space-5); }
 .featureTitle { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 .featureText { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; line-height: 1.5; color: rgb(255 255 255 / 0.8); }
-.featureCta { display: inline-flex; align-items: center; justify-self: start; gap: var(--space-2); margin-top: var(--space-3); padding: 0.65rem 0.95rem; border-radius: 4px 4px 14px; background: var(--color-cta); color: var(--color-cta-contrast); font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.featureArrow { box-sizing: border-box; width: 2rem; height: 2rem; padding: 0.5rem; margin-left: 0.25rem; border-radius: 4px 4px 8px; background: var(--color-cta); color: var(--color-cta-contrast); }
+.featureCta { display: inline-flex; align-items: center; justify-self: start; gap: var(--space-2); margin-top: var(--space-3); padding: 5px 5px 5px 0.95rem; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 4px 4px 14px; background: rgb(255 255 255 / 0.08); color: #fff; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 .featureArrow { transition: transform var(--dur-base) var(--ease-out); }
 .feature:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 3px; }
 
@@ -82,11 +83,11 @@
   .link:hover { background: #fff; border-color: var(--color-line); }
   .link:hover .name { color: var(--color-accent); }
   .link:hover .thumbImage { transform: scale(1.06); }
-  .link:hover .go { opacity: 1; transform: translateX(2px); background: var(--color-cta); border-color: var(--color-cta); color: var(--color-cta-contrast); }
+  .link:hover .go { opacity: 1; transform: translateX(2px); background: var(--color-blue); border-color: var(--color-blue); color: #fff; }
   .all:hover { color: var(--color-accent); }
   .all:hover .allArrow { transform: translateX(3px); }
   .feature:hover .featureImage { transform: scale(1.04); }
-  .feature:hover .featureCta { background: #fff; color: var(--color-ink); }
+  .feature:hover .featureCta { background: rgb(255 255 255 / 0.18); }
   .feature:hover .featureArrow { transform: translateX(4px); }
 }
 

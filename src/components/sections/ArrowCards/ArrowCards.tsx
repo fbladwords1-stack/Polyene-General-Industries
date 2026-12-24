@@ -20,7 +20,7 @@ export function ArrowCards({ line1, line2, note, cta, cards }: {
             <span className={styles.line}>{line1}</span>
             <span className={styles.line}><ArrowRight className={styles.arrow} aria-hidden="true" strokeWidth={2.25} />{line2}</span>
           </h2>
-          {cta && <Button href={cta.href} variant="primary" arrow>{cta.label}</Button>}
+          {cta && <Button href={cta.href} arrow>{cta.label}</Button>}
         </div>
         {note && <p className={styles.note}>{note}</p>}
         <ul className={styles.grid} role="list">

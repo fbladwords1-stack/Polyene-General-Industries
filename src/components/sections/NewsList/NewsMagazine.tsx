@@ -31,7 +31,7 @@ export function NewsHero({ item }: { item: NewsItem }) {
           </h2>
           <p className={styles.heroSummary}>{item.summary}</p>
           <Meta item={item} light />
-          <span className={styles.heroCta} aria-hidden="true">Read the story <Swap size={16} /></span>
+          <span className={styles.heroCta} aria-hidden="true">Read the story <span className={styles.heroChip}><Swap size={16} /></span></span>
         </div>
         <div className={styles.heroMedia}>
           {item.cover && <Image src={item.cover.src} alt={item.cover.alt} fill priority sizes="(min-width: 64em) 50vw, 100vw" className={styles.img} />}

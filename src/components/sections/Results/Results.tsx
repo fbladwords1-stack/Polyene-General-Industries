@@ -37,7 +37,7 @@ export function Results({ items }: { items: ResultCard[] }) {
               <p className={styles.stat}>{it.stat}</p>
               <p className={styles.label}>{it.label}</p>
             </div>
-            <Button href={it.href} variant="light" arrow>View product</Button>
+            <Button href={it.href} variant="ghost" arrow>View product</Button>
           </div>
         </article>
         <div className={styles.photo}>

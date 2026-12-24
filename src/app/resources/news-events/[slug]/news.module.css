@@ -1,7 +1,7 @@
 .programme { display: grid; margin: 0; border-top: 1px solid var(--color-line); }
 .row { display: grid; gap: 0.25rem 1.5rem; padding: 0.875rem 0; border-bottom: 1px solid var(--color-line); }
 @media (--sm) { .row { grid-template-columns: 10rem 1fr; } }
-.time { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.time { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .item { margin: 0; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 500; line-height: 1.5; color: var(--color-ink); }
 .tags.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: var(--space-6) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid var(--color-line); }
 .tag { padding: 0.3rem 0.6rem; border-radius: var(--radius-md); background: #fff; border: 1px solid var(--color-line); font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 500; color: var(--color-ink-muted); }

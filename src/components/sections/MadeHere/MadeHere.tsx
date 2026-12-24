@@ -39,7 +39,7 @@ export function MadeHere({ figure, figureText, items }: { figure: string; figure
           ))}
           <li className={`${styles.cell} ${styles.more}`} data-reveal="" data-fx="3">
             <p className={styles.moreText}><strong className={styles.figure}>{figure}</strong> {figureText}</p>
-            <Button href="/products/" variant="cta" arrow>All products</Button>
+            <Button href="/products/" variant="ghost" arrow>All products</Button>
           </li>
         </ul>
       </Container>

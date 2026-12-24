@@ -41,7 +41,7 @@
   .kicker { align-self: stretch; padding-right: var(--space-8); border-right: 1px solid var(--color-line); }
   .withImage .kicker { border-right-color: rgb(255 255 255 / 0.45); }
 }
-.kicker { padding-top: 0.25rem; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: var(--fw-semibold); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); }
+.kicker { padding-top: 0.25rem; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: var(--fw-semibold); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-muted); }
 .withImage .kicker { color: rgb(255 255 255 / 0.85); }
 .side { display: grid; gap: var(--space-4); }
 .intro { font-family: var(--font-ui); font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); font-weight: var(--fw-medium); line-height: 1.5; color: var(--color-ink-muted); }

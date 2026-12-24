@@ -54,7 +54,7 @@
 }
 @media (--hover) {
   .card:hover .image, .card:hover .artWrap { transform: scale(1.04); }
-  .card:hover .arrow { background: var(--color-cta); color: var(--color-cta-contrast); }
+  .card:hover .arrow { background: var(--color-blue); color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .image, .artWrap, .arrow { transition: none; } }
 
@@ -109,6 +109,6 @@
 /* Capacity tag: white with ink text so it reads on any photo and matches the other tags. */
 .capacity.capacity { background: #fff; color: var(--color-ink); font-weight: 600; }
 
-/* Notch arrow: orange by default, deep ink on card hover. */
-.notch .arrow.arrow { background: var(--color-cta); color: var(--color-cta-contrast); transition: background-color 0.3s var(--ease-out); }
-@media (--hover) { .card:hover .notch .arrow.arrow { background: var(--color-ink); } }
+/* Notch arrow: logo blue by default, navy on card hover. */
+.notch .arrow.arrow { background: var(--color-blue); color: #fff; transition: background-color 0.3s var(--ease-out); }
+@media (--hover) { .card:hover .notch .arrow.arrow { background: var(--color-primary); } }

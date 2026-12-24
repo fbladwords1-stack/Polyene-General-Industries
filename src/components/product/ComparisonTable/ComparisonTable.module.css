@@ -5,5 +5,5 @@
 .table tbody tr:last-child > * { border-bottom: 0; }
 .table tbody th { font-weight: var(--fw-medium); }
 .table tbody th a { text-decoration: none; }
-.table tbody th a:hover { color: var(--color-primary); text-decoration: underline; }
+.table tbody th a:hover { color: var(--color-ink); text-decoration: underline; }
 .table td { color: var(--color-ink-muted); }

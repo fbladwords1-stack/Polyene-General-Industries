@@ -20,7 +20,7 @@ export function PlantBlock({ label, title, text, cta, images, features }: {
             <p className={styles.label}>{label}</p>
             <h2 className={styles.title}>{title}</h2>
             <p className={styles.text}>{text}</p>
-            <div><Button href={cta.href} variant="primary" arrow>{cta.label}</Button></div>
+            <div><Button href={cta.href} arrow>{cta.label}</Button></div>
           </div>
           <div className={styles.stack} aria-hidden="true">
             {images.map((img, i) => (

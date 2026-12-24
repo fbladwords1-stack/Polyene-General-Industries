@@ -46,7 +46,7 @@ export function Journey({ story, points, facts }: { story: string[]; points: str
               {rest.map((p) => <p key={p.slice(0, 20)} className={styles.journeyMuted}>{p}</p>)}
               <div className={styles.journeyActions}>
                 <Button href="/products/" arrow>View all products</Button>
-                <Button href="/resources/brochure-catalogue/" variant="secondary">Download brochure</Button>
+                <Button href="/resources/brochure-catalogue/">Download brochure</Button>
               </div>
             </div>
           </div>

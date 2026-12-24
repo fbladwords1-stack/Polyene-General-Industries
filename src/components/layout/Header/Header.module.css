@@ -78,7 +78,7 @@
   --logo-ink: var(--color-ink);
 }
 
-/* Compact header button (Manufact style) */
+/* Compact size for the bar; the colours come from the shared outline button. */
 .cta.cta { min-height: 2.5rem; padding: 4px 4px 4px 14px; gap: var(--space-3); font-size: var(--fs-sm); border-radius: 4px 4px 10px 4px; }
 .cta.cta > span:last-child { width: 2rem; height: 2rem; border-radius: 4px 4px 6px 4px; }
 /* Keep the logo name visible: tighter menu links on mid-size screens. */

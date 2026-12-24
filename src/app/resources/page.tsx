@@ -35,7 +35,7 @@ export default async function ResourcesPage() {
         title="Latest from Polyene"
         text="Exhibitions, the Polyene Endowment Lecture and training programmes."
         filters={false}
-        action={<Button href="/resources/news-events/" variant="secondary" arrow>All news and events</Button>}
+        action={<Button href="/resources/news-events/" arrow>All news and events</Button>}
       />
     </>
   );

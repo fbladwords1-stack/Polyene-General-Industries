@@ -100,7 +100,7 @@ export function ProductDetail({ product: initial, line, siblings, industries: li
               {showPrice && <p className={styles.small}>Ex-works Chennai. GST and freight extra.</p>}
 
               <div className={styles.cta}>
-                <Button href={quoteHref} variant="secondary" arrow size="lg" className={styles.quote}>Request a Quote</Button>
+                <Button href={quoteHref} arrow size="lg" className={styles.quote}>Request a Quote</Button>
                 <p className={styles.text}>Send your quantity for a quote within one working day.</p>
               </div>
 

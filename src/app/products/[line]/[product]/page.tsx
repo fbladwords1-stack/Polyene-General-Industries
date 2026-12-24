@@ -56,7 +56,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       {related.length > 0 && (
         <Section
           title="Related products"
-          action={<Button href={`/products/${line.slug}/`} variant="secondary" arrow>All {line.name.toLowerCase()}</Button>}
+          action={<Button href={`/products/${line.slug}/`} arrow>All {line.name.toLowerCase()}</Button>}
         >
           <ProductGrid products={related} />
         </Section>

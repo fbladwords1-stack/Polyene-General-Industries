@@ -71,7 +71,7 @@ export function ContactPanel({ settings: s }: { settings: SiteSettings }) {
                 <h3 className={styles.quoteTitle}>Need prices?</h3>
                 <p className={styles.quoteText}>Send the product and quantity, and we will reply with a quotation.</p>
               </div>
-              <Button href="/request-a-quote/" variant="light" arrow>Request a quote</Button>
+              <Button href="/request-a-quote/" variant="ghost" arrow>Request a quote</Button>
             </div>
           </div>
 
@@ -95,7 +95,7 @@ export function ContactPanel({ settings: s }: { settings: SiteSettings }) {
           />
           <div className={styles.mapCard}>
             <p className={styles.mapAddress}>{fullAddress}</p>
-            <Button href={directions} external variant="primary" arrow>Get directions</Button>
+            <Button href={directions} external arrow>Get directions</Button>
           </div>
         </div>
       </div>

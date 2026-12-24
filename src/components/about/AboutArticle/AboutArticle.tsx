@@ -116,7 +116,7 @@ export function AboutArticle({
         <div className={styles.cta}>
           <p className={styles.ctaTitle}>Need a quotation?</p>
           <p className={styles.ctaText}>Tell us the product, quantity and delivery city. We reply within one working day.</p>
-          <Button href="/request-a-quote/" variant="cta" arrow>Request a quote</Button>
+          <Button href="/request-a-quote/" variant="ghost" arrow>Request a quote</Button>
         </div>
       </aside>
 

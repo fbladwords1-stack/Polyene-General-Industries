@@ -49,7 +49,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
           </div>
           <div className={styles.ask}>
             <p className={styles.askText}>Still have questions?</p>
-            <Button href="/contact/" variant="primary" arrow>Ask a question</Button>
+            <Button href="/contact/" arrow>Ask a question</Button>
           </div>
         </div>
 

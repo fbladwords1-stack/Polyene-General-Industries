@@ -1,11 +1,12 @@
-/* Solid button; with `arrow` a square chip sits inside on the right (Manufact style). */
+/* Two styles only. outline: clear with a blue arrow chip, for light areas and the menu bar.
+   ghost: glass with an amber arrow chip, for photos and navy areas. */
 .button {
-  --btn-bg: var(--color-primary);
-  --btn-bg-hover: var(--color-primary-hover);
-  --btn-fg: #fff;
-  --btn-chip: var(--color-cta);
-  --btn-chip-fg: var(--color-cta-contrast);
-  --btn-border: transparent;
+  --btn-bg: transparent;
+  --btn-bg-hover: transparent;
+  --btn-fg: var(--header-ink, var(--color-ink));
+  --btn-chip: var(--color-blue);
+  --btn-chip-fg: #fff;
+  --btn-border: color-mix(in srgb, currentColor 35%, transparent);
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
@@ -41,14 +42,11 @@
 .sm .arrow { width: 2rem; height: 2rem; }
 .lg { min-height: 3.5rem; }
 
-.secondary { --btn-bg: transparent; --btn-bg-hover: var(--color-primary); --btn-fg: var(--color-ink); --btn-border: rgb(5 63 92 / 0.2); }
-.cta { --btn-bg: var(--color-cta); --btn-bg-hover: var(--color-cta-hover); --btn-fg: var(--color-cta-contrast); --btn-chip: var(--color-primary); --btn-chip-fg: #fff; }
-.light { --btn-bg: #fff; --btn-bg-hover: var(--color-tint); --btn-fg: var(--color-ink); }
-.ghost { --btn-bg: rgb(255 255 255 / 0.08); --btn-bg-hover: rgb(255 255 255 / 0.18); --btn-border: rgb(255 255 255 / 0.3); }
+.ghost { --btn-fg: #fff; --btn-bg: rgb(255 255 255 / 0.08); --btn-bg-hover: rgb(255 255 255 / 0.18); --btn-border: rgb(255 255 255 / 0.3); --btn-chip: var(--color-cta); --btn-chip-fg: var(--color-cta-contrast); }
 
 @media (--hover) {
   .button:hover { background: var(--btn-bg-hover); }
-  .secondary:hover { color: #fff; border-color: var(--color-primary); }
+  .outline:hover { border-color: currentColor; }
   .button:hover .arrow svg { transform: none; }
 }
 .button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }

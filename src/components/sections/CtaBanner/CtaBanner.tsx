@@ -37,8 +37,8 @@ export function CtaBanner({
           <div className={styles.form}><ContactForm dark submitLabel="Send your details" /></div>
         ) : (
           <div className={styles.actions}>
-            <Button href={href} variant="cta" arrow size="lg">Request a Quote</Button>
-            <Button href="/contact/" variant="light" size="lg">Contact us</Button>
+            <Button href={href} variant="ghost" arrow size="lg">Request a Quote</Button>
+            <Button href="/contact/" variant="ghost" size="lg">Contact us</Button>
           </div>
         )}
       </Container>

@@ -3,7 +3,8 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "@/lib/utils";
 import styles from "./Button.module.css";
 
-type Variant = "primary" | "secondary" | "light" | "ghost" | "cta";
+/** outline: light backgrounds (menu button style). ghost: photos and navy backgrounds (hero button style). */
+type Variant = "outline" | "ghost";
 
 interface BaseProps {
   children: ReactNode;
@@ -26,9 +27,9 @@ function Arrow() {
   );
 }
 
-/** Solid button with an optional square arrow chip inside it (Manufact style). */
+/** The site has two button styles, both see-through with a thin outline and an optional arrow chip. */
 export function Button(props: LinkProps | NativeProps) {
-  const { children, variant = "primary", arrow = false, size = "md", className } = props;
+  const { children, variant = "outline", arrow = false, size = "md", className } = props;
   const classes = cx(styles.button, styles[variant], styles[size], arrow && styles.withArrow, className);
   const content = (
     <>
