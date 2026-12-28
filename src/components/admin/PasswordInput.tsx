@@ -13,7 +13,7 @@ export function PasswordInput(props: Omit<React.ComponentProps<"input">, "type" 
   return (
     <div className={s.secret}>
       <input {...props} type={shown ? "text" : "password"} autoCapitalize="none" autoCorrect="off" spellCheck={false} className={cx(s.input, s.secretInput)} />
-      <button type="button" className={s.eye} aria-label={label} title={label} aria-controls={props.id} onClick={() => setShown(!shown)}>
+      <button type="button" className={s.eye} aria-label={label} data-tip={label} aria-controls={props.id} onClick={() => setShown(!shown)}>
         <Icon size={18} aria-hidden="true" />
       </button>
     </div>

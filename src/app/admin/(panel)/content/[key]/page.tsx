@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowUp, ExternalLink, Eye, EyeOff, Pencil, Plus, Trash2, Upload } from "lucide-react";
-import { ActionForm } from "@/components/admin/ActionForm";
+import { Eye, FileText, Image as ImageIcon, Pencil, Plus } from "lucide-react";
+import { State, Tabs } from "@/components/admin/Bits";
+import { LiveSearch } from "@/components/admin/LiveSearch";
+import { RowMenu } from "@/components/admin/RowMenu";
+import { SortHandle } from "@/components/admin/SortHandle";
 import s from "@/components/admin/admin.module.css";
 import { requireUser } from "@/lib/admin/auth";
+import { codeOf } from "@/lib/admin/codes";
 import { fingerprint, itemTitle, loadItems, type Item } from "@/lib/admin/content";
 import { collectionDef, getPath, groupsFor, type CollectionDef } from "@/lib/admin/schema";
 import { sectionsFor } from "@/lib/admin/sections";
 import { viewsFor } from "@/lib/admin/views";
 import { cx } from "@/lib/utils";
-import { deleteItem, moveItem, toggleDraft } from "../../../actions";
 import { EditScreen } from "./EditScreen";
 
 type Props = { params: Promise<{ key: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -26,92 +29,142 @@ const photo = (i: Item) => (getPath(i, "images.0.src") ?? getPath(i, "image.src"
 /** Plain img: thumbnails here may come from the database or the old photo host. */
 const Thumb = ({ src }: { src?: string }) => (src ? <img src={src.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} alt="" loading="lazy" className={s.thumb} /> : null);
 
-/** Show, edit, draft, delete and move buttons of one item. before and after are the places to swap with. */
-function Actions({ def, item, index, before, after }: { def: CollectionDef; item: Item; index: number; before?: number; after?: number }) {
-  const title = itemTitle(item), off = isOff(item);
-  const at = { key: def.key, index, print: fingerprint(item), title };
+const Large = ({ src }: { src?: string }) => (src ? <img src={src.replace(/([?&])w=\d+&h=\d+/, "$1w=560&h=360")} alt="" loading="lazy" /> : <ImageIcon size={28} aria-hidden="true" />);
+
+/** What the buttons of one item send along. */
+const atOf = (def: CollectionDef, item: Item, index: number) => ({ key: def.key, index, print: fingerprint(item), title: itemTitle(item) });
+
+/** Edit button and menu of one item. */
+function Actions({ def, item, index }: { def: CollectionDef; item: Item; index: number }) {
+  const off = isOff(item);
+  return <RowMenu at={atOf(def, item, index)} off={off} view={off ? undefined : viewsFor(def.key, item)[0].path} photo={photo(item)?.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} note={def.key === "products" ? codeOf(item) : def.one[0].toUpperCase() + def.one.slice(1)} />;
+}
+
+/** group: items with the same one can change places. Without it the item cannot be moved now. */
+type Row = { item: Item; index: number; group?: string };
+const sortData = (r: Row) => (r.group ? { "data-sort": r.group, "data-index": r.index, "data-print": fingerprint(r.item) } : {});
+/** Columns between the name and the status. */
+const columns: Record<string, [string, (i: Item) => unknown][]> = {
+  products: [["Code", codeOf], ["Size", (i) => getPath(i, "specs.capacity")]],
+  clients: [["Sector", (i) => i.sector]],
+  faqs: [["Topic", (i) => i.category]],
+  awards: [["Year", (i) => i.year], ["Given for", (i) => i.description]],
+  milestones: [["Text", (i) => i.description]],
+  downloads: [["Type", (i) => String(i.type)[0].toUpperCase() + String(i.type).slice(1)], ["File", (i) => (getPath(i, "file") ? "Ready" : "Coming soon")]],
+};
+
+/** Short values such as "100 L" stay on one line. */
+const short = (v: unknown) => { const t = String(v ?? "").slice(0, 80); return t.length < 14 ? t.replace(/ /g, "\u00a0") : t; };
+
+function Table({ def, rows, extra = [] }: { def: CollectionDef; rows: Row[]; extra?: [string, (i: Item) => unknown][] }) {
+  const cols = [...extra, ...(columns[def.key] ?? [["Details", (i: Item) => detail(def.key, i)] as [string, (i: Item) => unknown]])];
+  const used = cols.filter(([, get]) => rows.some((r) => get(r.item)));
   return (
-    <div className={s.actions}>
-      {!off && <a href={viewsFor(def.key, item)[0].path} target="_blank" className={cx(s.btn, s.icon)} aria-label={`View ${title} on the website`} title="View on website"><Eye size={16} aria-hidden="true" /></a>}
-      <Link href={`/admin/content/${def.key}/${index}/`} className={cx(s.btn, s.icon)} aria-label={`Edit ${title}`} title="Edit"><Pencil size={16} aria-hidden="true" /></Link>
-      <ActionForm action={toggleDraft} hidden={{ ...at, hide: off ? 0 : 1 }} submit={off ? <Upload size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />} label={off ? `Publish ${title}` : `Move ${title} to draft`} tone="icon" />
-      <ActionForm action={deleteItem} hidden={at} submit={<Trash2 size={16} aria-hidden="true" />} label={`Delete ${title}`} confirm={`Delete "${title}"?`} float />
-      {(before !== undefined || after !== undefined) && (
-        <>
-          <ActionForm action={moveItem} hidden={{ ...at, to: before ?? -1 }} submit={<ArrowUp size={16} aria-hidden="true" />} label={`Move ${title} up`} tone="icon" disabled={before === undefined} />
-          <ActionForm action={moveItem} hidden={{ ...at, to: after ?? -1 }} submit={<ArrowDown size={16} aria-hidden="true" />} label={`Move ${title} down`} tone="icon" disabled={after === undefined} />
-        </>
-      )}
-    </div>
+    <table className={s.table}>
+      <thead><tr><th>{def.one[0].toUpperCase() + def.one.slice(1)}</th>{used.map(([name]) => <th key={name}>{name}</th>)}<th>Status</th><th><span className="visually-hidden">Actions</span></th></tr></thead>
+      <tbody>
+        {rows.map(({ item, index, group }) => (
+          <tr key={index} {...sortData({ item, index, group })} data-off={isOff(item)}>
+            <td><div className={s.withPhoto}>{group && <SortHandle at={atOf(def, item, index)} />}<Thumb src={photo(item)} /><Link href={`/admin/content/${def.key}/${index}/`}>{itemTitle(item)}</Link></div></td>
+            {used.map(([name, get]) => <td key={name} className={s.quiet}>{name === "Code" ? <span className={s.code}>{codeOf(item)}</span> : short(get(item))}</td>)}
+            <td className={s.tight}><State off={isOff(item)} /></td>
+            <td className={s.tight}><Actions def={def} item={item} index={index} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
-type Row = { item: Item; index: number };
-function Items({ def, rows, sort }: { def: CollectionDef; rows: Row[]; sort: boolean }) {
+/** Photo cards, for lists where the picture tells more than a row of text. */
+function Cards({ def, rows, note, href }: { def: CollectionDef; rows: Row[]; note: (i: Item) => string; href?: (i: Item) => string }) {
   return (
-    <ul role="list" className={s.items}>
-      {rows.map(({ item, index }, n) => (
-        <li key={index} className={s.entry} data-off={isOff(item)}>
-          <Thumb src={photo(item)} />
-          <div className={s.entryText}><Link href={`/admin/content/${def.key}/${index}/`}>{itemTitle(item)}</Link><small>{detail(def.key, item)}</small></div>
-          {isOff(item) && <span className={s.tag} data-s="new">Draft</span>}
-          <Actions def={def} item={item} index={index} before={sort ? rows[n - 1]?.index : undefined} after={sort ? rows[n + 1]?.index : undefined} />
+    <ul role="list" className={s.cards}>
+      {rows.map(({ item, index, group }) => (
+        <li key={index} {...sortData({ item, index, group })} className={s.card} data-off={isOff(item)}>
+          <div className={s.cardPhoto}><Large src={photo(item)} /><State off={isOff(item)} />{group && <SortHandle at={atOf(def, item, index)} />}</div>
+          <div className={s.cardText}><h3><Link href={href?.(item) ?? `/admin/content/${def.key}/${index}/`}>{itemTitle(item)}</Link></h3><p className={s.muted}>{note(item)}</p></div>
+          <Actions def={def} item={item} index={index} />
         </li>
       ))}
     </ul>
   );
 }
 
+/** Marks the rows of one group, so they can be moved among themselves. */
+const sortable = (rows: Row[], group: string): Row[] => (rows.length > 1 ? rows.map((r) => ({ ...r, group })) : rows);
+
 export default async function CollectionPage({ params, searchParams }: Props) {
   await requireUser();
   const def = collectionDef((await params).key);
   if (!def) notFound();
   const query = await searchParams;
+  const one = (k: string) => (typeof query[k] === "string" ? (query[k] as string) : "");
   if (def.key === "settings") return <EditScreen def={def} index={0} />;
-  if (["pages", "site", "legal"].includes(def.key)) return <PagesScreen />;
+  if (["pages", "site", "legal"].includes(def.key)) return <PagesScreen only={one("group")} />;
   if (def.key === "lines") notFound();
 
-  const q = typeof query.q === "string" ? query.q.toLowerCase().trim() : "";
-  const [items, lines] = await Promise.all([loadItems(def.key), def.key === "products" ? loadItems("lines") : []]);
-  const all = items.map((item, index) => ({ item, index }));
-  const line = (i: Item) => String(lines.find((l) => l.slug === i.line)?.name ?? "");
-  const shown = q ? all.filter(({ item }) => `${itemTitle(item)} ${detail(def.key, item)} ${line(item)}`.toLowerCase().includes(q)) : all;
+  const q = one("q").trim(), show = one("show");
+  const isProducts = def.key === "products";
+  const [items, lines] = await Promise.all([loadItems(def.key), isProducts ? loadItems("lines") : []]);
+  const every: Row[] = items.map((item, index) => ({ item, index }));
+  const cat = lines.find((l) => l.slug === one("category"));
+  const ofLine = (slug: unknown) => every.filter(({ item }) => item.line === slug);
+  const lineName = (i: Item) => String(lines.find((l) => l.slug === i.line)?.name ?? "None");
+  // Products follow the order of their categories, as on the website.
+  const all = !isProducts ? (def.sortable ? sortable(every, def.key) : every) : cat ? sortable(ofLine(cat.slug), String(cat.slug)) : [...lines.flatMap((l) => sortable(ofLine(l.slug), String(l.slug))), ...every.filter(({ item }) => !lines.some((l) => l.slug === item.line))];
+  const drafts = all.filter(({ item }) => isOff(item)).length;
+  const low = q.toLowerCase();
+  const shown = all
+    .filter(({ item }) => (show === "draft" ? isOff(item) : show === "live" ? !isOff(item) : true) && (!low || `${itemTitle(item)} ${detail(def.key, item)} ${lineName(item)} ${isProducts ? `${codeOf(item)} ${item.productCode ?? ""}` : ""}`.toLowerCase().includes(low)))
+    // Moving only makes sense when the whole list is in view.
+    .map((r) => (low || show ? { item: r.item, index: r.index } : r));
+  const base = `/admin/content/${def.key}/`;
+  const url = (next: Record<string, string>) => {
+    const p = new URLSearchParams(Object.entries({ category: String(cat?.slug ?? ""), show, q, ...next }).filter(([, v]) => v));
+    return p.size ? `${base}?${p}` : base;
+  };
   const cats = collectionDef("lines")!;
+  const add = cat ? `${base}new/?line=${cat.slug}` : `${base}new/`;
   return (
     <>
       <div className={s.head}>
         <div><h1>{def.label}</h1><p>{def.intro}</p></div>
         <div className={s.row}>
-          {def.key === "products" && <Link href="/admin/content/lines/new/" className={s.btn}><Plus size={16} aria-hidden="true" />Add category</Link>}
-          {def.editable && <Link href={`/admin/content/${def.key}/new/`} className={cx(s.btn, s.primary)}><Plus size={16} aria-hidden="true" />Add {def.one}</Link>}
+          {cat && <Link href={`/admin/content/lines/${lines.findIndex((l) => l === cat)}/`} className={s.btn}><Pencil size={16} aria-hidden="true" />Edit {String(cat.name)}</Link>}
+          {isProducts && !cat && <Link href="/admin/content/lines/new/" className={s.btn}><Plus size={16} aria-hidden="true" />Add category</Link>}
+          {def.editable && <Link href={add} className={cx(s.btn, s.primary)}><Plus size={16} aria-hidden="true" />Add {def.one}</Link>}
         </div>
       </div>
       {query.saved && <p className={cx(s.note, s.good)} role="status">{query.saved === "draft" ? "Saved as a draft. It is not on the website yet." : "Added. It is live on the website."}</p>}
       {query.deleted && <p className={cx(s.note, s.good)} role="status">Deleted. You can bring it back from History.</p>}
-      <div className={s.stack}>
-        {items.length > 8 && (
-          <form className={s.filters} role="search"><input key={q} name="q" type="search" defaultValue={q} placeholder={`Search ${def.label.toLowerCase()}`} aria-label={`Search ${def.label.toLowerCase()}`} className={s.input} /><button type="submit" className={s.btn}>Search</button></form>
+
+      {isProducts && !cat && !low && !show && (
+        <section className={s.section}>
+          <h2>Categories</h2>
+          <Cards def={cats} rows={sortable(lines.map((item, index) => ({ item, index })), "lines")} href={(l) => `${base}?category=${l.slug}`} note={(l) => { const n = ofLine(l.slug).length; return `${n} ${n === 1 ? "product" : "products"}`; }} />
+        </section>
+      )}
+
+      <section className={s.box} aria-label={def.label}>
+        {isProducts && (
+          <div className={s.bar}><Tabs label="Categories" tabs={[{ label: "All", href: url({ category: "" }), on: !cat, n: every.length }, ...lines.map((l) => ({ label: String(l.name), href: url({ category: String(l.slug) }), on: cat === l, n: ofLine(l.slug).length }))]} /></div>
         )}
-        {def.key === "products" && !q ? lines.map((l, n) => {
-          const own = all.filter(({ item }) => item.line === l.slug);
-          return (
-            <details key={String(l.slug)} className={s.cat} open={n === 0 || query.open === l.slug}>
-              <summary><Thumb src={photo(l)} /><h2>{String(l.name)}</h2>{isOff(l) && <span className={s.tag} data-s="new">Draft</span>}<span className={s.muted}>{own.length} {own.length === 1 ? "product" : "products"}</span></summary>
-              <div className={s.catTools}>
-                <Link href={`/admin/content/products/new/?line=${l.slug}`} className={s.btn} aria-label={`Add a product to ${l.name}`}><Plus size={16} aria-hidden="true" />Add</Link>
-                <Actions def={cats} item={l} index={n} before={n ? n - 1 : undefined} after={n < lines.length - 1 ? n + 1 : undefined} />
-              </div>
-              {own.length > 0 && <Items def={def} rows={own} sort />}
-            </details>
-          );
-        }) : shown.length ? <Items def={def} rows={shown} sort={Boolean(def.sortable) && !q} /> : <p className={s.panel}>{q ? "Nothing matches this search." : `No ${def.label.toLowerCase()} yet.`}</p>}
-      </div>
+        <div className={s.bar}>
+          <Tabs label="Status" tabs={[{ label: "All", href: url({ show: "" }), on: !show, n: all.length }, { label: "Live", href: url({ show: "live" }), on: show === "live", n: all.length - drafts }, { label: "Drafts", href: url({ show: "draft" }), on: show === "draft", n: drafts }]} />
+          <LiveSearch key={def.key} path={base} q={q} keep={{ category: String(cat?.slug ?? ""), show }} label={`Search ${def.label.toLowerCase()}`} placeholder={`Search ${def.label.toLowerCase()}`} />
+          <span className="visually-hidden" role="status">{low ? `${shown.length} ${shown.length === 1 ? "result" : "results"}` : ""}</span>
+        </div>
+        {!shown.length ? <p className={s.none}>{low ? "Nothing matches this search." : show === "draft" ? "No drafts." : `No ${def.label.toLowerCase()} yet.`}</p>
+          : def.key === "news" || def.key === "industries" ? <Cards def={def} rows={shown} note={(i) => detail(def.key, i)} />
+          : <Table def={def} rows={shown} extra={isProducts && !cat ? [["Category", lineName]] : []} />}
+      </section>
     </>
   );
 }
 
 /** Every page with its sections. A section opens its own form. */
-async function PagesScreen() {
+async function PagesScreen({ only }: { only: string }) {
   const [site, pages, legal] = await Promise.all([loadItems("site"), loadItems("pages"), loadItems("legal")]);
   const list = (key: "site" | "pages" | "legal", items: Item[], keep: (i: Item) => boolean = () => true) =>
     items.flatMap((item, index) => {
@@ -120,36 +173,35 @@ async function PagesScreen() {
       return [{ href: `/admin/content/${key}/${index}/`, name: itemTitle(item), path: viewsFor(key, item)[0].path, sections, photo: sections.find((x) => x.photo)?.photo }];
     });
   const groups = [
-    { title: "Main pages", pages: list("site", site) },
-    { title: "About", pages: list("pages", pages, (i) => i.section === "about") },
-    { title: "Resources", pages: list("pages", pages, (i) => i.section === "resources") },
-    { title: "Capabilities (not in the website menu yet)", pages: list("pages", pages, (i) => i.section === "capabilities") },
-    { title: "Legal", pages: list("legal", legal) },
-  ];
+    { id: "main", title: "Main pages", pages: list("site", site) },
+    { id: "about", title: "About", pages: list("pages", pages, (i) => i.section === "about") },
+    { id: "resources", title: "Resources", pages: list("pages", pages, (i) => i.section === "resources") },
+    { id: "capabilities", title: "Capabilities (not in the website menu yet)", pages: list("pages", pages, (i) => i.section === "capabilities") },
+    { id: "legal", title: "Legal", pages: list("legal", legal) },
+  ].filter((g) => g.pages.length);
+  const chosen = groups.find((g) => g.id === only);
   return (
     <>
-      <div className={s.head}><div><h1>Pages</h1><p>Open a page, then choose the section to change.</p></div></div>
-      {groups.filter((g) => g.pages.length).map((g) => (
-        <section key={g.title} className={s.section}>
+      <div className={s.head}><div><h1>Pages</h1><p>Choose the section you want to change.</p></div></div>
+      <div className={s.box}><div className={s.bar}><Tabs label="Page groups" tabs={[{ label: "All pages", href: "/admin/content/pages/", on: !chosen, n: groups.reduce((n, g) => n + g.pages.length, 0) }, ...groups.map((g) => ({ label: g.title.split(" (")[0], href: `/admin/content/pages/?group=${g.id}`, on: g === chosen, n: g.pages.length }))]} /></div></div>
+      {(chosen ? [chosen] : groups).map((g) => (
+        <section key={g.id} className={s.section}>
           <h2>{g.title}</h2>
-          {g.pages.map((c) => (
-            <details key={c.href} className={s.cat} name="pages">
-              <summary><Thumb src={c.photo} /><h3>{c.name}</h3><span className={s.muted}>{c.sections.length} {c.sections.length === 1 ? "section" : "sections"}</span></summary>
-              <ul role="list" className={s.items}>
-                {c.sections.map((x) => (
-                  <li key={x.id} className={cx(s.entry, s.wholeRow)}>
-                    <Thumb src={x.photo} />
-                    <div className={s.entryText}><Link href={x.from?.href ?? `${c.href}?s=${x.id}`}>{x.title}</Link><small>{x.text || "Empty"}</small></div>
-                    <Pencil size={16} aria-hidden="true" />
-                  </li>
-                ))}
-              </ul>
-              <div className={s.catTools}>
-                {g.title !== "Main pages" && <Link href={c.href} className={s.btn}><Plus size={16} aria-hidden="true" />Add or move sections</Link>}
-                <a href={c.path} target="_blank" className={s.btn}><ExternalLink size={16} aria-hidden="true" />View on website</a>
-              </div>
-            </details>
-          ))}
+          <ul role="list" className={s.pageCards}>
+            {g.pages.map((c) => (
+              <li key={c.href} className={s.pageCard}>
+                <div className={s.pageTop}>
+                  {c.photo ? <Large src={c.photo} /> : <span className={s.tile}><FileText size={20} aria-hidden="true" /></span>}
+                  <div><h3><Link href={c.href}>{c.name}</Link></h3><p className={s.muted}>{c.sections.length} {c.sections.length === 1 ? "section" : "sections"}</p></div>
+                  <div className={s.actions}>
+                    <a href={c.path} target="_blank" className={cx(s.btn, s.icon)} aria-label={`View ${c.name} on the website`} data-tip="View on website"><Eye size={16} aria-hidden="true" /></a>
+                    <Link href={c.href} className={cx(s.btn, s.icon)} aria-label={`Edit ${c.name}`} data-tip="Edit"><Pencil size={16} aria-hidden="true" /></Link>
+                  </div>
+                </div>
+                <ul role="list" className={s.chips}>{c.sections.map((x) => <li key={x.id}><Link href={x.from?.href ?? `${c.href}?s=${x.id}`} data-tip={x.text ? x.text.slice(0, 90) : undefined}>{x.title}</Link></li>)}</ul>
+              </li>
+            ))}
+          </ul>
         </section>
       ))}
     </>

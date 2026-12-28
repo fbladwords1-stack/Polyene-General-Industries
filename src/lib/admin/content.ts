@@ -58,16 +58,12 @@ export async function undoTo(id: number, author: string): Promise<string | null>
   return changeItems(rev.key, `Went back to before "${rev.summary}"`, author, () => rev.before ?? starting(rev.key));
 }
 
-/** Items that still hold a "[CLIENT TO ...]" note. */
-export async function openPlaceholders(): Promise<{ key: CollectionKey; index: number; title: string }[]> {
+/** Every item of every list, with its place. */
+export async function allItems(): Promise<{ key: CollectionKey; index: number; item: Item }[]> {
   await ensureSchema();
   const rows = await query<{ key: CollectionKey; data: Item[] }>("SELECT key, data FROM polyene.content");
   const saved = new Map(rows.map((r) => [r.key, r.data]));
-  return (Object.keys(defaults) as CollectionKey[]).flatMap((key) =>
-    (saved.get(key) ?? starting(key)).flatMap((item, index) =>
-      JSON.stringify(item).includes("[CLIENT TO") ? [{ key, index, title: itemTitle(item) }] : [],
-    ),
-  );
+  return (Object.keys(defaults) as CollectionKey[]).flatMap((key) => (saved.get(key) ?? starting(key)).map((item, index) => ({ key, index, item })));
 }
 
 export const itemTitle = (i: Item) =>

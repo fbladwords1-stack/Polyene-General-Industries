@@ -20,7 +20,7 @@ export function TagInput({ id, tags, onChange, describedBy }: Props) {
   return (
     <div className={s.tagBox} onClick={(e) => { if (e.target === e.currentTarget) input.current?.focus(); }}>
       {tags.map((t, i) => (
-        <span key={t} className={s.tagChip}>#{t}<button type="button" aria-label={`Remove ${t}`} title="Remove" onClick={() => remove(i)}><X size={14} aria-hidden="true" /></button></span>
+        <span key={t} className={s.tagChip}>#{t}<button type="button" aria-label={`Remove ${t}`} data-tip="Remove" onClick={() => remove(i)}><X size={14} aria-hidden="true" /></button></span>
       ))}
       <input
         ref={input} id={id} value={text} aria-describedby={describedBy} placeholder={tags.length ? "Add a tag" : "Type a tag and press Enter"} autoComplete="off" enterKeyHint="done"

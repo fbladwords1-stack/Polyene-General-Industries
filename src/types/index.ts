@@ -58,6 +58,8 @@ export interface Product {
   line: string; // ProductLine slug
   name: string;
   productCode?: string;
+  /** Short code for the team. Not shown on the website. */
+  code?: string;
   shortDescription: string;
   useCase: string;
   highlights?: string[]; // short benefit points from the source site

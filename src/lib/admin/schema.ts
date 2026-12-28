@@ -152,7 +152,8 @@ export const collections: CollectionDef[] = [
         title: "Basics",
         fields: [
           { name: "name", label: "Product name", type: "text", required: true }, slug,
-          { name: "line", label: "Category", type: "select", optionsFrom: "lines", required: true },
+          { name: "line", label: "Category", type: "select", optionsFrom: "lines", required: true, half: true },
+          { name: "code", label: "Short code", type: "text", half: true, help: "Only for the team, up to 8 letters and numbers. Leave empty to get the next one." },
           { name: "shortDescription", label: "Short description", type: "textarea", required: true, help: "For Polychute, keep it simple: no drawings, design details or detailed specs." },
           { name: "useCase", label: "What it is used for", type: "textarea", required: true },
           { name: "highlights", label: "Key points, one per line", type: "lines" },
@@ -166,7 +167,7 @@ export const collections: CollectionDef[] = [
           { name: "priceINR", label: "Price in rupees", type: "number", half: true },
           { name: "priceUnit", label: "Price per", type: "text", half: true, help: "For example: piece, metre" },
           { name: "moq", label: "Minimum order", type: "text", half: true },
-          { name: "productCode", label: "Product code", type: "text", half: true },
+          { name: "productCode", label: "Full product code", type: "text", half: true, help: "Polyene's own long code. It shows on the website." },
         ],
       },
       {

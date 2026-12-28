@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { ArrowDown, ArrowUp, ChevronUp, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronUp, ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
 import { saveItem, type Result } from "@/app/admin/actions";
 import { addableBlocks, blockDefs, getPath, setPath, type Errors, type Field, type Group, type Option } from "@/lib/admin/schema";
 import { sectionList, sectionsFor, type Section } from "@/lib/admin/sections";
 import { cx, slugify } from "@/lib/utils";
 import { TagInput } from "./TagInput";
+import { Words } from "./Words";
 import s from "./admin.module.css";
 
 type Obj = Record<string, unknown>;
@@ -22,12 +23,19 @@ interface Props {
   sectioned: boolean;
   /** Section to open first. */
   open?: string;
+  /** Address of this item on the website. */
+  view?: string;
+  /** Shown under the save buttons. */
+  children?: React.ReactNode;
 }
 
+/** Codes, addresses and numbers: no clean-up and no spelling hints. */
+const EXACT = /code|email|phone|youtube|href|url/i;
 const hiddenNow = (o: Obj) => o.hidden === true || o.status === "hidden";
 
 /** Draws the form described in lib/admin/schema.ts and saves it as one item. */
-export function Editor({ collection, index, print: firstPrint, groups, initial, choices, editable, sectioned, open: first }: Props) {
+export function Editor({ collection, index, print: firstPrint, groups, initial, choices, editable, sectioned, open: first, view, children }: Props) {
+  const formId = useId();
   const [off, setOff] = useState(hiddenNow(initial));
   const [print, setPrint] = useState(firstPrint);
   const [data, setData] = useState<Obj>(initial);
@@ -62,7 +70,9 @@ export function Editor({ collection, index, print: firstPrint, groups, initial, 
     // A new item redirects to the list, so there is no answer here.
     setResult(r ?? {});
     if (r?.print) setPrint(r.print);
-    if (!r?.error) { setChanged(false); setKept(data); if (r) setOff(hide); return; }
+    // An emptied short code gets a new one while saving.
+    if (r?.code) { const { code } = r; setData((d) => ({ ...d, code })); }
+    if (!r?.error) { setChanged(false); setKept(r?.code ? { ...data, code: r.code } : data); if (r) setOff(hide); return; }
     const bad = Object.keys(r.errors ?? {});
     const at = sections.find((x) => bad.some((b) => (x.row ? b.startsWith(`${x.row.list}.${x.row.index}.`) : x.fields.some((f) => b === f.name || b.startsWith(`${f.name}.`)))));
     if (at) setOpen(at.id);
@@ -91,25 +101,30 @@ export function Editor({ collection, index, print: firstPrint, groups, initial, 
     return <Fields fields={x.fields} value={listOf(list)[i]} at={`${list}.${i}.`} shared={shared} onChange={(v) => update(setPath(data, list, listOf(list).map((o, k) => (k === i ? v : o))))} />;
   };
 
+  const parts = sectioned
+    ? sections.map((x) => ({ id: x.id, title: x.title, on: open === x.id, go: () => { setOpen(x.id); requestAnimationFrame(() => document.getElementById(`sec-${x.id}`)?.scrollIntoView({ block: "start" })); } }))
+    : groups.map((g, i) => ({ id: String(i), title: g.title, on: false, go: () => { const el = document.getElementById(`part-${i}`) as HTMLDetailsElement | null; if (el) { el.open = true; el.scrollIntoView({ block: "start" }); } } }));
+
   return (
-    <form className={s.stack} noValidate onSubmit={(e) => { e.preventDefault(); save(false); }}>
+    <div className={s.edit}>
+    <form id={formId} className={s.stack} noValidate onSubmit={(e) => { e.preventDefault(); save(false); }}>
       {sectioned ? (
         <div className={s.secs}>
-          {sections.map((x) => {
+          {sections.map((x, n) => {
             const on = open === x.id, row = x.row, last = row ? listOf(row.list).length - 1 : 0;
             return (
               <section key={x.id} id={`sec-${x.id}`} className={s.sec} data-open={on}>
                 <div className={s.secHead}>
                   <h2><button type="button" aria-expanded={on} aria-controls={`body-${x.id}`} onClick={() => show(on ? undefined : x.id)}>
-                    {x.photo && <img src={x.photo.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} alt="" className={s.thumb} />}
+                    {x.photo ? <img src={x.photo.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} alt="" className={s.thumb} /> : <i className={s.num} aria-hidden="true">{n + 1}</i>}
                     <span>{x.title}<small>{x.text || "Empty"}</small></span>
                     {on ? <ChevronUp size={18} aria-hidden="true" /> : <Pencil size={16} aria-hidden="true" />}
                   </button></h2>
                   {row && (
                     <div className={s.actions}>
-                      <button type="button" className={cx(s.btn, s.icon)} disabled={row.index === 0} aria-label={`Move ${x.title} up`} title="Move up" onClick={() => swap(row.list, row.index, row.index - 1)}><ArrowUp size={16} aria-hidden="true" /></button>
-                      <button type="button" className={cx(s.btn, s.icon)} disabled={row.index === last} aria-label={`Move ${x.title} down`} title="Move down" onClick={() => swap(row.list, row.index, row.index + 1)}><ArrowDown size={16} aria-hidden="true" /></button>
-                      <button type="button" className={cx(s.btn, s.icon, s.danger)} aria-label={`Remove ${x.title}`} title="Remove" onClick={() => { update(setPath(data, row.list, listOf(row.list).filter((_, k) => k !== row.index))); setOpen(undefined); }}><Trash2 size={16} aria-hidden="true" /></button>
+                      <button type="button" className={cx(s.btn, s.icon)} disabled={row.index === 0} aria-label={`Move ${x.title} up`} data-tip="Move up" onClick={() => swap(row.list, row.index, row.index - 1)}><ArrowUp size={16} aria-hidden="true" /></button>
+                      <button type="button" className={cx(s.btn, s.icon)} disabled={row.index === last} aria-label={`Move ${x.title} down`} data-tip="Move down" onClick={() => swap(row.list, row.index, row.index + 1)}><ArrowDown size={16} aria-hidden="true" /></button>
+                      <button type="button" className={cx(s.btn, s.icon, s.danger)} aria-label={`Remove ${x.title}`} data-tip="Remove" onClick={() => { update(setPath(data, row.list, listOf(row.list).filter((_, k) => k !== row.index))); setOpen(undefined); }}><Trash2 size={16} aria-hidden="true" /></button>
                     </div>
                   )}
                 </div>
@@ -120,19 +135,33 @@ export function Editor({ collection, index, print: firstPrint, groups, initial, 
           })}
           {adding && <AddSection blocks={adding.type === "blocks"} onAdd={(v) => { const n = [...listOf(adding.name), v]; update(setPath(data, adding.name, n)); show(`${adding.name}-${n.length}`); }} />}
         </div>
-      ) : groups.map((g) => (
-        <details key={g.title} className={cx(s.panel, s.fold)} open={!g.title.startsWith("Google")}>
+      ) : groups.map((g, i) => (
+        <details key={g.title} id={`part-${i}`} className={cx(s.panel, s.fold)} open={!g.title.startsWith("Google")}>
           <summary><h2>{g.title}</h2></summary>
           <Fields fields={g.fields} value={data} onChange={update} at="" shared={shared} />
         </details>
       ))}
-      <div className={s.saveBar}>
-        <button type="submit" className={cx(s.btn, s.primary)} disabled={saving}>{saving ? "Saving" : isNew || off ? "Publish" : "Save changes"}</button>
-        {editable && <button type="button" className={s.btn} disabled={saving} onClick={() => save(true)}>{isNew || off ? "Save as draft" : "Move to draft"}</button>}
-        {changed && !isNew && <button type="button" className={s.btn} disabled={saving} onClick={() => { setData(kept); setChanged(false); setResult({}); }}>Undo changes</button>}
-        <p aria-live="polite" className={result.error ? s.bad : s.muted}>{result.error ?? result.ok ?? (changed ? "You have unsaved changes." : off ? "Draft: not on the website." : "")}</p>
-      </div>
     </form>
+      <aside className={s.aside} aria-label="Save">
+        <section className={cx(s.panel, s.saveCard)}>
+          <div className={s.saveHead}><h2>{isNew ? "New" : "Status"}</h2><span className={s.tag} data-s={isNew || off ? "draft" : "live"}>{isNew ? "Not saved yet" : off ? "Draft" : "Live"}</span></div>
+          <p aria-live="polite" className={result.error ? s.bad : s.muted}>{result.error ?? result.ok ?? (changed ? "You have unsaved changes." : isNew ? "Fill in the form, then publish." : off ? "Not on the website." : "On the website now.")}</p>
+          <div className={s.saveButtons}>
+            <button type="submit" form={formId} className={cx(s.btn, s.primary)} disabled={saving}>{saving ? "Saving" : isNew || off ? "Publish" : "Save changes"}</button>
+            {editable && <button type="button" className={s.btn} disabled={saving} onClick={() => save(true)}>{isNew || off ? "Save as draft" : "Move to draft"}</button>}
+            {changed && !isNew && <button type="button" className={s.btn} disabled={saving} onClick={() => { setData(kept); setChanged(false); setResult({}); }}>Undo changes</button>}
+            {view && !off && <a href={view} target="_blank" className={cx(s.btn, s.viewLink)}><ExternalLink size={16} aria-hidden="true" />View on website</a>}
+          </div>
+        </section>
+        {parts.length > 1 && (
+          <nav className={cx(s.panel, s.parts)} aria-label="Parts of this form">
+            <h2>{sectioned ? "Sections" : "In this form"}</h2>
+            <ul role="list">{parts.map((x, i) => <li key={x.id}><button type="button" aria-current={x.on ? "true" : undefined} onClick={x.go}><i aria-hidden="true">{i + 1}</i>{x.title}</button></li>)}</ul>
+          </nav>
+        )}
+        {children}
+      </aside>
+    </div>
   );
 }
 
@@ -189,13 +218,13 @@ function FieldView({ f, value, onChange, path, shared }: { f: Field; value: unkn
         </fieldset>
       );
     case "textarea":
-      return <div className={wrap}>{label}<textarea {...input} value={str} onChange={(e) => onChange(e.target.value)} />{help}</div>;
+      return <div className={wrap}>{label}<Words kind="text" field={input} value={str} onChange={onChange} />{help}</div>;
     case "lines":
-      return <div className={wrap}>{label}<textarea {...input} value={arr.join("\n")} onChange={(e) => onChange(e.target.value.split("\n"))} />{help}</div>;
+      return <div className={wrap}>{label}<Words kind="list" field={input} value={arr.join("\n")} onChange={(v) => onChange(v.split("\n"))} />{help}</div>;
     case "tags":
       return <div className={wrap}>{label}<TagInput id={id} tags={arr as string[]} onChange={onChange} describedBy={say} />{help}</div>;
     case "paragraphs":
-      return <Rows f={f} rows={arr} onChange={onChange} blank="" error={error} help={help} one="paragraph" render={(v, set, i) => <textarea className={s.input} aria-label={`Paragraph ${i + 1}`} value={String(v)} onChange={(e) => set(e.target.value)} />} />;
+      return <Rows f={f} rows={arr} onChange={onChange} blank="" error={error} help={help} one="paragraph" render={(v, set, i) => <Words kind="paragraphs" field={{ className: s.input, "aria-label": `Paragraph ${i + 1}` }} value={String(v)} onChange={set} onSplit={(parts) => { onChange([...arr.slice(0, i), ...parts, ...arr.slice(i + 1)]); return () => onChange(arr); }} />} />;
     case "objects":
       return <Rows f={f} rows={arr} onChange={onChange} blank={{}} help={help} one={f.item ?? "row"} render={(v, set, i) => <Fields fields={f.fields!} value={v as Obj} onChange={set} at={`${path}.${i}.`} shared={shared} />} />;
     case "image":
@@ -211,6 +240,7 @@ function FieldView({ f, value, onChange, path, shared }: { f: Field; value: unkn
         </div>
       );
     default: {
+      if (f.type === "text" && !EXACT.test(f.name)) return <div className={wrap}>{label}<Words kind="line" field={input} value={str} onChange={onChange} />{help}</div>;
       const locked = f.type === "slug" && !shared.isNew;
       return (
         <div className={wrap}>{label}

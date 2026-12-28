@@ -4,11 +4,13 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { checkPassword, endSession, hashPassword, hasUsers, requireUser, setupKeyOk, signIn, startSession, type Role } from "@/lib/admin/auth";
 import { changeItems, fingerprint, itemTitle, undoTo, type Item } from "@/lib/admin/content";
+import { codeOf, nextCode } from "@/lib/admin/codes";
 import { clean, collectionDef, fieldsFor, type Errors } from "@/lib/admin/schema";
+import { searchAdmin, type Hit } from "@/lib/admin/search";
 import { isStatus } from "@/lib/admin/status";
 import { dbEnabled, query, tx } from "@/lib/db";
 
-export interface Result { ok?: string; error?: string; errors?: Errors; /** Fingerprint of the item just saved, for the next save. */ print?: string }
+export interface Result { ok?: string; error?: string; errors?: Errors; /** Fingerprint of the item just saved, for the next save. */ print?: string; /** Short code given to a product. */ code?: string }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN = 8;
@@ -176,6 +178,13 @@ export async function saveItem(key: string, index: number, print: string, data: 
     if (def.editable) setHidden(saved, def.key, hide);
     if (!isNew && "slug" in old) saved.slug = old.slug;
     if (isNew && "slug" in saved && items.some((x) => x.slug === saved.slug && x.line === saved.line)) errors.slug = "Another item already uses this address.";
+    if (def.key === "products") {
+      const others = items.filter((_, i) => i !== index);
+      saved.code = String(saved.code ?? "").toUpperCase().replace(/\s+/g, "") || codeOf({ ...saved, code: "" });
+      if (!saved.code || others.some((x) => codeOf(x) === saved.code && !(data as Item).code)) saved.code = nextCode(saved.line, others);
+      if (!/^[A-Z0-9-]{2,8}$/.test(String(saved.code))) errors.code = "Use up to 8 letters, numbers and hyphens.";
+      else if (others.some((x) => codeOf(x) === saved.code)) errors.code = "Another product already has this code.";
+    }
     if (Object.keys(errors).length) return "Please check the marked fields.";
     if (!isNew) return items.map((x, i) => (i === index ? saved : x));
     return def.key === "news" ? [saved, ...items] : [...items, saved];
@@ -183,17 +192,18 @@ export async function saveItem(key: string, index: number, print: string, data: 
   if (error) return { error, errors };
   if (isNew) redirect(`${listHref(def.key)}?saved=${hide ? "draft" : 1}`);
   revalidatePath("/admin", "layout");
-  return { ok: `${title()} is saved.${saved.status === "hidden" || saved.hidden ? " It is not shown on the website." : " The website is updated."}`, print: fingerprint(saved) };
+  return { ok: `${title()} is saved.${saved.status === "hidden" || saved.hidden ? " It is not shown on the website." : " The website is updated."}`, print: fingerprint(saved), ...(def.key === "products" ? { code: String(saved.code) } : {}) };
 }
 
+/** Moves an item to the place of another one. The items between them shift by one. */
 export async function moveItem(_p: Result, d: FormData): Promise<Result> {
   const me = await requireUser();
   const def = collectionDef(get(d, "key")), index = Number(get(d, "index")), to = Number(get(d, "to"));
   if (!def?.sortable) return { error: "This list cannot be reordered." };
   const error = await changeItems(def.key, `Reordered ${def.label.toLowerCase()}`, me.name, (items) => {
-    if (!items[index] || !items[to] || fingerprint(items[index]) !== get(d, "print")) return CHANGED;
+    if (!items[index] || !items[to] || fingerprint(items[index]) !== get(d, "print") || fingerprint(items[to]) !== get(d, "toPrint")) return CHANGED;
     const next = [...items];
-    [next[index], next[to]] = [next[to], next[index]];
+    next.splice(to, 0, ...next.splice(index, 1));
     return next;
   });
   revalidatePath("/admin", "layout");
@@ -227,4 +237,12 @@ export async function restore(_p: Result, d: FormData): Promise<Result> {
   const error = await undoTo(id, me.name);
   revalidatePath("/admin", "layout");
   return error ? { error } : { ok: "Done. The website shows the earlier version again." };
+}
+
+/* ---------- search ---------- */
+/** The first results for the search in the top bar. */
+export async function quickSearch(q: string): Promise<Hit[]> {
+  const me = await requireUser();
+  const { people, content } = await searchAdmin(String(q).trim().slice(0, 100), me.role);
+  return [...people.slice(0, 3), ...content].slice(0, 7);
 }

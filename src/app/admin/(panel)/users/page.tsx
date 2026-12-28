@@ -1,4 +1,5 @@
 import { ActionForm } from "@/components/admin/ActionForm";
+import { Face } from "@/components/admin/Bits";
 import { PasswordInput } from "@/components/admin/PasswordInput";
 import s from "@/components/admin/admin.module.css";
 import { requireUser, type User } from "@/lib/admin/auth";
@@ -18,12 +19,13 @@ export default async function UsersPage() {
         <div className={s.stack}>
           {users.map((u) => (
             <section key={u.id} className={s.panel}>
-              <div className={s.head}><div><h2>{u.name}</h2><p>{u.email}, {u.last_login ? `last signed in ${formatWhen(u.last_login)}` : "has not signed in yet"}</p></div><span className={s.tag}>{u.role === "admin" ? "Admin" : "Editor"}</span></div>
+              <div className={s.head}><div className={s.withPhoto}><Face name={u.name} /><div><h2>{u.name}{u.id === me.id && " (you)"}</h2><p>{u.email}</p></div></div><span className={s.tag} data-s={u.role === "admin" ? "contacted" : undefined}>{u.role === "admin" ? "Admin" : "Editor"}</span></div>
+              <p className={s.muted}>{u.last_login ? `Last signed in ${formatWhen(u.last_login)}` : "Has not signed in yet"}</p>
               {u.id !== me.id && (
-                <>
-                  <details><summary>Set a new password</summary><ActionForm action={resetPassword} hidden={{ id: u.id }} submit="Save new password"><div className={s.field}><label htmlFor={`p${u.id}`}>New password</label><PasswordInput id={`p${u.id}`} name="password" autoComplete="new-password" minLength={8} required /></div></ActionForm></details>
+                <div className={s.userTools}>
+                  <details className={s.rest}><summary>Set a new password</summary><ActionForm action={resetPassword} hidden={{ id: u.id }} submit="Save new password"><div className={s.field}><label htmlFor={`p${u.id}`}>New password</label><PasswordInput id={`p${u.id}`} name="password" autoComplete="new-password" minLength={8} required /></div></ActionForm></details>
                   <ActionForm action={removeUser} hidden={{ id: u.id }} submit="Remove account" tone="danger" confirm={`Remove ${u.name}?`} />
-                </>
+                </div>
               )}
             </section>
           ))}
