@@ -34,8 +34,9 @@ interface MegaMenuProps {
 }
 
 /**
- * Disclosure-pattern mega menu with photos. Opens on click, or on hover with a
- * mouse. Keyboard: Enter/Space toggles, Escape closes and returns focus, Tab
+ * Mega menu with photos. The name is a link to the section's main page; the menu opens
+ * on hover with a mouse, or with the arrow button beside the name (touch and keyboard).
+ * Keyboard: Enter/Space on the arrow toggles, Escape closes and returns focus to it, Tab
  * moves through links. The panel is a full-width band under the header; its
  * content lines up with the header's inner width.
  */
@@ -108,17 +109,22 @@ export function MegaMenu({ label, data, active }: MegaMenuProps) {
         if (!rootRef.current?.contains(e.relatedTarget as Node)) setOpen(false);
       }}
     >
-      <button
-        ref={buttonRef}
-        type="button"
-        className={cx(headerStyles.navLink, styles.trigger, (active || open) && headerStyles.active)}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
-      >
-        {label}
-        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className={cx(styles.chev, open && styles.chevOpen)} />
-      </button>
+      <span className={cx(headerStyles.navLink, styles.trigger, (active || open) && headerStyles.active)}>
+        <Link href={data.allHref} className={styles.label} aria-current={pathname === data.allHref ? "page" : undefined} onClick={() => { clear(); setOpen(false); }}>
+          {label}
+        </Link>
+        <button
+          ref={buttonRef}
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label={`${label} menu`}
+          onClick={() => { clear(); setOpen((v) => !v); }}
+        >
+          <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className={cx(styles.chev, open && styles.chevOpen)} />
+        </button>
+      </span>
 
       <div ref={panelRef} id={id} className={cx(styles.panel, open && styles.open)} inert={!open} aria-hidden={!open} onClick={(e) => { if ((e.target as Element).closest("a")) { clear(); setOpen(false); } }}>
         <div className={styles.inner}>

@@ -1,0 +1,22 @@
+/* Line drawings behind the glass panel of the closing tile. */
+.art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.ground { fill: none; stroke: rgb(0 121 203 / 0.3); stroke-width: 1; }
+.line { fill: none; stroke: var(--color-blue); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: butt; }
+.fine { stroke-width: 1.1; opacity: 0.7; }
+.wave { fill: rgb(0 121 203 / 0.24); }
+
+/* Starts when the tile scrolls in (data-in is set on the tile). Without it everything is simply shown drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-in] > .art .line { animation: draw 1.8s var(--delay, 0.2s) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  [data-in] > .art .level { transform-box: fill-box; animation: fill 2s calc(var(--delay, 0.2s) + 0.9s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  [data-in] > .art .wave { animation: slide 6s linear infinite; }
+  .item:nth-of-type(2) { --delay: 0.35s; }
+  .item:nth-of-type(3) { --delay: 0.5s; }
+  .item:nth-of-type(4) { --delay: 0.65s; }
+  .item:nth-of-type(5) { --delay: 0.8s; }
+  .item:nth-of-type(even) .wave { animation-duration: 7.5s; animation-direction: reverse; }
+}
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes fill { from { transform: translateY(100%); } }
+/* 80 = one wave length, see WAVE in RangeLines.tsx */
+@keyframes slide { to { transform: translateX(-80px); } }

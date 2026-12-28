@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { saveEnquiry, type NewEnquiry } from "@/lib/admin/enquiries";
 
 export interface FormState {
   status: "idle" | "success" | "error";
@@ -34,6 +35,18 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+/** Keeps the enquiry in the admin and emails it. One of the two is enough for the visitor's request to count as received. */
+async function receive(enquiry: NewEnquiry, subject: string, rows: [string, string][]): Promise<boolean> {
+  const [stored, sent] = await Promise.all([
+    saveEnquiry(enquiry),
+    deliver(subject, rows, enquiry.email).catch((e) => {
+      console.error("[enquiry] email failed", e);
+      return false;
+    }),
+  ]);
+  return stored || sent;
+}
+
 async function deliver(subject: string, rows: [string, string][], replyTo: string) {
   const html = `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows
     .map(([k, v]) => `<tr><td style="color:#5a6478">${escapeHtml(k)}</td><td>${escapeHtml(v || "-")}</td></tr>`)
@@ -41,6 +54,8 @@ async function deliver(subject: string, rows: [string, string][], replyTo: strin
   const key = process.env.RESEND_API_KEY;
   const to = process.env.ENQUIRY_TO_EMAIL;
   if (!key || !to) {
+    // Local development without a database or email: show it in the terminal.
+    if (process.env.NODE_ENV === "production") return false;
     console.info(`[enquiry] ${subject}`, Object.fromEntries(rows));
     return true;
   }
@@ -95,10 +110,10 @@ export async function submitQuote(_prev: FormState, data: FormData): Promise<For
     return { status: "error", message: "We could not verify the form. Please try again.", values };
   }
 
-  const ok = await deliver(`Quote request: ${product}`, [
+  const ok = await receive({ type: "quote", product, quantity, city, name, company, phone, email, message }, `Quote request: ${product}`, [
     ["Product", product], ["Quantity", quantity], ["City / country", city], ["Name", name],
     ["Company", company], ["Phone", phone], ["Email", email], ["Message", message],
-  ], email);
+  ]);
 
   return ok
     ? { status: "success", message: `Thank you, ${name}. Your request for ${product} has reached our sales team. We will reply within one working day.` }
@@ -116,9 +131,9 @@ export async function submitContact(_prev: FormState, data: FormData): Promise<F
   if (!(await verifyTurnstile(field(data, "cf-turnstile-response", 2048)))) {
     return { status: "error", message: "We could not verify the form. Please try again.", values };
   }
-  const ok = await deliver(`Website enquiry from ${name}`, [
+  const ok = await receive({ type: "contact", name, company: field(data, "company", 160), phone, email, message }, `Website enquiry from ${name}`, [
     ["Name", name], ["Company", field(data, "company", 160)], ["Phone", phone], ["Email", email], ["Message", message],
-  ], email);
+  ]);
   return ok
     ? { status: "success", message: `Thank you, ${name}. We will be in touch soon.` }
     : { status: "error", message: "Something went wrong. Please call or email us instead.", values };

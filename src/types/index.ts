@@ -135,6 +135,8 @@ export interface NewsItem {
   /** Hashtags from the original post, without the # sign. */
   tags?: string[];
   images?: ImageAsset[];
+  /** Saved in the admin but not shown on the site. */
+  hidden?: boolean;
   seo?: Seo;
 }
 
@@ -177,8 +179,16 @@ export interface ContentPage {
   title: string;
   kicker: string;
   intro: string;
+  /** Banner photo on Resources pages, photo beside the opening text on the others. */
+  photo?: ImageAsset;
   blocks: ContentBlock[];
   seo?: Seo;
+}
+
+export interface LegalPage {
+  slug: string;
+  title: string;
+  sections: { heading: string; body: string[] }[];
 }
 
 export interface SiteSettings {

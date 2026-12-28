@@ -1,83 +1,66 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { Award, ImageAsset } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import { CountUp } from "@/components/ui/CountUp";
-import { JourneyFacts } from "./JourneyFacts";
+import { Accent } from "@/components/ui/Accent";
+import type { SiteText } from "@/content/site";
+import { LineArt } from "./LineArt";
 import styles from "./About.module.css";
 
-export const Chip = ({ children, light }: { children: string; light?: boolean }) => (
-  <p className={`${styles.chip} ${light ? styles.chipLight : ""}`}><span className={styles.square} aria-hidden="true" />{children}</p>
-);
-const stripNotes = (s: string) => s.replace(/\s*\[[^\]]*\]/g, "").trim();
-
-/** Pactum about hero: edge-to-edge photo, large H1, "Our story" label with the company statement. */
-export function AboutHero({ image }: { image: ImageAsset }) {
+/** About hero: edge-to-edge photo, large H1 and the company statement. */
+export function AboutHero({ text: t }: { text: SiteText["about"]["hero"] }) {
   return (
-    <PageHero kicker="Our story" title="About Polyene"
-      intro="We are a family-run engineering company in Chennai, making hollow HDPE products in one piece since 1958. Our work is built on one process, clear prices and products that last on site."
+    <PageHero kicker={t.kicker} title={t.title}
+      intro={t.intro}
       crumbs={[{ name: "Home", href: "/" }, { name: "About Us", href: "/about/" }]}
-      image={image}
+      image={t.image}
       underNav
     />
   );
 }
 
-/** "Our journey" (Pactum split): photo left; heading, story, buttons and topic links right; then three ruled fact cells. */
-/**
- * Journey (Pactum home "We help clients" block): large statement on the left, then a label
- * and the story with buttons on the right; a ruled row of three cells (the first one, or the
- * hovered one, is dark with a bar under it) sitting directly on a full-width photo with
- * check pills over its lower left.
- */
-export function Journey({ story, points, facts }: { story: string[]; points: string[]; facts: { title: string; text: string; image: ImageAsset }[] }) {
+export interface Fact { value: string; title: string; text: string }
+
+/** Company introduction: two stacked photos beside a large heading and the story, then four tall fact cards. */
+export function Journey({ title, story, photos, facts }: { title: string; story: string[]; photos: ImageAsset[]; facts: Fact[] }) {
   const [lead, ...rest] = story;
   return (
     <section className={styles.journey} aria-labelledby="journey-title">
       <div className={styles.wrap}>
-        <h2 id="journey-title" className={styles.journeyTitle}>
-          Moulding trust and <span className={styles.chAccent}>quality</span> through six decades of hollow HDPE in Chennai.
-        </h2>
-        <div className={styles.journeyRow}>
-          <div className={`${styles.journeyText} ${styles.fx}`} data-reveal="" data-fx="1">
-            <p className={styles.journeyLead}>{lead}</p>
-            <div className={styles.journeyRest}>
-              {rest.map((p) => <p key={p.slice(0, 20)} className={styles.journeyMuted}>{p}</p>)}
-              <div className={styles.journeyActions}>
-                <Button href="/products/" arrow>View all products</Button>
-                <Button href="/resources/brochure-catalogue/">Download brochure</Button>
+        <div className={styles.intro}>
+          <div className={styles.introPhotos}>
+            {photos.map((p, i) => (
+              <div key={p.src} className={styles.introPhoto} data-reveal="" data-fx={i}>
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 64em) 34vw, 50vw" className={styles.img} />
               </div>
+            ))}
+          </div>
+          <div className={styles.introMain}>
+            <h2 id="journey-title" className={styles.display}>
+              <Accent text={title} />
+            </h2>
+            <div className={styles.introText} data-reveal="" data-fx="1">
+              <p className={styles.lead}>{lead}</p>
+              <div className={styles.introRest}>
+                {rest.map((p) => <p key={p} className={styles.muted}>{p}</p>)}
+              </div>
+            </div>
+            <div className={styles.actions}>
+              <Button href="/products/" arrow>View all products</Button>
+              <Button href="/resources/brochure-catalogue/">Download brochure</Button>
             </div>
           </div>
         </div>
-        <JourneyFacts facts={facts} points={points} />
-      </div>
-    </section>
-  );
-}
-
-/** Four topics as wide rows in a bordered box: number, kicker and title, intro, key points. */
-export function Practice({ items }: { items: { id: string; kicker: string; title: string; intro: string; points: string[] }[] }) {
-  return (
-    <section className={styles.practice} aria-labelledby="practice-title">
-      <div className={styles.wrap}>
-        <div className={`${styles.sectionHead} ${styles.fx}`} data-reveal="" data-fx="0">
-          <h2 id="practice-title" className={styles.h2}>Plant, quality and responsibility, built into every <span className={styles.accentSoft}>product</span></h2>
-        </div>
-        <ul className={styles.practiceGrid} role="list">
-          {items.map((it, i) => (
-            <li key={it.id} id={it.id} className={`${styles.card} ${styles.fx}`} data-reveal="" data-fx={i}>
-              <span className={styles.cardNum}>{String(i + 1).padStart(2, "0")}</span>
-              <div className={styles.cardHead}>
-                <h3 className={styles.cardTitle}>{it.title}</h3>
-              </div>
-              <p className={styles.cardIntro}>{it.intro}</p>
-              {it.points.length > 0 && (
-                <ul className={styles.points} role="list">
-                  {it.points.map((p) => <li key={p}>{p}</li>)}
-                </ul>
-              )}
+        <ul className={styles.facts} role="list">
+          {facts.map((f, i) => (
+            <li key={f.title} className={styles.fact} data-reveal="" data-fx={i}>
+              {i === 2 && <LineArt className={styles.factArt} />}
+              <h3 className={styles.factTitle}>{f.title}</h3>
+              <p className={styles.factText}>{f.text}</p>
+              <p className={styles.factValue}>{f.value}</p>
             </li>
           ))}
         </ul>
@@ -86,43 +69,85 @@ export function Practice({ items }: { items: { id: string; kicker: string; title
   );
 }
 
-/** Stand-in artwork for award marks. Replace with the real files before launch. */
-const PLACEHOLDER_LOGO = "/images/clients/placeholder-logo.svg";
-
-export function Recognition({ awards }: { awards: Award[] }) {
+/** Reach: a wide photo with two cards beside it, and the statement underneath. */
+export function Reach({ text: t }: { text: SiteText["about"]["reach"] }) {
   return (
-    <section className={styles.clients} aria-labelledby="awards-title">
+    <section className={styles.reach} aria-labelledby="reach-title">
       <div className={styles.wrap}>
-        <div className={`${styles.recognition} ${styles.fx}`} id="awards-memberships" data-reveal="" data-fx="0">
-          <h2 id="awards-title" className={styles.h3}><span className="accent-word">60+ Years</span> of moulding, awards and recognition</h2>
-          <ul className={styles.badges} role="list">
-            {awards.map((a) => (
-              <li key={a.year + a.title} className={styles.badge} title={stripNotes(a.description)}>
-                <Image src={PLACEHOLDER_LOGO} alt="" width={109} height={34} className={styles.badgeLogo} unoptimized />
-                <span className="visually-hidden">{a.year}, {a.title}</span>
-              </li>
-            ))}
-          </ul>
+        <div className={styles.reachRow}>
+          <div className={styles.reachPhoto} data-reveal="" data-fx="0">
+            <Image src={t.image.src} alt={t.image.alt} fill sizes="(min-width: 64em) 52vw, 100vw" className={styles.img} />
+          </div>
+          <div className={`${styles.reachCard} ${styles.soft}`} data-reveal="" data-fx="1">
+            <p className={styles.reachLabel}>{t.label}</p>
+            <p className={styles.reachText}>{t.text}</p>
+          </div>
+          <div className={`${styles.reachCard} ${styles.amber}`} data-reveal="" data-fx="2">
+            <p className={styles.reachValue}><CountUp to={t.number} /></p>
+            <p className={styles.reachText}>{t.numberText}</p>
+          </div>
+        </div>
+        <div className={styles.reachFoot}>
+          <h2 id="reach-title" className={styles.display}><Accent text={t.title} /></h2>
+          <Button href="/industries/" arrow>See the industries</Button>
         </div>
       </div>
     </section>
   );
 }
 
-/** Pactum image band: tall photo with a white card in the lower left carrying the statement and one figure. */
-export function PhotoBand({ image }: { image: ImageAsset }) {
+export interface PracticeItem { id: string; title: string; intro: string; points: string[] }
+
+/** Four topics as cards with a cut corner. One card is amber: the first, or the one being pointed at. */
+export function Practice({ title, items }: { title: string; items: PracticeItem[] }) {
   return (
-    <section className={styles.band} aria-label="Reach" data-reveal="" data-zoom="">
-      <Image src={image.src} alt="" fill sizes="100vw" className={styles.bandImg} />
-      <div className={`${styles.wrap} ${styles.bandInner}`}>
-        <div className={`${styles.bandCard} ${styles.fx}`} data-reveal="" data-fx="0">
-          <p className={styles.bandText}>Delivering quality across industries and cities.</p>
-          <div className={styles.bandStat}>
-            <MapPin size={22} strokeWidth={1.6} aria-hidden="true" className={styles.bandIcon} />
-            <p className={styles.bandValue}><CountUp to={12} /></p>
-            <p className={styles.bandLabel}>Cities with Polychute projects</p>
-          </div>
-        </div>
+    <section className={styles.practice} aria-labelledby="practice-title">
+      <div className={styles.wrap}>
+        <h2 id="practice-title" className={styles.display}><Accent text={title} className={styles.amberWord} /></h2>
+        <ul className={styles.practiceGrid} role="list">
+          {items.map((it, i) => (
+            <li key={it.id} id={it.id} className={styles.practiceCell} data-reveal="" data-fx={i}>
+              <div className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <Link href={`/about/${it.id}/#content`} className={styles.cardLink}>{it.title}</Link>
+                </h3>
+                <p className={styles.cardIntro}>{it.intro}</p>
+                {it.points.length > 0 && (
+                  <ul className={styles.points} role="list">
+                    {it.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                )}
+                <div className={styles.cardFoot}>
+                  <span className={styles.cardNum} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span className={styles.cardGo} aria-hidden="true"><ArrowUpRight size={18} strokeWidth={2} /></span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Awards as a grid of years, with a link to the full list in the last cell. */
+export function Recognition({ awards, text: t }: { awards: Award[]; text: SiteText["about"]["awards"] }) {
+  return (
+    <section className={styles.awards} id="awards-memberships" aria-labelledby="awards-title">
+      <div className={styles.wrap}>
+        <h2 id="awards-title" className={styles.display}><Accent text={t.title} /></h2>
+        <ul className={styles.awardGrid} role="list">
+          {awards.map((a, i) => (
+            <li key={a.year + a.title} className={styles.award} data-reveal="" data-fx={i % 4}>
+              <p className={styles.awardYear}>{a.year}</p>
+              <p className={styles.awardTitle}>{a.title}</p>
+            </li>
+          ))}
+          <li className={`${styles.award} ${styles.awardMore}`} data-reveal="" data-fx="3">
+            <p className={styles.awardTitle}>{t.text}</p>
+            <Button href="/about/awards-memberships/#content" arrow>All awards</Button>
+          </li>
+        </ul>
       </div>
     </section>
   );

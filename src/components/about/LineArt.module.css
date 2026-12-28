@@ -1,0 +1,14 @@
+.art { position: absolute; z-index: -1; pointer-events: none; }
+.ring { fill: none; stroke: currentColor; stroke-width: 1; }
+.ring:nth-child(2) { opacity: 0.8; }
+.ring:nth-child(3) { opacity: 0.6; }
+.ring:nth-child(4) { opacity: 0.4; }
+.ring:nth-child(5) { opacity: 0.25; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-in] > .art .ring { animation: ring 1.8s 0.3s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  [data-in] > .art .ring:nth-child(2) { animation-delay: 0.42s; }
+  [data-in] > .art .ring:nth-child(3) { animation-delay: 0.54s; }
+  [data-in] > .art .ring:nth-child(4) { animation-delay: 0.66s; }
+  [data-in] > .art .ring:nth-child(5) { animation-delay: 0.78s; }
+}
+@keyframes ring { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }

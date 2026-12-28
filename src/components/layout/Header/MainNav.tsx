@@ -23,7 +23,7 @@ export function MainNav({ items, menus }: { items: NavItem[]; menus: Record<stri
       const r = el.getBoundingClientRect();
       header?.style.setProperty("--notch-x", `${r.left + r.width / 2}px`);
     };
-    const openTrigger = () => list.querySelector<HTMLElement>('[aria-expanded="true"]');
+    const openTrigger = () => list.querySelector<HTMLElement>('[aria-expanded="true"]')?.closest<HTMLElement>(`.${styles.navLink}`) ?? null;
     const onOver = (e: PointerEvent) => {
       const link = (e.target as HTMLElement).closest<HTMLElement>(`.${styles.navLink}`);
       if (link && list.contains(link)) place(link);

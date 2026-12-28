@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { photos } from "@/content/images";
+import { getSiteText } from "@/lib/cms/fetchers";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -15,18 +15,21 @@ interface CtaBannerProps {
 }
 
 /** Pactum "Let's talk" band: tall edge-to-edge photo, a very large centered heading, then buttons or a form. */
-export function CtaBanner({
-  title = "Let's talk",
-  text = "Tell us the product, quantity and where it ships. Our team replies with a quotation within one working day.",
+export async function CtaBanner({
+  title: ownTitle,
+  text: ownText,
   product,
   withForm = false,
 }: CtaBannerProps) {
   const href = product ? `/request-a-quote/?product=${encodeURIComponent(product)}` : "/request-a-quote/";
+  const t = await getSiteText("talk");
+  const title = ownTitle ?? t.title;
+  const text = ownText ?? t.text;
   const words = title.split(" ");
   const last = words.pop();
   return (
     <section className={styles.section} aria-labelledby="cta-title">
-      <Image src={photos.warehouseLit.src} alt="" fill sizes="100vw" className={styles.bgImage} />
+      <Image src={t.image.src} alt="" fill sizes="100vw" className={styles.bgImage} />
       <div className={styles.shade} aria-hidden="true" />
       <Container className={styles.inner}>
         <div className={styles.head}>

@@ -1,37 +1,41 @@
 import { cache } from "react";
 import { cmsQuery } from "./client";
 import * as q from "./queries";
-import { productLines as sampleLines, products as sampleProducts } from "@/content/products";
-import { industries as sampleIndustries } from "@/content/industries";
-import { awards as sampleAwards, clients as sampleClients, milestones as sampleMilestones } from "@/content/milestones";
-import { news as sampleNews } from "@/content/news";
-import { faqs as sampleFaqs } from "@/content/faqs";
-import { downloads as sampleDownloads } from "@/content/downloads";
-import { contentPages } from "@/content/pages";
-import { siteSettings as sampleSettings } from "@/lib/constants";
+import { defaults, type CollectionKey, type Collections } from "./defaults";
+import { siteText, type SiteText } from "@/content/site";
+import { getSavedContent } from "./store";
 import type {
-  Award, Client, ContentPage, Download, Faq, Industry, Milestone, NewsItem, Product, ProductLine, SiteSettings,
+  Award, Client, ContentPage, Download, Faq, Industry, LegalPage, Milestone, NewsItem, Product, ProductLine, SiteSettings,
 } from "@/types";
 
 /** Typed data access. Components never call the CMS directly. */
 
-async function fromCms<T>(query: string, fallback: T, tags: string[]): Promise<T> {
-  const result = await cmsQuery<T>(query, {}, tags);
-  if (result == null || (Array.isArray(result) && result.length === 0)) return fallback;
-  return result;
+/** Content saved in the admin, or the starting content in src/content. */
+async function saved<K extends CollectionKey>(key: K): Promise<Collections[K]> {
+  const items = ((await getSavedContent())[key] as Collections[K] | undefined) ?? defaults[key];
+  // Drafts stay in the admin only.
+  return (items as { hidden?: boolean }[]).filter((x) => !x.hidden) as Collections[K];
+}
+
+async function fromCms<K extends CollectionKey>(query: string, key: K, tags: string[]): Promise<Collections[K]> {
+  const result = await cmsQuery<Collections[K]>(query, {}, tags);
+  return result?.length ? result : saved(key);
 }
 
 export const getProductLines = cache(async (): Promise<ProductLine[]> =>
-  fromCms(q.productLinesQuery, sampleLines, ["productLine"]),
+  fromCms(q.productLinesQuery, "lines", ["productLine"]),
 );
 
 export const getProductLine = cache(async (slug: string) =>
   (await getProductLines()).find((l) => l.slug === slug) ?? null,
 );
 
-export const getProducts = cache(async (): Promise<Product[]> =>
-  (await fromCms(q.productsQuery, sampleProducts, ["product"])).filter((p) => p.status !== "hidden"),
-);
+/** Products of a category that is a draft are not shown either. */
+export const getProducts = cache(async (): Promise<Product[]> => {
+  const [products, lines] = await Promise.all([fromCms(q.productsQuery, "products", ["product"]), getProductLines()]);
+  const shown = new Set(lines.map((l) => l.slug));
+  return products.filter((p) => p.status !== "hidden" && shown.has(p.line));
+});
 
 export const getProductsByLine = cache(async (line: string) =>
   (await getProducts()).filter((p) => p.line === line),
@@ -54,35 +58,46 @@ export async function getRelatedProducts(product: Product, limit = 4): Promise<P
 }
 
 export const getIndustries = cache(async (): Promise<Industry[]> =>
-  fromCms(q.industriesQuery, sampleIndustries, ["industry"]),
+  fromCms(q.industriesQuery, "industries", ["industry"]),
 );
 
 export const getIndustry = cache(async (slug: string) =>
   (await getIndustries()).find((i) => i.slug === slug) ?? null,
 );
 
-export const getClients = cache(async (): Promise<Client[]> => fromCms(q.clientsQuery, sampleClients, ["client"]));
+export const getClients = cache(async (): Promise<Client[]> => fromCms(q.clientsQuery, "clients", ["client"]));
 export const getMilestones = cache(async (): Promise<Milestone[]> =>
-  fromCms(q.milestonesQuery, sampleMilestones, ["milestone"]),
+  fromCms(q.milestonesQuery, "milestones", ["milestone"]),
 );
-export const getAwards = cache(async (): Promise<Award[]> => fromCms(q.awardsQuery, sampleAwards, ["award"]));
+export const getAwards = cache(async (): Promise<Award[]> => fromCms(q.awardsQuery, "awards", ["award"]));
 export const getDownloads = cache(async (): Promise<Download[]> =>
-  fromCms(q.downloadsQuery, sampleDownloads, ["download"]),
+  fromCms(q.downloadsQuery, "downloads", ["download"]),
 );
-export const getNews = cache(async (): Promise<NewsItem[]> => fromCms(q.newsQuery, sampleNews, ["newsItem"]));
+export const getNews = cache(async (): Promise<NewsItem[]> =>
+  fromCms(q.newsQuery, "news", ["newsItem"]),
+);
 export const getNewsItem = cache(async (slug: string) => (await getNews()).find((n) => n.slug === slug) ?? null);
-export const getFaqs = cache(async (): Promise<Faq[]> => fromCms(q.faqsQuery, sampleFaqs, ["faq"]));
+export const getFaqs = cache(async (): Promise<Faq[]> => fromCms(q.faqsQuery, "faqs", ["faq"]));
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const cms = await cmsQuery<Partial<SiteSettings>>(q.siteSettingsQuery, {}, ["siteSettings"]);
-  return { ...sampleSettings, ...(cms ?? {}) };
+  return { ...defaults.settings[0], ...(await saved("settings"))[0], capabilitiesEnabled: defaults.settings[0].capabilitiesEnabled, ...(cms ?? {}) };
 });
 
-/** Editorial pages are kept in code for now; move to the CMS when content is final. */
+/** Wording of a main page. Parts missing from an older save come from the starting content. */
+export async function getSiteText<K extends keyof SiteText>(page: K): Promise<SiteText[K]> {
+  const start = siteText[page];
+  return { ...start, ...((await saved("site")).find((x) => x.slug === start.slug) as SiteText[K] | undefined) };
+}
+
 export async function getContentPage(section: ContentPage["section"], slug: string) {
-  return contentPages.find((p) => p.section === section && p.slug === slug) ?? null;
+  return (await saved("pages")).find((p) => p.section === section && p.slug === slug) ?? null;
 }
 
 export async function getContentPages(section: ContentPage["section"]) {
-  return contentPages.filter((p) => p.section === section);
+  return (await saved("pages")).filter((p) => p.section === section);
+}
+
+export async function getLegalPage(slug: string): Promise<LegalPage | null> {
+  return (await saved("legal")).find((p) => p.slug === slug) ?? null;
 }

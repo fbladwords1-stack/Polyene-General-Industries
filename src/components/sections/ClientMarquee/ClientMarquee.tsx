@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import { Accent } from "@/components/ui/Accent";
+import type { SiteText } from "@/content/site";
 import type { Client } from "@/types";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
@@ -24,11 +26,12 @@ function logoFor(c: Client): string | undefined {
   return undefined;
 }
 
-/** Client heading, an endless logo row (pauses on hover; static with reduced motion), then a contact row. */
-export function ClientMarquee({ clients }: { clients: Client[] }) {
+/** Client heading; a contact card beside two logo rows that drift in opposite directions (pause on hover, static with reduced motion). */
+export function ClientMarquee({ clients, text: t }: { clients: Client[]; text: SiteText["about"]["clients"] }) {
   const withLogos = clients.map((c) => ({ ...c, src: logoFor(c) }));
-  const tile = (c: (typeof withLogos)[number], copy = false) => (
-    <li key={`${c.name}${copy ? "-b" : ""}`} className={styles.tile} aria-hidden={copy || undefined}>
+  const half = Math.ceil(withLogos.length / 2);
+  const tile = (c: (typeof withLogos)[number], copy: number) => (
+    <li key={`${c.name}-${copy}`} className={styles.tile} aria-hidden={copy > 0 || undefined}>
       {c.src ? (
         <Image src={c.src} alt={copy ? "" : c.name} width={160} height={56} unoptimized={c.src.endsWith(".svg")} className={styles.logo} />
       ) : (
@@ -38,26 +41,26 @@ export function ClientMarquee({ clients }: { clients: Client[] }) {
   );
   return (
     <section id="clients-testimonials" className={styles.section} aria-labelledby="clients-title">
-      <Container className={styles.head}>
-        <Heading title={<span id="clients-title">Builders and hospitals that work with <span className="accent-word">us</span></span>} />
-        <p className={styles.sub}>Construction companies, hospitals and manufacturers across India.</p>
-      </Container>
-      {/* The slider runs inside the inner container, so its ends line up with the heading. */}
       <Container>
-        <div className={styles.wrap}>
-          <ul className={styles.track} role="list" aria-label="Clients">
-            {withLogos.map((c) => tile(c))}
-            {withLogos.map((c) => tile(c, true))}
-          </ul>
-        </div>
-      </Container>
-      <Container>
-        <div className={styles.talk}>
-          <div className={styles.talkText}>
-            <p className={styles.talkTitle}>Open a conversation</p>
-            <p className={styles.talkSub}>Not sure which product fits your job? Our team will help you choose.</p>
+        <Heading title={<span id="clients-title"><Accent text={t.title} /></span>} />
+        <div className={styles.grid}>
+          <div className={styles.talk} data-reveal="" data-fx="0">
+            <p className={styles.talkTitle}>{t.cardTitle}</p>
+            <div className={styles.talkFoot}>
+              <p className={styles.talkSub}>{t.cardText}</p>
+              <Button href="/contact/" arrow>Contact us now</Button>
+            </div>
           </div>
-          <Button href="/contact/" arrow>Contact us now</Button>
+          <div className={styles.rows} data-reveal="" data-fx="1">
+            {[withLogos.slice(0, half), withLogos.slice(half)].map((row, r) => (
+              <div key={r} className={styles.wrap}>
+                {/* Four copies: two fill a wide screen, the other two make the loop seamless. */}
+                <ul className={styles.track} role="list" aria-label={r ? "More clients" : "Clients"}>
+                  {[0, 1, 2, 3].flatMap((copy) => row.map((c) => tile(c, copy)))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </Container>
     </section>

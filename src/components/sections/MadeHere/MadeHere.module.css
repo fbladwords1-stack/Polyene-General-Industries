@@ -4,7 +4,7 @@
 .title { max-width: 54rem; font-family: var(--font-display); font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem); font-weight: var(--fw-semibold); line-height: 1.08; letter-spacing: -0.03em; color: var(--color-ink); text-wrap: balance; }
 
 .grid.grid { list-style: none; margin: 0; padding: 0; }
-.grid { display: grid; gap: 0.625rem; grid-auto-rows: clamp(14rem, 10rem + 9vw, 20rem); }
+.grid { display: grid; gap: 0.625rem; grid-auto-rows: minmax(clamp(14rem, 10rem + 9vw, 20rem), auto); }
 @media (--md) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (--lg) { .grid { grid-template-columns: repeat(4, 1fr); } }
 @media (--md) { .cell[data-lead] { grid-column: span 2; } }
@@ -33,12 +33,17 @@
   .card:hover .go { background: var(--color-cta); color: var(--color-cta-contrast); }
 }
 
-/* Closing tile: dark with the range size */
-.more { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--space-5); padding: clamp(1.25rem, 0.9rem + 1vw, 2rem); border-radius: var(--radius-lg); color: #fff; background: radial-gradient(80% 90% at 100% 100%, rgb(0 121 203 / 0.4), transparent 65%), var(--color-dark); }
-@media (--md) { .more { grid-column: 1 / -1; } }
-@media (--lg) { .more { grid-column: span 2; flex-direction: row; align-items: flex-end; } }
-.moreText { max-width: 22rem; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.45; color: var(--color-dark-muted); }
-.figure { display: block; margin-bottom: 0.5rem; font-family: var(--font-display); font-size: clamp(3rem, 2.2rem + 2.4vw, 4.5rem); font-weight: var(--fw-semibold); line-height: 0.95; letter-spacing: -0.05em; color: #fff; }
+/* Closing tile: line drawings of the range behind a frosted glass panel */
+.more { isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: 22rem; padding: 0.75rem; border-radius: var(--radius-lg); color: var(--color-ink); background: linear-gradient(160deg, #eaf3fa, #c9e0f2); }
+@media (--md) { .more { grid-column: 1 / -1; min-height: 18rem; } }
+@media (--lg) { .more { grid-column: span 2; min-height: 0; } }
+.glass { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); width: 100%; padding: 1rem 1.1rem; border: 1px solid rgb(255 255 255 / 0.75); border-radius: var(--radius-lg); background: rgb(255 255 255 / 0.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (--md) { .glass { flex-direction: row; align-items: center; justify-content: space-between; padding-block: 0.8rem; } }
+.moreText { max-width: 22rem; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.45; color: var(--color-ink); }
+.figure { display: block; margin-bottom: 0.5rem; font-family: var(--font-display); font-size: clamp(3rem, 2.2rem + 2.4vw, 4.5rem); font-weight: var(--fw-semibold); line-height: 0.95; letter-spacing: -0.05em; color: var(--color-ink); }
+@media (--md) { .moreText { display: flex; align-items: center; gap: var(--space-4); max-width: 27rem; } .figure { margin-bottom: 0; } }
+/* Small laptops: the tile is narrow, so the number and gaps shrink to give the text room. */
+@media (min-width: 64em) and (max-width: 79.99em) { .glass { gap: var(--space-3); padding: 0.7rem 0.8rem; } .moreText { gap: var(--space-3); font-size: 0.8125rem; line-height: 1.35; } .figure { font-size: 2.5rem; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .cell[data-in] { opacity: 1; transform: none; }

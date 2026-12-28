@@ -1,16 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Mona_Sans } from "next/font/google";
-import Script from "next/script";
 import "@/styles/globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { SkipLink } from "@/components/layout/SkipLink";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { getSiteSettings } from "@/lib/cms/fetchers";
-import { organizationSchema } from "@/lib/seo/schema";
-import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { HashScroll } from "@/components/ui/HashScroll";
-import { MotionEngine } from "@/components/ui/MotionEngine";
 import { SITE_URL } from "@/lib/constants";
 
 const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-geist", weight: ["400", "500", "600"] });
@@ -35,10 +25,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings();
+/** Fonts and base styles only. Public pages add the header and footer in (site)/layout.tsx. */
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${geist.variable} ${mona.variable}`}>
       <head>
@@ -47,24 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <style>{`[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important;animation:none!important}`}</style>
         </noscript>
       </head>
-      <body>
-        <SkipLink />
-        <Header />
-        <main id="main" tabIndex={-1}>{children}</main>
-        <Footer />
-        <SmoothScroll />
-        <HashScroll />
-        <MotionEngine />
-        <JsonLd data={organizationSchema(settings)} />
-        {GA_ID && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
-            <Script id="ga" strategy="lazyOnload">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
-            </Script>
-          </>
-        )}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -11,14 +11,14 @@ import styles from "./Results.module.css";
 export interface ResultCard { title: string; text: string; stat: string; label: string; href: string; image: ImageAsset }
 
 /** "Products at work" carousel: a dark text card beside a photo, with prev/next arrows (Manufact "Real results"). */
-export function Results({ items }: { items: ResultCard[] }) {
+export function Results({ title, items }: { title: string; items: ResultCard[] }) {
   const [i, setI] = useState(0);
   const go = (d: number) => setI((n) => (n + d + items.length) % items.length);
-  const it = items[i];
+  const it = items[i] ?? items[0];
   return (
     <div className={styles.wrap}>
       <div className={styles.head}>
-        <Heading title="Our products at work on real sites" />
+        <Heading title={title} />
         <div className={styles.nav}>
           <button type="button" className={styles.navBtn} onClick={() => go(-1)} aria-label="Previous example"><ArrowLeft size={18} /></button>
           <button type="button" className={styles.navBtn} onClick={() => go(1)} aria-label="Next example"><ArrowRight size={18} /></button>
