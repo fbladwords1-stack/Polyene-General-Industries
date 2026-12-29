@@ -1,4 +1,5 @@
 import { heroImage, pageImages, photos, sectionImages, lineImages } from "@/content/images";
+import { aboutNav, mainNav, menuKey, resourcesNav, type NavItem } from "@/lib/constants";
 import type { ImageAsset } from "@/types";
 
 /**
@@ -7,6 +8,8 @@ import type { ImageAsset } from "@/types";
  * and {count} becomes the number of products on the website.
  */
 const banner = (path: string, kicker: string, title: string, intro: string) => ({ kicker, title, intro, image: pageImages[path] as ImageAsset | undefined });
+
+const words = (list: NavItem[]): Record<string, string> => Object.fromEntries(list.map((n) => [menuKey(n.href), n.label]));
 
 export const siteText = {
   home: {
@@ -85,7 +88,7 @@ export const siteText = {
       teams: [
         { name: "Production team", role: "Blow moulding", note: "Runs machines for products from 1 L up to 1,000 L at the Guindy plant.", image: photos.largeMachine },
         { name: "Quality lab", role: "Testing", note: "Leak, drop, pressure and stacking tests, with melt flow and tensile checks in-house.", image: photos.lab },
-        { name: "Sales and dispatch", role: "Enquiries and delivery", note: "Quotations within one working day, and loading for builders, hospitals and manufacturers across India.", image: photos.warehouseLit },
+        { name: "Sales and dispatch", role: "Enquiries and delivery", note: "Quotations within {reply}, and loading for builders, hospitals and manufacturers across India.", image: photos.warehouseLit },
       ],
     },
     practice: { title: "Plant, quality and responsibility, built into every *product*" },
@@ -99,7 +102,8 @@ export const siteText = {
   news: { slug: "news", name: "News and events page", ...banner("/resources/news-events/", "News & events", "News and events", "Exhibitions, the annual Endowment Lecture and other news from Polyene.") },
   contact: { slug: "contact", name: "Contact page", ...banner("/contact/", "Contact", "Talk to our team", "Visit us in Guindy, call, or send a message. For prices, use Request a Quote.") },
   quote: { slug: "quote", name: "Request a Quote page", ...banner("/request-a-quote/", "Request a Quote", "Request a quote", "Tell us what you need. We reply with prices, MOQ and delivery terms.") },
-  talk: { slug: "talk", name: "Let's talk band (foot of most pages)", title: "Let's talk", text: "Tell us the product, quantity and where it ships. Our team replies with a quotation within one working day.", image: photos.warehouseLit },
+  menu: { slug: "menu", name: "Website menu", main: words(mainNav.filter((n) => !n.hidden)), about: words(aboutNav), resources: words(resourcesNav) },
+  talk: { slug: "talk", name: "Let's talk band (foot of most pages)", title: "Let's talk", text: "Tell us the product, quantity and where it ships. Our team replies with a quotation within {reply}.", image: photos.warehouseLit },
 };
 
 export type SiteText = typeof siteText;

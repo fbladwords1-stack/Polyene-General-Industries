@@ -2,6 +2,8 @@
 
 import { headers } from "next/headers";
 import { saveEnquiry, type NewEnquiry } from "@/lib/admin/enquiries";
+import { siteSettings } from "@/lib/constants";
+import { getSiteSettings } from "@/lib/cms/fetchers";
 
 export interface FormState {
   status: "idle" | "success" | "error";
@@ -92,7 +94,7 @@ function commonChecks(data: FormData) {
 /** Request a Quote. No payment, cart or checkout. */
 export async function submitQuote(_prev: FormState, data: FormData): Promise<FormState> {
   // Honeypot: real visitors never fill this hidden field.
-  if (field(data, "website")) return { status: "success", message: "Thank you. We will reply within one working day." };
+  if (field(data, "website")) return { status: "success", message: "Thank you. We will reply soon." };
 
   const { errors, name, email, phone } = commonChecks(data);
   const product = field(data, "product", 200);
@@ -115,8 +117,10 @@ export async function submitQuote(_prev: FormState, data: FormData): Promise<For
     ["Company", company], ["Phone", phone], ["Email", email], ["Message", message],
   ]);
 
+  // The request is safe by now, so a slow settings read must not turn this into an error.
+  const { replyTime } = await getSiteSettings().catch(() => siteSettings);
   return ok
-    ? { status: "success", message: `Thank you, ${name}. Your request for ${product} has reached our sales team. We will reply within one working day.` }
+    ? { status: "success", message: `Thank you, ${name}. Your request for ${product} has reached our sales team. We will reply within ${replyTime}.` }
     : { status: "error", message: "Something went wrong sending your request. Please call or email us instead.", values };
 }
 

@@ -1,20 +1,32 @@
 import { cache } from "react";
+import { draftMode } from "next/headers";
 import { cmsQuery } from "./client";
 import * as q from "./queries";
 import { defaults, type CollectionKey, type Collections } from "./defaults";
 import { siteText, type SiteText } from "@/content/site";
+import { polish } from "./polish";
 import { getSavedContent } from "./store";
+import { aboutNav, legalNav, mainNav, resourcesNav, menuKey, type NavItem } from "@/lib/constants";
 import type {
   Award, Client, ContentPage, Download, Faq, Industry, LegalPage, Milestone, NewsItem, Product, ProductLine, SiteSettings,
 } from "@/types";
 
 /** Typed data access. Components never call the CMS directly. */
 
+/** The team is looking at the website before publishing (see app/admin/preview). */
+export const isPreview = cache(async (): Promise<boolean> => (await draftMode()).isEnabled);
+
 /** Content saved in the admin, or the starting content in src/content. */
 async function saved<K extends CollectionKey>(key: K): Promise<Collections[K]> {
-  const items = ((await getSavedContent())[key] as Collections[K] | undefined) ?? defaults[key];
-  // Drafts stay in the admin only.
-  return (items as { hidden?: boolean }[]).filter((x) => !x.hidden) as Collections[K];
+  // Building the list of pages happens outside a visit, where there is no preview.
+  const [all, preview] = await Promise.all([getSavedContent(), isPreview().catch(() => false)]);
+  const settings = (all.settings as (SiteSettings & { pending?: SiteSettings })[] | undefined)?.[0];
+  const reply = (preview ? settings?.pending?.replyTime : undefined) ?? settings?.replyTime ?? defaults.settings[0].replyTime;
+  const items = ((all[key] as Collections[K] | undefined) ?? defaults[key]) as unknown as { hidden?: boolean; pending?: object }[];
+  // Drafts, and changes saved for later, show in a preview only.
+  const shown = items.filter((x) => preview || !x.hidden).map(({ pending, ...live }) => (preview && pending ? pending : live));
+  // Contact details keep their notes: pages check for them and leave the line out.
+  return (key === "settings" ? shown : polish(shown, reply)) as unknown as Collections[K];
 }
 
 async function fromCms<K extends CollectionKey>(query: string, key: K, tags: string[]): Promise<Collections[K]> {
@@ -34,7 +46,8 @@ export const getProductLine = cache(async (slug: string) =>
 export const getProducts = cache(async (): Promise<Product[]> => {
   const [products, lines] = await Promise.all([fromCms(q.productsQuery, "products", ["product"]), getProductLines()]);
   const shown = new Set(lines.map((l) => l.slug));
-  return products.filter((p) => p.status !== "hidden" && shown.has(p.line));
+  const preview = await isPreview().catch(() => false);
+  return products.filter((p) => (preview || p.status !== "hidden") && shown.has(p.line));
 });
 
 export const getProductsByLine = cache(async (line: string) =>
@@ -101,3 +114,10 @@ export async function getContentPages(section: ContentPage["section"]) {
 export async function getLegalPage(slug: string): Promise<LegalPage | null> {
   return (await saved("legal")).find((p) => p.slug === slug) ?? null;
 }
+
+/** The website menus, with the labels chosen in the admin. */
+export const getMenus = cache(async () => {
+  const words = await getSiteText("menu");
+  const named = (list: NavItem[], own: Record<string, string>) => list.map((n) => ({ ...n, label: own[menuKey(n.href)] || n.label }));
+  return { main: named(mainNav, words.main), about: named(aboutNav, words.about), resources: named(resourcesNav, words.resources), legal: legalNav };
+});

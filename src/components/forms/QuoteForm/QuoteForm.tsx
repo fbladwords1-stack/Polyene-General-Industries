@@ -35,27 +35,29 @@ function goTo(el: HTMLElement) {
 export type ProductPhotos = Record<string, { src: string; line: string; cap?: number }>;
 
 interface QuoteFormProps {
+  /** For example "2 hours". */
+  reply: string;
   defaultProduct?: string;
   productOptions: string[];
   productPhotos: ProductPhotos;
 }
 
 /** Reads ?product= so the page itself can stay static. */
-function QuoteFormWithParams({ productOptions, productPhotos }: Omit<QuoteFormProps, "defaultProduct">) {
+function QuoteFormWithParams({ productOptions, productPhotos, reply }: Omit<QuoteFormProps, "defaultProduct">) {
   const product = useSearchParams().get("product") ?? "";
-  return <QuoteFormInner key={product} defaultProduct={product} productOptions={productOptions} productPhotos={productPhotos} />;
+  return <QuoteFormInner key={product} defaultProduct={product} productOptions={productOptions} productPhotos={productPhotos} reply={reply} />;
 }
 
 /** Request a Quote, pre-filled from the product page. No payment, cart or checkout. */
-export function QuoteForm({ productOptions, productPhotos }: Omit<QuoteFormProps, "defaultProduct">) {
+export function QuoteForm({ productOptions, productPhotos, reply }: Omit<QuoteFormProps, "defaultProduct">) {
   return (
-    <Suspense fallback={<QuoteFormInner productOptions={productOptions} productPhotos={productPhotos} />}>
-      <QuoteFormWithParams productOptions={productOptions} productPhotos={productPhotos} />
+    <Suspense fallback={<QuoteFormInner productOptions={productOptions} productPhotos={productPhotos} reply={reply} />}>
+      <QuoteFormWithParams productOptions={productOptions} productPhotos={productPhotos} reply={reply} />
     </Suspense>
   );
 }
 
-function QuoteFormInner({ defaultProduct = "", productOptions, productPhotos }: QuoteFormProps) {
+function QuoteFormInner({ defaultProduct = "", productOptions, productPhotos, reply }: QuoteFormProps) {
   const [state, action, pending] = useActionState(submitQuote, initial);
   const e = state.errors ?? {};
   const v = state.values ?? {};
@@ -208,7 +210,7 @@ function QuoteFormInner({ defaultProduct = "", productOptions, productPhotos }: 
         <Button type="submit" arrow size="lg" disabled={pending}>
           {pending ? "Sending..." : "Send request"}
         </Button>
-        <p className={styles.small}>We reply within one working day. Fields marked * are required.</p>
+        <p className={styles.small}>We reply within {reply}. Fields marked * are required.</p>
       </div>
     </form>
   );

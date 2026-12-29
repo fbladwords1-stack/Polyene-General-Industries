@@ -3,14 +3,13 @@ import { ArrowRight, ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { getProductLines, getSiteSettings } from "@/lib/cms/fetchers";
-import { aboutNav, legalNav, resourcesNav } from "@/lib/constants";
+import { getMenus, getProductLines, getSiteSettings } from "@/lib/cms/fetchers";
 import { isPlaceholder } from "@/lib/utils";
 import styles from "./Footer.module.css";
 
 /** Dark footer with an orange glow: talk panel, link columns split by thin rules, then a giant wordmark. */
 export async function Footer() {
-  const [lines, s] = await Promise.all([getProductLines(), getSiteSettings()]);
+  const [lines, s, nav] = await Promise.all([getProductLines(), getSiteSettings(), getMenus()]);
   const year = new Date().getFullYear();
   return (
     <footer className={styles.footer}>
@@ -34,9 +33,9 @@ export async function Footer() {
           <nav aria-label="Company" className={styles.col}>
             <h2 className={styles.colTitle}>Company</h2>
             <ul role="list">
-              {aboutNav.slice(0, 5).map((l) => (<li key={l.href}><Link href={l.href}>{l.label}</Link></li>))}
+              {nav.about.slice(0, 5).map((l) => (<li key={l.href}><Link href={l.href}>{l.label}</Link></li>))}
               <li><Link href="/industries/">Industries</Link></li>
-              {resourcesNav.slice(0, 2).map((l) => (<li key={l.href}><Link href={l.href}>{l.label}</Link></li>))}
+              {nav.resources.slice(0, 2).map((l) => (<li key={l.href}><Link href={l.href}>{l.label}</Link></li>))}
             </ul>
           </nav>
 
@@ -67,7 +66,7 @@ export async function Footer() {
         <div className={styles.bottom}>
           <p>© {year} {s.legalName}. HDPE blow moulding in Chennai since {s.foundingYear}.</p>
           <ul role="list" className={styles.legal}>
-            {legalNav.map((l) => (<li key={l.href}><Link href={l.href}>{l.label}</Link></li>))}
+            {nav.legal.map((l) => (<li key={l.href}><Link href={l.href}>{l.label}</Link></li>))}
           </ul>
         </div>
 

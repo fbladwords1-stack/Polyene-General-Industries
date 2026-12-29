@@ -1,9 +1,10 @@
 "use server";
 
+import { draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { checkPassword, endSession, hashPassword, hasUsers, requireUser, setupKeyOk, signIn, startSession, type Role } from "@/lib/admin/auth";
-import { changeItems, fingerprint, itemTitle, undoTo, type Item } from "@/lib/admin/content";
+import { allItems, changeItems, fingerprint, itemTitle, loadItems, newest, undoTo, type Item } from "@/lib/admin/content";
 import { codeOf, nextCode } from "@/lib/admin/codes";
 import { clean, collectionDef, fieldsFor, type Errors } from "@/lib/admin/schema";
 import { searchAdmin, type Hit } from "@/lib/admin/search";
@@ -30,6 +31,7 @@ export async function login(_p: Result, d: FormData): Promise<Result> {
 
 export async function logout() {
   await endSession();
+  (await draftMode()).disable();
   redirect("/admin/login/");
 }
 
@@ -150,7 +152,8 @@ export async function toggleDraft(_p: Result, d: FormData): Promise<Result> {
   if (!def?.editable) return { error: "This cannot be a draft." };
   const error = await changeItems(def.key, `${hide ? "Moved to draft:" : "Published"} ${get(d, "title", 100)}`, me.name, (items) => {
     if (!items[index] || fingerprint(items[index]) !== get(d, "print")) return CHANGED;
-    const next = { ...items[index] };
+    // Changes saved for later go along: into the draft, or onto the website.
+    const next = { ...newest(items[index]) };
     setHidden(next, def.key, hide);
     return items.map((x, i) => (i === index ? next : x));
   });
@@ -158,8 +161,11 @@ export async function toggleDraft(_p: Result, d: FormData): Promise<Result> {
   return error ? { error } : {};
 }
 
-/** index -1 adds a new item, hide saves it as a draft. */
-export async function saveItem(key: string, index: number, print: string, data: unknown, hide = false): Promise<Result> {
+/** live: on the website now. draft: not on the website. later: the website keeps the old version until the changes are published. */
+export type SaveAs = "live" | "draft" | "later";
+
+/** index -1 adds a new item. */
+export async function saveItem(key: string, index: number, print: string, data: unknown, as: SaveAs = "live"): Promise<Result> {
   const me = await requireUser();
   const def = collectionDef(String(key));
   if (!def || !Number.isInteger(index)) return { error: "This item was not found." };
@@ -171,11 +177,14 @@ export async function saveItem(key: string, index: number, print: string, data: 
   // Checked once outside, so the history line can use the title.
   const page = def.groupsBySlug && data && typeof data === "object" ? { slug: String((data as Item).slug ?? ""), name: String((data as Item).name ?? "").slice(0, 100) } : {};
   const draft = { ...clean(fieldsFor(def, page), data, {}, {}), ...page };
-  const error = await changeItems(def.key, `${isNew ? "Added" : "Edited"} ${itemTitle(def.key === "settings" ? { name: "contact details" } : draft)}`, me.name, (items) => {
-    const old = isNew ? (def.blank ?? {}) : items[index];
-    if (!old || (!isNew && fingerprint(old) !== print)) return CHANGED;
+  const error = await changeItems(def.key, `${isNew ? "Added" : as === "later" ? "Saved for later:" : "Edited"} ${itemTitle(def.key === "settings" ? { name: "contact details" } : draft)}`, me.name, (items) => {
+    const now = items[index];
+    if (!isNew && (!now || fingerprint(now) !== print)) return CHANGED;
+    const old = isNew ? (def.blank ?? {}) : newest(now);
+    // A draft is not on the website anyway, so it is simply saved.
+    const later = as === "later" && !isNew && now.hidden !== true && now.status !== "hidden";
     saved = clean(fieldsFor(def, old), data, old, errors);
-    if (def.editable) setHidden(saved, def.key, hide);
+    if (def.editable) setHidden(saved, def.key, as === "draft" || (as === "later" && !later));
     if (!isNew && "slug" in old) saved.slug = old.slug;
     if (isNew && "slug" in saved && items.some((x) => x.slug === saved.slug && x.line === saved.line)) errors.slug = "Another item already uses this address.";
     if (def.key === "products") {
@@ -186,13 +195,84 @@ export async function saveItem(key: string, index: number, print: string, data: 
       else if (others.some((x) => codeOf(x) === saved.code)) errors.code = "Another product already has this code.";
     }
     if (Object.keys(errors).length) return "Please check the marked fields.";
+    if (later) saved = { ...now, pending: saved };
     if (!isNew) return items.map((x, i) => (i === index ? saved : x));
     return def.key === "news" ? [saved, ...items] : [...items, saved];
   });
   if (error) return { error, errors };
-  if (isNew) redirect(`${listHref(def.key)}?saved=${hide ? "draft" : 1}`);
+  if (isNew) redirect(`${listHref(def.key)}?saved=${as === "live" ? 1 : "draft"}`);
   revalidatePath("/admin", "layout");
-  return { ok: `${title()} is saved.${saved.status === "hidden" || saved.hidden ? " It is not shown on the website." : " The website is updated."}`, print: fingerprint(saved), ...(def.key === "products" ? { code: String(saved.code) } : {}) };
+  const state = saved.pending ? " The website still shows the old version." : saved.status === "hidden" || saved.hidden ? " It is not shown on the website." : " The website is updated.";
+  return { ok: `${def.key === "settings" ? "Contact details are" : `${title()} is`} saved.${state}`, print: fingerprint(saved), ...(def.key === "products" ? { code: String(newest(saved).code) } : {}) };
+}
+
+/** Publishes the changes saved for later, or throws them away. */
+export async function settlePending(_p: Result, d: FormData): Promise<Result> {
+  const me = await requireUser();
+  const def = collectionDef(get(d, "key")), index = Number(get(d, "index")), drop = get(d, "drop") === "1";
+  if (!def) return { error: "This item was not found." };
+  const error = await changeItems(def.key, `${drop ? "Discarded changes to" : "Published changes to"} ${get(d, "title", 100)}`, me.name, (items) => {
+    const now = items[index];
+    if (!now?.pending || fingerprint(now) !== get(d, "print")) return CHANGED;
+    const { pending: _pending, ...live } = now;
+    return items.map((x, i) => (i === index ? (drop ? live : newest(now)) : x));
+  });
+  revalidatePath("/admin", "layout");
+  return error ? { error } : { ok: drop ? "Changes removed." : "Published." };
+}
+
+export type Bulk = "publish" | "draft" | "delete";
+/** Publishes, hides or deletes several items of one list as a single step in the history. */
+export async function bulkChange(key: string, picks: { index: number; print: string }[], what: Bulk): Promise<Result> {
+  const me = await requireUser();
+  const def = collectionDef(String(key));
+  if (!def?.editable || !Array.isArray(picks) || !picks.length || picks.length > 300 || !["publish", "draft", "delete"].includes(what)) return { error: "Please choose the items first." };
+  const at = new Map(picks.map((p) => [Number(p.index), String(p.print)]));
+  const items = await loadItems(def.key);
+  if (what === "delete") {
+    const used = await stillUsed(def.key, [...at.keys()].map((i) => items[i]?.slug as string));
+    if (used) return { error: used };
+  }
+  const n = `${at.size} ${at.size === 1 ? def.one : def.label.toLowerCase()}`;
+  const error = await changeItems(def.key, `${what === "delete" ? "Deleted" : what === "draft" ? "Moved to draft:" : "Published"} ${n}`, me.name, (now) => {
+    for (const [i, print] of at) if (!now[i] || fingerprint(now[i]) !== print) return CHANGED;
+    if (what === "delete") return now.filter((_, i) => !at.has(i));
+    return now.map((x, i) => {
+      if (!at.has(i)) return x;
+      const next = { ...newest(x) };
+      setHidden(next, def.key, what === "draft");
+      return next;
+    });
+  });
+  revalidatePath("/admin", "layout");
+  return error ? { error } : { ok: what === "delete" ? `${n} deleted. You can bring them back from History.` : what === "draft" ? `${n} moved to draft.` : `${n} on the website.` };
+}
+
+/** Categories and industries cannot go while products point to them. */
+async function stillUsed(key: string, slugs: string[]): Promise<string | null> {
+  if (key !== "lines" && key !== "industries") return null;
+  const used = (await loadItems("products")).filter((p) => (key === "lines" ? slugs.includes(p.line as string) : ((p.industries as string[]) ?? []).some((x) => slugs.includes(x)))).length;
+  return used ? `${used} ${used === 1 ? "product still uses" : "products still use"} this. Change those products first.` : null;
+}
+
+export interface LibraryPhoto { src: string; alt: string; name?: string; width?: number; height?: number }
+/** Photos already on the website or uploaded before, newest upload first. */
+export async function photoLibrary(): Promise<LibraryPhoto[]> {
+  await requireUser();
+  const [content, uploads] = await Promise.all([allItems(), query<{ id: string; name: string; width: number; height: number }>("SELECT id, name, width, height FROM polyene.media WHERE type LIKE 'image/%' ORDER BY at DESC LIMIT 200")]);
+  const found = new Map<string, LibraryPhoto>();
+  const collect = (v: unknown) => {
+    if (Array.isArray(v)) v.forEach(collect);
+    else if (v && typeof v === "object") {
+      const o = v as Item;
+      if (typeof o.src === "string" && /^(\/|https:\/\/images\.unsplash\.com\/)/.test(o.src) && !found.has(o.src)) found.set(o.src, { src: o.src, alt: String(o.alt ?? ""), width: o.width as number, height: o.height as number });
+      Object.values(o).forEach(collect);
+    }
+  };
+  collect(content.map((x) => x.item));
+  const mine = uploads.map((u) => { const src = `/media/${u.id}.webp`; return ({ src, alt: "", width: u.width, height: u.height, ...found.get(src), name: u.name }); });
+  const own = new Set(mine.map((x) => x.src));
+  return [...mine, ...[...found.values()].filter((x) => !own.has(x.src))];
 }
 
 /** Moves an item to the place of another one. The items between them shift by one. */
@@ -214,13 +294,8 @@ export async function deleteItem(_p: Result, d: FormData): Promise<Result> {
   const me = await requireUser();
   const def = collectionDef(get(d, "key")), index = Number(get(d, "index"));
   if (!def?.editable) return { error: "This cannot be deleted." };
-  if (def.key === "lines" || def.key === "industries") {
-    const { loadItems } = await import("@/lib/admin/content");
-    const [items, products] = [await loadItems(def.key), await loadItems("products")];
-    const slug = items[index]?.slug as string;
-    const used = products.filter((p) => (def.key === "lines" ? p.line === slug : (p.industries as string[]).includes(slug))).length;
-    if (used) return { error: `${used} ${used === 1 ? "product still uses" : "products still use"} this. Change those products first.` };
-  }
+  const used = await stillUsed(def.key, [(await loadItems(def.key))[index]?.slug as string]);
+  if (used) return { error: used };
   const error = await changeItems(def.key, `Deleted ${get(d, "title", 100)}`, me.name, (items) => {
     if (!items[index] || fingerprint(items[index]) !== get(d, "print")) return CHANGED;
     return items.filter((_, i) => i !== index);
@@ -236,7 +311,7 @@ export async function restore(_p: Result, d: FormData): Promise<Result> {
   if (!Number.isInteger(id)) return { error: "Version not found." };
   const error = await undoTo(id, me.name);
   revalidatePath("/admin", "layout");
-  return error ? { error } : { ok: "Done. The website shows the earlier version again." };
+  return error ? { error } : { ok: "Undone." };
 }
 
 /* ---------- search ---------- */

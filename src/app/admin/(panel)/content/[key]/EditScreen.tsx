@@ -5,19 +5,28 @@ import { ActionForm } from "@/components/admin/ActionForm";
 import { Editor } from "@/components/admin/Editor";
 import s from "@/components/admin/admin.module.css";
 import { codeOf } from "@/lib/admin/codes";
-import { fingerprint, itemTitle, loadItems, type Item } from "@/lib/admin/content";
+import { fingerprint, itemTitle, loadItems, newest, type Item } from "@/lib/admin/content";
 import { groupsFor, type CollectionDef } from "@/lib/admin/schema";
 import { viewsFor } from "@/lib/admin/views";
+import { slugify } from "@/lib/utils";
 import { deleteItem } from "../../../actions";
 
-export async function EditScreen({ def, index, section, line }: { def: CollectionDef; index: number; section?: string; line?: string }) {
+/** The same words and photos under a new name. Codes and the page address must be its own. */
+function copyOf({ order: _o, hidden: _h, status: _s, code: _c, productCode: _p, ...item }: Item): Item {
+  const field = ["name", "title", "question"].find((k) => typeof item[k] === "string")!;
+  const name = `${item[field]} copy`;
+  return { ...item, [field]: name, ...(item.slug ? { slug: slugify(name) } : {}) };
+}
+
+export async function EditScreen({ def, index, section, line, copy }: { def: CollectionDef; index: number; section?: string; line?: string; copy?: number }) {
   const [items, lines, industries] = await Promise.all([loadItems(def.key), loadItems("lines"), loadItems("industries")]);
   const isNew = index === -1;
-  const item: Item | undefined = isNew ? { ...def.blank, ...(def.key === "products" && line ? { line } : {}) } : items[index];
-  if (!item) notFound();
-  const print = fingerprint(item);
+  const source = copy === undefined ? undefined : items[copy];
+  const stored: Item | undefined = !isNew ? items[index] : source ? copyOf(newest(source)) : { ...def.blank, ...(def.key === "products" && line ? { line } : {}) };
+  if (!stored) notFound();
+  const print = fingerprint(stored), item = newest(stored);
   const options = (list: Item[]) => list.map((x) => ({ value: String(x.slug), label: String(x.name) }));
-  const title = isNew ? `Add a ${def.one}`.replace(/a (?=[aeiou])/, "an ") : def.key === "settings" ? def.label : itemTitle(item);
+  const title = source ? `Copy of ${itemTitle(source)}` : isNew ? `Add a ${def.one}`.replace(/a (?=[aeiou])/, "an ") : def.key === "settings" ? def.label : itemTitle(item);
   const sectioned = ["site", "pages", "legal"].includes(def.key);
   const back = def.key === "lines" ? { key: "products", label: "Products" } : def.key === "site" || def.key === "legal" ? { key: "pages", label: "Pages" } : def;
   return (
@@ -28,7 +37,7 @@ export async function EditScreen({ def, index, section, line }: { def: Collectio
           <div><h1>{title}</h1>{def.key === "settings" ? <p>{def.intro}</p> : sectioned && <p>Open a section, change it, then save.</p>}</div>
         </div>
       </div>
-      <Editor key={`${def.key}${index}${line ?? ""}${section ?? ""}`} collection={def.key} index={index} print={print} groups={groupsFor(def, item)} initial={def.key === "products" ? { ...item, code: codeOf(item) } : item} editable={def.editable} sectioned={sectioned} open={section} view={isNew ? undefined : viewsFor(def.key, item)[0].path} choices={{ lines: options(lines), industries: options(industries) }}>
+      <Editor key={`${def.key}${index}${line ?? ""}${section ?? ""}${copy ?? ""}`} collection={def.key} index={index} print={print} groups={groupsFor(def, item)} initial={def.key === "products" && !source ? { ...item, code: codeOf(item) } : item} pending={item !== stored} editable={def.editable} sectioned={sectioned} open={section} view={isNew ? undefined : viewsFor(def.key, item)[0].path} choices={{ lines: options(lines), industries: options(industries) }}>
         {!isNew && def.editable && (
           <section className={s.panel}>
             <h2>Delete</h2>

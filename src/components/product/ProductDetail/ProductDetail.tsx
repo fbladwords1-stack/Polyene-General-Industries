@@ -12,6 +12,7 @@ import type { Industry, Product, ProductLine, SpecRow } from "@/types";
 import styles from "./ProductDetail.module.css";
 
 interface ProductDetailProps {
+  reply: string;
   product: Product;
   line: ProductLine;
   siblings: Product[];
@@ -27,7 +28,7 @@ interface ProductDetailProps {
  * Picking another size swaps the whole sheet on this page (no navigation, no URL change).
  * `industries` covers every item in the line; `crumbs` stops at the line (the product crumb is added here).
  */
-export function ProductDetail({ product: initial, line, siblings, industries: lineIndustries, crumbs: baseCrumbs }: ProductDetailProps) {
+export function ProductDetail({ product: initial, line, siblings, industries: lineIndustries, crumbs: baseCrumbs, reply }: ProductDetailProps) {
   const [slug, setSlug] = useState(initial.slug);
   const infoRef = useRef<HTMLDivElement>(null);
 
@@ -101,7 +102,7 @@ export function ProductDetail({ product: initial, line, siblings, industries: li
 
               <div className={styles.cta}>
                 <Button href={quoteHref} arrow size="lg" className={styles.quote}>Request a Quote</Button>
-                <p className={styles.text}>Send your quantity for a quote within one working day.</p>
+                <p className={styles.text}>Send your quantity for a quote within {reply}.</p>
               </div>
 
               {p.datasheet ? (

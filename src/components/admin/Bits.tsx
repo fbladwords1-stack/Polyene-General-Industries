@@ -16,4 +16,4 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
   );
 }
 
-export const State = ({ off }: { off: boolean }) => <span className={s.tag} data-s={off ? "draft" : "live"}>{off ? "Draft" : "Live"}</span>;
+export const State = ({ off, waiting }: { off: boolean; waiting?: boolean }) => <span className={s.tag} data-s={off || waiting ? "draft" : "live"}>{off ? "Draft" : waiting ? "Changes waiting" : "Live"}</span>;

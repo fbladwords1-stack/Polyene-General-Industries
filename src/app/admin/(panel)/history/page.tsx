@@ -14,13 +14,13 @@ export default async function HistoryPage() {
   const list = await listRevisions();
   return (
     <>
-      <div className={s.head}><div><h1>History</h1><p>Every change to the website content. Going back also undoes later changes in the same list.</p></div></div>
+      <div className={s.head}><div><h1>History</h1><p>Every change to the website content. Undo takes back one change and leaves the rest as it is.</p></div></div>
       {list.length ? (
         <div className={s.box}><table className={s.table}>
           <thead><tr><th>Change</th><th>List</th><th>By</th><th>When</th><th><span className="visually-hidden">Undo</span></th></tr></thead>
           <tbody>{list.map((r) => (
             <tr key={r.id}><td><strong className={s.strong}>{r.summary}</strong></td><td><span className={s.tag}>{collectionDef(r.key)?.label}</span></td><td><div className={s.withPhoto}><Face name={r.author} soft />{r.author}</div></td><td className={s.tight}>{formatWhen(r.at)}</td>
-              <td className={s.tight}><ActionForm action={restore} hidden={{ id: r.id }} submit="Go back to before this" confirm={`Undo this and later changes to ${collectionDef(r.key)?.label.toLowerCase()}?`} /></td></tr>
+              <td className={s.tight}><ActionForm action={restore} hidden={{ id: r.id }} submit="Undo" confirm="Undo this change?" /></td></tr>
           ))}</tbody>
         </table></div>
       ) : <p className={s.panel}>No changes yet.</p>}

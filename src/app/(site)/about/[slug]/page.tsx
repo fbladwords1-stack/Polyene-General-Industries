@@ -4,7 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { AboutArticle } from "@/components/about/AboutArticle";
 import { AboutMotion } from "@/components/about/AboutMotion";
-import { getAwards, getClients, getContentPage, getContentPages, getMilestones, getSiteText } from "@/lib/cms/fetchers";
+import { getAwards, getClients, getContentPage, getContentPages, getMilestones, getSiteSettings, getSiteText } from "@/lib/cms/fetchers";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 type Params = Promise<{ slug: string }>;
@@ -35,7 +35,7 @@ export default async function AboutSubPage({ params }: { params: Params }) {
         kicker={t.kicker} title={t.title} intro={t.intro} image={t.image}
         crumbs={[{ name: "About", href: "/about/" }, { name: page.kicker, href: `/about/${page.slug}/` }]}
       />
-      <AboutArticle pages={pages} initial={page.slug} images={images} data={{ milestones, awards, clients }} />
+      <AboutArticle pages={pages} initial={page.slug} images={images} data={{ milestones, awards, clients }} reply={(await getSiteSettings()).replyTime} />
       <CtaBanner />
       <AboutMotion />
     </>

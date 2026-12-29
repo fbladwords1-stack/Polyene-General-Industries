@@ -212,5 +212,7 @@ export interface SiteSettings {
   indiamartUrl: string;
   mapEmbedUrl: string;
   social: { label: string; href: string }[];
+  /** For example "2 hours". Fills "We reply within ...". */
+  replyTime: string;
   capabilitiesEnabled: boolean;
 }

@@ -6,7 +6,7 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getIndustries, getProduct, getProductLine, getProducts, getRelatedProducts } from "@/lib/cms/fetchers";
+import { getIndustries, getProduct, getProductLine, getProducts, getRelatedProducts, getSiteSettings } from "@/lib/cms/fetchers";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { productSchema } from "@/lib/seo/schema";
 import { formatINR } from "@/lib/utils";
@@ -45,6 +45,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   return (
     <>
       <ProductDetail
+        reply={(await getSiteSettings()).replyTime}
         product={product}
         line={line}
         siblings={siblings}

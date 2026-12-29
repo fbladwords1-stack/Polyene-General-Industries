@@ -14,6 +14,7 @@ import styles from "./ContactPanel.module.css";
 export function ContactPanel({ settings: s }: { settings: SiteSettings }) {
   const fullAddress = `${s.address.street}, ${s.address.locality}, ${s.address.city} ${s.address.postalCode}, ${s.address.region}, India`;
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.legalName}, ${fullAddress}`)}`;
+  // Until Polyene gives a number and an address, these two rows stay away.
   const phoneOk = !isPlaceholder(s.phone);
   const emailOk = !isPlaceholder(s.email);
 
@@ -30,20 +31,20 @@ export function ContactPanel({ settings: s }: { settings: SiteSettings }) {
             <p className={styles.lead}>Call, write or visit the plant. Tell us the product, quantity and where it needs to go, and our team will come back to you.</p>
 
             <ul className={styles.ways} role="list">
-              <li className={styles.way}>
+              {phoneOk && <li className={styles.way}>
                 <span className={styles.icon} aria-hidden="true"><Phone size={18} /></span>
                 <div className={styles.wayText}>
                   <h3 className={styles.wayLabel}>Phone</h3>
-                  {phoneOk ? <a className={styles.wayValue} href={`tel:${s.phone.replace(/\s/g, "")}`}>{s.phone}</a> : <p className={styles.todo}>{s.phone}</p>}
+                  <a className={styles.wayValue} href={`tel:${s.phone.replace(/\s/g, "")}`}>{s.phone}</a>
                 </div>
-              </li>
-              <li className={styles.way}>
+              </li>}
+              {emailOk && <li className={styles.way}>
                 <span className={styles.icon} aria-hidden="true"><Mail size={18} /></span>
                 <div className={styles.wayText}>
                   <h3 className={styles.wayLabel}>Email</h3>
-                  {emailOk ? <a className={styles.wayValue} href={`mailto:${s.email}`}>{s.email}</a> : <p className={styles.todo}>{s.email}</p>}
+                  <a className={styles.wayValue} href={`mailto:${s.email}`}>{s.email}</a>
                 </div>
-              </li>
+              </li>}
               <li className={styles.way}>
                 <span className={styles.icon} aria-hidden="true"><MapPin size={18} /></span>
                 <div className={styles.wayText}>

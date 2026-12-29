@@ -28,11 +28,13 @@ export function AboutArticle({
   initial,
   images,
   data,
+  reply,
 }: {
   pages: ContentPage[];
   initial: string;
   images: Record<string, ImageAsset | undefined>;
   data: BlockData;
+  reply: string;
 }) {
   const [active, setActive] = useState(initial);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -115,7 +117,7 @@ export function AboutArticle({
         </nav>
         <div className={styles.cta}>
           <p className={styles.ctaTitle}>Need a quotation?</p>
-          <p className={styles.ctaText}>Tell us the product, quantity and delivery city. We reply within one working day.</p>
+          <p className={styles.ctaText}>Tell us the product, quantity and delivery city. We reply within {reply}.</p>
           <Button href="/request-a-quote/" variant="ghost" arrow>Request a quote</Button>
         </div>
       </aside>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Eye, FileText, Image as ImageIcon, Pencil, Plus } from "lucide-react";
 import { State, Tabs } from "@/components/admin/Bits";
 import { LiveSearch } from "@/components/admin/LiveSearch";
+import { Pick, Picks } from "@/components/admin/Picks";
 import { RowMenu } from "@/components/admin/RowMenu";
 import { SortHandle } from "@/components/admin/SortHandle";
 import s from "@/components/admin/admin.module.css";
@@ -37,7 +38,7 @@ const atOf = (def: CollectionDef, item: Item, index: number) => ({ key: def.key,
 /** Edit button and menu of one item. */
 function Actions({ def, item, index }: { def: CollectionDef; item: Item; index: number }) {
   const off = isOff(item);
-  return <RowMenu at={atOf(def, item, index)} off={off} view={off ? undefined : viewsFor(def.key, item)[0].path} photo={photo(item)?.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} note={def.key === "products" ? codeOf(item) : def.one[0].toUpperCase() + def.one.slice(1)} />;
+  return <RowMenu at={atOf(def, item, index)} off={off} view={viewsFor(def.key, item)[0].path} pending={Boolean(item.pending)} photo={photo(item)?.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} note={def.key === "products" ? codeOf(item) : def.one[0].toUpperCase() + def.one.slice(1)} />;
 }
 
 /** group: items with the same one can change places. Without it the item cannot be moved now. */
@@ -65,9 +66,9 @@ function Table({ def, rows, extra = [] }: { def: CollectionDef; rows: Row[]; ext
       <tbody>
         {rows.map(({ item, index, group }) => (
           <tr key={index} {...sortData({ item, index, group })} data-off={isOff(item)}>
-            <td><div className={s.withPhoto}>{group && <SortHandle at={atOf(def, item, index)} />}<Thumb src={photo(item)} /><Link href={`/admin/content/${def.key}/${index}/`}>{itemTitle(item)}</Link></div></td>
+            <td><div className={s.withPhoto}><Pick index={index} print={fingerprint(item)} title={itemTitle(item)} />{group && <SortHandle at={atOf(def, item, index)} />}<Thumb src={photo(item)} /><Link href={`/admin/content/${def.key}/${index}/`}>{itemTitle(item)}</Link></div></td>
             {used.map(([name, get]) => <td key={name} className={s.quiet}>{name === "Code" ? <span className={s.code}>{codeOf(item)}</span> : short(get(item))}</td>)}
-            <td className={s.tight}><State off={isOff(item)} /></td>
+            <td className={s.tight}><State off={isOff(item)} waiting={Boolean(item.pending)} /></td>
             <td className={s.tight}><Actions def={def} item={item} index={index} /></td>
           </tr>
         ))}
@@ -77,12 +78,12 @@ function Table({ def, rows, extra = [] }: { def: CollectionDef; rows: Row[]; ext
 }
 
 /** Photo cards, for lists where the picture tells more than a row of text. */
-function Cards({ def, rows, note, href }: { def: CollectionDef; rows: Row[]; note: (i: Item) => string; href?: (i: Item) => string }) {
+function Cards({ def, rows, note, href, picks }: { def: CollectionDef; rows: Row[]; picks?: boolean; note: (i: Item) => string; href?: (i: Item) => string }) {
   return (
     <ul role="list" className={s.cards}>
       {rows.map(({ item, index, group }) => (
         <li key={index} {...sortData({ item, index, group })} className={s.card} data-off={isOff(item)}>
-          <div className={s.cardPhoto}><Large src={photo(item)} /><State off={isOff(item)} />{group && <SortHandle at={atOf(def, item, index)} />}</div>
+          <div className={s.cardPhoto}><Large src={photo(item)} /><State off={isOff(item)} waiting={Boolean(item.pending)} />{group && <SortHandle at={atOf(def, item, index)} />}{picks && <Pick index={index} print={fingerprint(item)} title={itemTitle(item)} />}</div>
           <div className={s.cardText}><h3><Link href={href?.(item) ?? `/admin/content/${def.key}/${index}/`}>{itemTitle(item)}</Link></h3><p className={s.muted}>{note(item)}</p></div>
           <Actions def={def} item={item} index={index} />
         </li>
@@ -156,8 +157,8 @@ export default async function CollectionPage({ params, searchParams }: Props) {
           <span className="visually-hidden" role="status">{low ? `${shown.length} ${shown.length === 1 ? "result" : "results"}` : ""}</span>
         </div>
         {!shown.length ? <p className={s.none}>{low ? "Nothing matches this search." : show === "draft" ? "No drafts." : `No ${def.label.toLowerCase()} yet.`}</p>
-          : def.key === "news" || def.key === "industries" ? <Cards def={def} rows={shown} note={(i) => detail(def.key, i)} />
-          : <Table def={def} rows={shown} extra={isProducts && !cat ? [["Category", lineName]] : []} />}
+          : <Picks list={def.key} one={def.one} many={def.key === "faqs" ? "questions" : `${def.one}s`.replace(/ys$/, "ies")}>{def.key === "news" || def.key === "industries" ? <Cards picks def={def} rows={shown} note={(i) => detail(def.key, i)} />
+          : <Table def={def} rows={shown} extra={isProducts && !cat ? [["Category", lineName]] : []} />}</Picks>}
       </section>
     </>
   );

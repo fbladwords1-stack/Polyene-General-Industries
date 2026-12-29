@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { SitemapList } from "@/components/sections/SitemapList";
 import { Section } from "@/components/ui/Section";
-import { getIndustries, getProductLines, getProducts } from "@/lib/cms/fetchers";
-import { aboutNav, legalNav, resourcesNav } from "@/lib/constants";
+import { getIndustries, getMenus, getProductLines, getProducts } from "@/lib/cms/fetchers";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -13,7 +12,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function HtmlSitemapPage() {
-  const [lines, products, industries] = await Promise.all([getProductLines(), getProducts(), getIndustries()]);
+  const [lines, products, industries, nav] = await Promise.all([getProductLines(), getProducts(), getIndustries(), getMenus()]);
   const groups = [
     ...lines.map((l) => ({
       title: l.name,
@@ -23,14 +22,14 @@ export default async function HtmlSitemapPage() {
       ],
     })),
     { title: "Industries", links: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}/` })) },
-    { title: "About Us", links: aboutNav },
-    { title: "Resources", links: resourcesNav },
+    { title: nav.main.find((n) => n.href === "/about/")?.label ?? "About Us", links: nav.about },
+    { title: "Resources", links: nav.resources },
     {
       title: "Contact",
       links: [
         { label: "Contact", href: "/contact/" },
         { label: "Request a Quote", href: "/request-a-quote/" },
-        ...legalNav.filter((l) => l.href !== "/sitemap/"),
+        ...nav.legal.filter((l) => l.href !== "/sitemap/"),
       ],
     },
   ];

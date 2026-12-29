@@ -8,8 +8,7 @@ import { Search } from "@/components/layout/Search";
 import { buildSearchIndex } from "@/lib/searchIndex";
 import { MobileNav } from "@/components/layout/MobileNav";
 import type { MegaMenuData } from "@/components/layout/MegaMenu";
-import { getIndustries, getProductLines } from "@/lib/cms/fetchers";
-import { aboutNav, mainNav, resourcesNav } from "@/lib/constants";
+import { getIndustries, getMenus, getProductLines, getSiteSettings } from "@/lib/cms/fetchers";
 import { pageImages, photos } from "@/content/images";
 import styles from "./Header.module.css";
 
@@ -36,16 +35,16 @@ const resourceBlurbs: Record<string, string> = {
 };
 
 export async function Header() {
-  const [lines, industries] = await Promise.all([getProductLines(), getIndustries()]);
+  const [lines, industries, nav, { replyTime }] = await Promise.all([getProductLines(), getIndustries(), getMenus(), getSiteSettings()]);
   const productLinks = lines.map((l) => ({ label: l.name, href: `/products/${l.slug}/`, description: l.tagline, image: l.image }));
-  const items = mainNav.filter((n) => !n.hidden);
+  const items = nav.main.filter((n) => !n.hidden);
 
   const menus: Record<string, MegaMenuData> = {
     "/products/": {
       intro: "Seven lines of one-piece HDPE products, from 0.5 L cans to debris chutes.",
       feature: {
         title: "Need a quotation?",
-        text: "Send the product, quantity and delivery city. We reply within one working day.",
+        text: `Send the product, quantity and delivery city. We reply within ${replyTime}.`,
         href: "/request-a-quote/",
         cta: "Request a Quote",
         image: photos.largeMachine,
@@ -76,7 +75,7 @@ export async function Header() {
         cta: "See our legacy",
         image: photos.emptyHall,
       },
-      links: aboutNav.map((n) => ({ label: n.label, href: n.href === "/about/" ? n.href : `${n.href}#content`, description: aboutBlurbs[n.href], image: pageImages[n.href] })),
+      links: nav.about.map((n) => ({ label: n.label, href: n.href === "/about/" ? n.href : `${n.href}#content`, description: aboutBlurbs[n.href], image: pageImages[n.href] })),
       allHref: "/about/",
       allLabel: "Company overview",
     },
@@ -89,7 +88,7 @@ export async function Header() {
         cta: "Get the catalogue",
         image: photos.crates,
       },
-      links: resourcesNav.map((n) => ({ label: n.label, href: n.href, description: resourceBlurbs[n.href], image: pageImages[n.href] })),
+      links: nav.resources.map((n) => ({ label: n.label, href: n.href, description: resourceBlurbs[n.href], image: pageImages[n.href] })),
       allHref: "/resources/",
       allLabel: "All resources",
     },

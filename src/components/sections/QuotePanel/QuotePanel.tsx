@@ -4,16 +4,16 @@ import type { ProductPhotos } from "@/components/forms/QuoteForm";
 import { Container } from "@/components/ui/Container";
 import styles from "./QuotePanel.module.css";
 
-const steps = [
+const stepsFor = (reply: string) => [
   { title: "Tell us what you need", text: "Product, quantity and delivery city." },
   { title: "We check and price it", text: "Our team confirms specifications, MOQ and freight." },
-  { title: "You get a quotation", text: "Usually within 2 hours." },
+  { title: "You get a quotation", text: `Usually within ${reply}.` },
 ];
 
 const include = ["Product and size", "Quantity you need", "Delivery city", "Colour or closure, if it matters"];
 
 /** Quote page body: sticky "how it works" panel on the left, the sectioned form on the right. */
-export function QuotePanel({ productOptions, productPhotos }: { productOptions: string[]; productPhotos: ProductPhotos }) {
+export function QuotePanel({ productOptions, productPhotos, reply }: { productOptions: string[]; productPhotos: ProductPhotos; reply: string }) {
   return (
     <Container>
       <div className={styles.grid}>
@@ -21,7 +21,7 @@ export function QuotePanel({ productOptions, productPhotos }: { productOptions: 
           <div className={styles.how}>
             <p className={styles.howTitle}>From request to quotation in three steps</p>
             <ol className={styles.steps} role="list">
-              {steps.map((s, i) => (
+              {stepsFor(reply).map((s, i) => (
                 <li key={s.title} className={styles.step}>
                   <span className={styles.num} aria-hidden="true">{i + 1}</span>
                   <span className={styles.stepBody}>
@@ -43,7 +43,7 @@ export function QuotePanel({ productOptions, productPhotos }: { productOptions: 
           </div>
         </aside>
         <div className={styles.formWrap}>
-          <QuoteForm productOptions={productOptions} productPhotos={productPhotos} />
+          <QuoteForm productOptions={productOptions} productPhotos={productPhotos} reply={reply} />
         </div>
       </div>
     </Container>

@@ -15,12 +15,11 @@
 .way { display: flex; gap: 0.875rem; padding: 1.25rem 0; border-bottom: 1px solid var(--color-line); }
 @media (--sm) { .way:nth-child(odd) { padding-right: var(--space-4); } .way:nth-child(even) { padding-left: var(--space-4); border-left: 1px solid var(--color-line); } }
 .icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-md); background: #fff; border: 1px solid var(--color-line); color: var(--color-accent); }
-.wayText { display: grid; gap: 0.25rem; min-width: 0; }
+.wayText { display: grid; align-content: start; gap: 0.25rem; min-width: 0; }
 .wayLabel { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-muted); }
 .wayValue { font-family: var(--font-ui); font-size: 1rem; font-weight: 600; color: var(--color-ink); text-decoration: underline; text-decoration-color: rgb(5 63 92 / 0.25); text-underline-offset: 0.25em; overflow-wrap: anywhere; transition: color 0.3s var(--ease-out), text-decoration-color 0.3s var(--ease-out); }
 @media (--hover) { .wayValue:hover { color: var(--color-accent); text-decoration-color: currentColor; } }
 .address { font-style: normal; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 500; line-height: 1.5; color: var(--color-ink); }
-.todo { font-family: var(--font-ui); font-size: 0.875rem; color: var(--color-ink-muted); }
 
 .quote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-dark); color: #fff; }
 .quoteTitle { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
@@ -31,7 +30,7 @@
 .formTitle { font-family: var(--font-display); font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem); font-weight: 600; letter-spacing: -0.03em; }
 .formSub { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; color: var(--color-ink-muted); }
 
-.map { position: relative; margin-top: clamp(3rem, 2rem + 3vw, 5rem); aspect-ratio: 16 / 6.5; min-height: 22rem; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-tint); }
+.map { position: relative; width: 100%; margin-top: clamp(3rem, 2rem + 3vw, 5rem); aspect-ratio: 16 / 6.5; min-height: 22rem; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-tint); }
 .map iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(1) contrast(1.05); }
 .mapCard { position: absolute; right: var(--space-4); bottom: var(--space-4); display: grid; justify-items: start; gap: 0.75rem; max-width: 20rem; padding: var(--space-5); border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--color-line); }
 .mapLabel { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent); }

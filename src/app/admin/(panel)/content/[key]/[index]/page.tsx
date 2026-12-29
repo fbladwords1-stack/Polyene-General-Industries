@@ -11,5 +11,5 @@ export default async function ItemPage({ params, searchParams }: { params: Promi
   const one = (v: unknown) => (typeof v === "string" && /^[\w.-]{1,120}$/.test(v) ? v : undefined);
   const def = collectionDef(key);
   if (!def || !/^(new|\d{1,4})$/.test(index) || (index === "new" && !def.editable)) notFound();
-  return <EditScreen def={def} index={index === "new" ? -1 : Number(index)} section={one(q.s)} line={one(q.line)} />;
+  return <EditScreen def={def} index={index === "new" ? -1 : Number(index)} section={one(q.s)} line={one(q.line)} copy={index === "new" && /^\d{1,4}$/.test(String(q.copy)) ? Number(q.copy) : undefined} />;
 }

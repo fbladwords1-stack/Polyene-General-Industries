@@ -13,7 +13,7 @@ export function TopBar({ admin, fresh }: { admin: boolean; fresh: number }) {
   const { group, place } = placeOf(usePathname());
   const Icon = place.icon;
   return (
-    <div className={s.top}>
+    <div className={s.top} data-home={place.href === "/admin/" || undefined}>
       <p className={s.crumb}><span>{group}</span><span aria-hidden="true">/</span><strong><Icon size={17} strokeWidth={1.8} aria-hidden="true" />{place.label}</strong></p>
       <TopSearch />
       {admin && (

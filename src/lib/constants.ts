@@ -23,6 +23,7 @@ export const siteSettings: SiteSettings = {
   mapEmbedUrl:
     "https://www.google.com/maps?q=T.V.K.+Industrial+Estate,+Guindy,+Chennai+600032&output=embed",
   social: [],
+  replyTime: "2 hours",
   capabilitiesEnabled: process.env.NEXT_PUBLIC_CAPABILITIES_ENABLED === "true",
 };
 
@@ -69,6 +70,9 @@ export const legalNav: NavItem[] = [
   { label: "Terms of Use", href: "/terms-of-use/" },
   { label: "Sitemap", href: "/sitemap/" },
 ];
+
+/** Name of a menu link inside the saved menu words: "/about/our-legacy/" is "our_legacy". */
+export const menuKey = (href: string) => (href.split("/").filter(Boolean).at(-1) ?? "home").replace(/-/g, "_");
 
 /** Revalidate cached CMS data at most once an hour; webhooks revalidate instantly. */
 export const REVALIDATE_SECONDS = 3600;

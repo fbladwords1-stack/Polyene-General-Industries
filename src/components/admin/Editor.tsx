@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { ArrowDown, ArrowUp, ChevronUp, ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
-import { saveItem, type Result } from "@/app/admin/actions";
+import { ArrowDown, ArrowUp, ChevronUp, ExternalLink, Eye, Pencil, Plus, Trash2 } from "lucide-react";
+import { saveItem, settlePending, type Result, type SaveAs } from "@/app/admin/actions";
 import { addableBlocks, blockDefs, getPath, setPath, type Errors, type Field, type Group, type Option } from "@/lib/admin/schema";
 import { sectionList, sectionsFor, type Section } from "@/lib/admin/sections";
 import { cx, slugify } from "@/lib/utils";
+import { Library } from "./Library";
 import { TagInput } from "./TagInput";
 import { Words } from "./Words";
 import s from "./admin.module.css";
@@ -25,6 +26,8 @@ interface Props {
   open?: string;
   /** Address of this item on the website. */
   view?: string;
+  /** Changes are saved, but the website still shows the version before them. */
+  pending?: boolean;
   /** Shown under the save buttons. */
   children?: React.ReactNode;
 }
@@ -34,9 +37,10 @@ const EXACT = /code|email|phone|youtube|href|url/i;
 const hiddenNow = (o: Obj) => o.hidden === true || o.status === "hidden";
 
 /** Draws the form described in lib/admin/schema.ts and saves it as one item. */
-export function Editor({ collection, index, print: firstPrint, groups, initial, choices, editable, sectioned, open: first, view, children }: Props) {
+export function Editor({ collection, index, print: firstPrint, groups, initial, choices, editable, sectioned, open: first, view, pending = false, children }: Props) {
   const formId = useId();
   const [off, setOff] = useState(hiddenNow(initial));
+  const [later, setLater] = useState(pending);
   const [print, setPrint] = useState(firstPrint);
   const [data, setData] = useState<Obj>(initial);
   /** The last saved version, for "Undo changes". */
@@ -65,18 +69,34 @@ export function Editor({ collection, index, print: firstPrint, groups, initial, 
     if (result.ok) setResult({});
   };
 
-  const save = (hide: boolean) => start(async () => {
-    const r = await saveItem(collection, index, print, data, hide);
+  const save = (as: SaveAs, then?: (ok: boolean) => void) => start(async () => {
+    const r = await saveItem(collection, index, print, data, as);
+    then?.(!r?.error);
     // A new item redirects to the list, so there is no answer here.
     setResult(r ?? {});
     if (r?.print) setPrint(r.print);
     // An emptied short code gets a new one while saving.
     if (r?.code) { const { code } = r; setData((d) => ({ ...d, code })); }
-    if (!r?.error) { setChanged(false); setKept(r?.code ? { ...data, code: r.code } : data); if (r) setOff(hide); return; }
+    if (!r?.error) { setChanged(false); setKept(r?.code ? { ...data, code: r.code } : data); if (r) { setLater(as === "later" && !off); if (as !== "later") setOff(as === "draft"); } return; }
     const bad = Object.keys(r.errors ?? {});
     const at = sections.find((x) => bad.some((b) => (x.row ? b.startsWith(`${x.row.list}.${x.row.index}.`) : x.fields.some((f) => b === f.name || b.startsWith(`${f.name}.`)))));
     if (at) setOpen(at.id);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("[aria-invalid='true'], [data-bad]")?.scrollIntoView({ block: "center" }));
+  });
+
+  /** Drafts and waiting changes on the real page. New words are saved first, without publishing them. */
+  const preview = () => {
+    const url = `/admin/preview/?to=${view}`;
+    if (!changed) { window.open(url, "_blank"); return; }
+    // Opened at once, as browsers block a window that opens after a wait.
+    const tab = window.open("", "_blank");
+    save(off ? "draft" : "later", (ok) => { if (ok && tab) tab.location.href = url; else tab?.close(); });
+  };
+  const drop = () => start(async () => {
+    const d = new FormData();
+    for (const [k, v] of Object.entries({ key: collection, index, print, title: String(initial.name ?? initial.title ?? initial.question ?? "this item"), drop: 1 })) d.set(k, String(v));
+    const r = await settlePending({}, d);
+    if (r.error) setResult(r); else location.reload();
   });
 
   const show = (id: string | undefined) => {
@@ -107,7 +127,7 @@ export function Editor({ collection, index, print: firstPrint, groups, initial, 
 
   return (
     <div className={s.edit}>
-    <form id={formId} className={s.stack} noValidate onSubmit={(e) => { e.preventDefault(); save(false); }}>
+    <form id={formId} className={s.stack} noValidate onSubmit={(e) => { e.preventDefault(); save("live"); }}>
       {sectioned ? (
         <div className={s.secs}>
           {sections.map((x, n) => {
@@ -144,13 +164,16 @@ export function Editor({ collection, index, print: firstPrint, groups, initial, 
     </form>
       <aside className={s.aside} aria-label="Save">
         <section className={cx(s.panel, s.saveCard)}>
-          <div className={s.saveHead}><h2>{isNew ? "New" : "Status"}</h2><span className={s.tag} data-s={isNew || off ? "draft" : "live"}>{isNew ? "Not saved yet" : off ? "Draft" : "Live"}</span></div>
-          <p aria-live="polite" className={result.error ? s.bad : s.muted}>{result.error ?? result.ok ?? (changed ? "You have unsaved changes." : isNew ? "Fill in the form, then publish." : off ? "Not on the website." : "On the website now.")}</p>
+          <div className={s.saveHead}><h2>{isNew ? "New" : "Status"}</h2><span className={s.tag} data-s={isNew || off || later ? "draft" : "live"}>{isNew ? "Not saved yet" : off ? "Draft" : later ? "Changes waiting" : "Live"}</span></div>
+          <p aria-live="polite" className={result.error ? s.bad : s.muted}>{result.error ?? result.ok ?? (changed ? "You have unsaved changes." : isNew ? "Fill in the form, then publish." : off ? "Not on the website." : later ? "The website shows the old version until you publish." : "On the website now.")}</p>
           <div className={s.saveButtons}>
-            <button type="submit" form={formId} className={cx(s.btn, s.primary)} disabled={saving}>{saving ? "Saving" : isNew || off ? "Publish" : "Save changes"}</button>
-            {editable && <button type="button" className={s.btn} disabled={saving} onClick={() => save(true)}>{isNew || off ? "Save as draft" : "Move to draft"}</button>}
+            <button type="submit" form={formId} className={cx(s.btn, s.primary)} disabled={saving}>{saving ? "Saving" : isNew || off ? "Publish" : later ? "Publish changes" : "Save and publish"}</button>
+            {!isNew && !off && changed && <button type="button" className={s.btn} disabled={saving} onClick={() => save("later")}>Save for later</button>}
+            {view && (changed || later || off) && <button type="button" className={s.btn} disabled={saving} onClick={preview}><Eye size={16} aria-hidden="true" />Preview</button>}
+            {editable && (isNew || off || !changed) && <button type="button" className={s.btn} disabled={saving} onClick={() => save("draft")}>{isNew || off ? "Save as draft" : "Move to draft"}</button>}
             {changed && !isNew && <button type="button" className={s.btn} disabled={saving} onClick={() => { setData(kept); setChanged(false); setResult({}); }}>Undo changes</button>}
-            {view && !off && <a href={view} target="_blank" className={cx(s.btn, s.viewLink)}><ExternalLink size={16} aria-hidden="true" />View on website</a>}
+            {later && !changed && <button type="button" className={cx(s.btn, s.danger)} disabled={saving} onClick={drop}>Remove these changes</button>}
+            {view && !off && !later && !changed && <a href={view} target="_blank" className={cx(s.btn, s.viewLink)}><ExternalLink size={16} aria-hidden="true" />View on website</a>}
           </div>
         </section>
         {parts.length > 1 && (
@@ -304,6 +327,7 @@ function Photo({ value, onChange, error }: { value?: Obj; onChange: (v: unknown)
         )}
         <div className={s.row}>
           <Upload accept="image/jpeg,image/png,image/webp,image/avif" text={src ? "Replace photo" : "Upload photo"} onDone={(r) => onChange({ ...value, alt: value?.alt ?? "", src: r.src, width: r.width, height: r.height })} />
+          <Library onPick={(p) => onChange({ ...value, src: p.src, alt: p.alt || String(value?.alt ?? ""), width: p.width, height: p.height })} />
           {src && <button type="button" className={cx(s.btn, s.danger)} onClick={() => onChange(undefined)}>Remove photo</button>}
         </div>
         {error && <p className={s.bad} data-bad="">{error}</p>}

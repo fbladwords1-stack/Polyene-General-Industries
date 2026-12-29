@@ -1,4 +1,5 @@
 import type { CollectionKey } from "@/lib/cms/defaults";
+import { aboutNav, mainNav, menuKey, resourcesNav, type NavItem } from "@/lib/constants";
 
 /** Describes every admin form. Shared by the browser (to draw it) and the server (to check it). */
 export type Option = { value: string; label: string };
@@ -112,6 +113,7 @@ const words = (name: string, label: string, half = false): Field => ({ name, lab
 const long = (name: string, label: string): Field => ({ name, label, type: "textarea", required: true });
 const pic = (label = "Photo"): Field => ({ name: "image", label, type: "image", required: true });
 const plainTitle: Field = { ...title, type: "text", help: undefined };
+const links = (list: NavItem[]): Field[] => list.map((n) => ({ ...words(menuKey(n.href), n.label, true), help: `Opens ${n.href}` }));
 const pageBanner: Group[] = [{ title: "Top of the page", fields: [words("kicker", "Small label"), plainTitle, { ...long("intro", "Introduction"), help: "{count} becomes the number of products." }, { name: "image", label: "Banner photo", type: "image" }] }];
 
 const mainPages: Record<string, Group[]> = {
@@ -135,6 +137,7 @@ const mainPages: Record<string, Group[]> = {
     part("clients", "Clients", [title, words("cardTitle", "Card heading"), long("cardText", "Card text")]),
     part("awards", "Awards", [title, long("text", "Text in the last box")]),
   ],
+  menu: [part("main", "Main menu", links(mainNav.filter((n) => !n.hidden))), part("about", "About Us menu", links(aboutNav)), part("resources", "Resources menu", links(resourcesNav))],
   talk: [{ title: "Let's talk band", fields: [plainTitle, long("text", "Text"), pic()] }],
 };
 
@@ -323,6 +326,7 @@ export const collections: CollectionDef[] = [
         { name: "phone", label: "Phone", type: "text", required: true, half: true },
         { name: "email", label: "Email", type: "text", required: true, half: true },
         { name: "enquiryEmail", label: "Email for enquiries", type: "text", required: true, half: true },
+        { name: "replyTime", label: "Reply time", type: "text", required: true, half: true, help: "For example: 2 hours. Fills \"We reply within ...\" on every page and form." },
       ] },
       { title: "Address", fields: [
         { name: "legalName", label: "Company name", type: "text", required: true },
