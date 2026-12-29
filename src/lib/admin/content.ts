@@ -33,6 +33,7 @@ export async function loadItems(key: CollectionKey): Promise<Item[]> {
 function refresh() {
   revalidatePath("/", "layout");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/search-index.json");
 }
 
 /** Changes one collection as a single step and keeps the version before it in the history. */

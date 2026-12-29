@@ -103,6 +103,16 @@ export const siteText = {
   contact: { slug: "contact", name: "Contact page", ...banner("/contact/", "Contact", "Talk to our team", "Visit us in Guindy, call, or send a message. For prices, use Request a Quote.") },
   quote: { slug: "quote", name: "Request a Quote page", ...banner("/request-a-quote/", "Request a Quote", "Request a quote", "Tell us what you need. We reply with prices, MOQ and delivery terms.") },
   menu: { slug: "menu", name: "Website menu", main: words(mainNav.filter((n) => !n.hidden)), about: words(aboutNav), resources: words(resourcesNav) },
+  search: {
+    slug: "search", name: "Search words",
+    names: [
+      ["Drum", "Barrel"], ["Tank", "Barrel"], ["Water tank", "Water barrel"], ["Canister", "Jerry can"], ["Oil can", "Lube jerry can"], ["Jar", "Wide-mouth container"],
+      ["Needle", "Polysharps"], ["Needle box", "Polysharps"], ["Syringe", "Polysharps"],
+      ["Garbage chute", "Polychute"], ["Rubbish chute", "Polychute"], ["Waste chute", "Polychute"], ["Debris chute", "Polychute"],
+      ["Pontoon", "Polyfloat"], ["Floating dock", "Polyfloat"], ["Floating jetty", "Polyfloat"], ["Cap", "Closures"], ["Lid", "Closures"],
+      ["Price", "Request a Quote"], ["Rate", "Request a Quote"], ["Phone", "Contact"], ["Address", "Contact"],
+    ].map(([word, means]) => ({ word, means })),
+  },
   talk: { slug: "talk", name: "Let's talk band (foot of most pages)", title: "Let's talk", text: "Tell us the product, quantity and where it ships. Our team replies with a quotation within {reply}.", image: photos.warehouseLit },
 };
 

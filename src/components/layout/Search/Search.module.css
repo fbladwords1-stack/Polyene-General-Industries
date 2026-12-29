@@ -19,7 +19,7 @@
 .groupTitle { padding: var(--space-2) var(--space-2) var(--space-2); font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-muted); }
 .productGrid { display: grid; gap: var(--space-2); }
 @media (--sm) { .productGrid { grid-template-columns: repeat(2, 1fr); } }
-.product { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2); border-radius: 6px; border: 1px solid var(--color-line); background: #fff; text-decoration: none; color: var(--color-ink); transition: border-color 0.15s, box-shadow 0.15s; }
+.product { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2); border-radius: 6px; border: 1px solid var(--color-line); background: #fff; text-decoration: none; color: var(--color-ink); transition: border-color 0.15s; }
 .thumb { position: relative; width: 4.5rem; height: 4.5rem; border-radius: 4px; overflow: hidden; background: var(--color-tint); }
 .thumb img, .rowThumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .productText { display: grid; gap: 2px; min-width: 0; }
@@ -50,3 +50,12 @@
 .count { margin-left: auto; }
 @media (max-width: 39.99em) { .foot { display: none; } }
 .productGrid, .list { list-style: none; margin: 0; padding: 0; }
+.fixed { padding: var(--space-2) var(--space-2) 0; font-size: var(--fs-sm); color: var(--color-ink-muted); }
+.fixed strong { color: var(--color-ink); }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-2); }
+.ask p { font-size: var(--fs-base); }
+.quote { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding: 0 var(--space-4); border-radius: 4px 4px 14px 4px; background: var(--color-cta); color: var(--color-cta-contrast); font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-semibold); text-decoration: none; }
+.quote:hover { background: var(--color-cta-hover); }
+.quote:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.empty > .quote { margin: var(--space-2) var(--space-2) 0; }
+.again { padding: 0; border: 0; background: none; font: inherit; color: var(--color-accent); text-decoration: underline; cursor: pointer; }

@@ -5,7 +5,6 @@ import { Container } from "@/components/ui/Container";
 import { MainNav } from "./MainNav";
 import { HeaderFrame } from "./HeaderFrame";
 import { Search } from "@/components/layout/Search";
-import { buildSearchIndex } from "@/lib/searchIndex";
 import { MobileNav } from "@/components/layout/MobileNav";
 import type { MegaMenuData } from "@/components/layout/MegaMenu";
 import { getIndustries, getMenus, getProductLines, getSiteSettings } from "@/lib/cms/fetchers";
@@ -94,8 +93,6 @@ export async function Header() {
     },
   };
 
-  const searchItems = await buildSearchIndex();
-
   return (
     <HeaderFrame base={styles.header} overlay={styles.overlay} solid={styles.solid}>
       <Container className={styles.inner}>
@@ -104,7 +101,7 @@ export async function Header() {
         </Link>
         <MainNav items={items} menus={menus} />
         <div className={styles.actions}>
-          <Search items={searchItems} />
+          <Search />
           <Button href="/request-a-quote/" arrow className={styles.cta}>Request a Quote</Button>
           <MobileNav items={items} menus={menus} />
         </div>

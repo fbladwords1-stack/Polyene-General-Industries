@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Search, X } from "lucide-react";
-import { quickSearch } from "@/app/admin/actions";
-import type { Hit } from "@/lib/admin/search";
+import { findPeople } from "@/app/admin/actions";
+import type { AdminDoc, Hit } from "@/lib/admin/search";
+import { createSearch, type Found, type OtherName } from "@/lib/search";
 import { cx } from "@/lib/utils";
 import s from "./admin.module.css";
 
@@ -48,27 +49,61 @@ export function LiveSearch({ path, q, keep = {}, label, placeholder, className, 
   );
 }
 
+type Finder = (q: string) => Found<AdminDoc>;
+interface Shown { list: AdminDoc[]; total: number; near: boolean; fixed?: string }
+
 /** Search in the top bar. It shows results below the field, so an open form is never left by accident. */
 export function TopSearch() {
   const router = useRouter();
-  const box = useRef<HTMLFormElement>(null), timer = useRef<ReturnType<typeof setTimeout>>(undefined), turn = useRef(0);
+  const box = useRef<HTMLFormElement>(null), timer = useRef<ReturnType<typeof setTimeout>>(undefined), turn = useRef(0), loaded = useRef(0);
   const [value, setValue] = useState("");
-  const [hits, setHits] = useState<Hit[] | null>(null);
+  const [find, setFind] = useState<Finder>();
+  const [failed, setFailed] = useState(false);
+  const [people, setPeople] = useState<Hit[]>([]);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // Content comes once and is searched right here, so results follow every letter. After a while it is loaded again.
+  const prepare = () => {
+    if (Date.now() - loaded.current < 60_000) return;
+    loaded.current = Date.now();
+    fetch("/admin/find/", { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<{ items: AdminDoc[]; names: OtherName[] }>; })
+      .then((d) => { const search = createSearch(d.items, d.names); setFind(() => search); setFailed(false); })
+      .catch(() => { loaded.current = 0; setFailed(true); });
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement)?.closest?.("input, textarea, select, [contenteditable]");
+      if (!((e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) || document.querySelector("dialog[open]")) return;
+      e.preventDefault();
+      box.current?.querySelector("input")?.select();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const q = value.trim();
+  const shown = useMemo((): Shown | null => {
+    if (!find || !q) return null;
+    const { hits, near, fixed } = find(q), exact = !near.length;
+    return { list: exact ? hits.slice(0, 6).map((h) => h.item) : [...new Set([...near.slice(0, 4), ...hits.map((h) => h.item)])].slice(0, 6), total: hits.length + near.length, near: !exact, fixed: exact ? fixed : undefined };
+  }, [find, q]);
+
   const type = (v: string) => {
     setValue(v);
     clearTimeout(timer.current);
-    const mine = ++turn.current, q = v.trim();
-    if (!q) { setHits(null); setOpen(false); setBusy(false); return; }
+    const mine = ++turn.current, words = v.trim();
+    setOpen(Boolean(words));
+    if (words.length < 2) { setPeople([]); setBusy(false); return; }
+    // Customers stay on the server, so only their search waits for a pause in the typing.
     timer.current = setTimeout(async () => {
       setBusy(true);
-      const found = await quickSearch(q).catch(() => []);
+      const list = await findPeople(words).catch(() => []);
       // A slower, older answer must not replace a newer one.
       if (mine !== turn.current) return;
-      setHits(found); setOpen(true); setBusy(false);
+      setPeople(list); setBusy(false);
     }, WAIT);
   };
   const close = () => setOpen(false);
@@ -79,22 +114,29 @@ export function TopSearch() {
     const next = stops[stops.indexOf(document.activeElement as HTMLElement) + (e.key === "ArrowDown" ? 1 : -1)];
     if (next) { e.preventDefault(); next.focus(); }
   };
-  const all = `/admin/search/?${new URLSearchParams({ q: value.trim() })}`;
+  const all = `/admin/search/?${new URLSearchParams({ q })}`;
+  const row = (h: { href: string; photo?: string }, title: string, note: string) => (
+    <li key={h.href}><Link href={h.href} data-hit="" prefetch={false} onClick={close}>{h.photo ? <img src={h.photo.replace(/([?&])w=\d+&h=\d+/, "$1w=96&h=96")} alt="" /> : <i aria-hidden="true">{title.slice(0, 1)}</i>}<span>{title}<small>{note}</small></span></Link></li>
+  );
+  const n = (shown?.total ?? 0) + people.length;
   return (
-    <form ref={box} role="search" className={cx(s.findForm, s.topFind)} onKeyDown={move}
-      onSubmit={(e) => { e.preventDefault(); if (value.trim()) { close(); router.push(all); } }}
-      onFocus={() => { if (hits && value.trim()) setOpen(true); }}
+    <form ref={box} role="search" className={cx(s.findForm, s.topFind)} onKeyDown={move} onPointerEnter={prepare}
+      onSubmit={(e) => { e.preventDefault(); if (q) { close(); router.push(all); } }}
+      onFocus={() => { prepare(); if (q) setOpen(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
-      <Field value={value} onValue={type} label="Search the admin" placeholder="Search products, pages, news" busy={busy} />
-      {open && hits && (
+      <Field value={value} onValue={type} label="Search the admin" placeholder="Search products, pages, news" busy={busy || (open && !find && !failed)} />
+      {open && q && (shown || failed || people.length > 0) && (
         <div className={s.hits}>
-          {hits.length ? (
-            <ul role="list">{hits.map((h) => <li key={h.href}><Link href={h.href} data-hit="" onClick={close}><span>{h.title}</span><small>{h.note}</small></Link></li>)}</ul>
-          ) : <p>Nothing matches this search.</p>}
-          {hits.length > 0 && <Link href={all} data-hit="" className={s.allHits} onClick={close}>See all results</Link>}
+          {failed && !shown && <p>The search could not load. Press Enter to search anyway.</p>}
+          {shown?.fixed && <p>Showing results for <strong>{shown.fixed}</strong></p>}
+          {shown?.near && <p>No exact match. These come closest.</p>}
+          {shown && shown.list.length > 0 && <ul role="list">{shown.list.map((h) => row(h, h.label, h.meta))}</ul>}
+          {people.length > 0 && <><h3>Enquiries</h3><ul role="list">{people.map((h) => row(h, h.title, h.note))}</ul></>}
+          {shown && !shown.list.length && !people.length && !busy && <p>Nothing matches this search.</p>}
+          {n > 0 && <Link href={all} data-hit="" className={s.allHits} onClick={close}>See all results</Link>}
         </div>
       )}
-      <span className="visually-hidden" role="status">{open && hits ? `${hits.length} ${hits.length === 1 ? "result" : "results"}` : ""}</span>
+      <span className="visually-hidden" role="status">{open && shown ? `${n} ${n === 1 ? "result" : "results"}` : ""}</span>
     </form>
   );
 }

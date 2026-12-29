@@ -10,6 +10,8 @@ import s from "@/components/admin/admin.module.css";
 import { requireUser } from "@/lib/admin/auth";
 import { codeOf } from "@/lib/admin/codes";
 import { fingerprint, itemPhoto, itemTitle, loadItems, type Item } from "@/lib/admin/content";
+import { otherNames } from "@/lib/admin/search";
+import { createSearch } from "@/lib/search";
 import { collectionDef, getPath, groupsFor, type CollectionDef } from "@/lib/admin/schema";
 import { sectionsFor } from "@/lib/admin/sections";
 import { viewsFor } from "@/lib/admin/views";
@@ -107,7 +109,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
 
   const q = one("q").trim(), show = one("show");
   const isProducts = def.key === "products";
-  const [items, lines] = await Promise.all([loadItems(def.key), isProducts ? loadItems("lines") : []]);
+  const [items, lines, names] = await Promise.all([loadItems(def.key), isProducts ? loadItems("lines") : [], q && isProducts ? otherNames() : []]);
   const every: Row[] = items.map((item, index) => ({ item, index }));
   const cat = lines.find((l) => l.slug === one("category"));
   const ofLine = (slug: unknown) => every.filter(({ item }) => item.line === slug);
@@ -116,8 +118,11 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   const all = !isProducts ? (def.sortable ? sortable(every, def.key) : every) : cat ? sortable(ofLine(cat.slug), String(cat.slug)) : [...lines.flatMap((l) => sortable(ofLine(l.slug), String(l.slug))), ...every.filter(({ item }) => !lines.some((l) => l.slug === item.line))];
   const drafts = all.filter(({ item }) => isOff(item)).length;
   const low = q.toLowerCase();
+  // Same rules as the other searches: sizes, small spelling mistakes and other names. The list keeps its order.
+  const found = low ? createSearch(all.map((r) => ({ r, label: itemTitle(r.item), meta: `${detail(def.key, r.item)} ${isProducts ? `${lineName(r.item)} ${codeOf(r.item)} ${r.item.productCode ?? ""}` : ""}` })), names)(q) : null;
+  const match = found && new Set(found.hits.map((h) => h.item.r));
   const shown = all
-    .filter(({ item }) => (show === "draft" ? isOff(item) : show === "live" ? !isOff(item) : true) && (!low || `${itemTitle(item)} ${detail(def.key, item)} ${lineName(item)} ${isProducts ? `${codeOf(item)} ${item.productCode ?? ""}` : ""}`.toLowerCase().includes(low)))
+    .filter((r) => { const { item } = r; return (show === "draft" ? isOff(item) : show === "live" ? !isOff(item) : true) && (!match || match.has(r)); })
     // Moving only makes sense when the whole list is in view.
     .map((r) => (low || show ? { item: r.item, index: r.index } : r));
   const base = `/admin/content/${def.key}/`;
@@ -156,6 +161,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
           <LiveSearch key={def.key} path={base} q={q} keep={{ category: String(cat?.slug ?? ""), show }} label={`Search ${def.label.toLowerCase()}`} placeholder={`Search ${def.label.toLowerCase()}`} />
           <span className="visually-hidden" role="status">{low ? `${shown.length} ${shown.length === 1 ? "result" : "results"}` : ""}</span>
         </div>
+        {found?.fixed && shown.length > 0 && <p className={s.fixed}>Showing results for <strong>{found.fixed}</strong></p>}
         {!shown.length ? <p className={s.none}>{low ? "Nothing matches this search." : show === "draft" ? "No drafts." : `No ${def.label.toLowerCase()} yet.`}</p>
           : <Picks list={def.key} one={def.one} many={def.key === "faqs" ? "questions" : `${def.one}s`.replace(/ys$/, "ies")}>{def.key === "news" || def.key === "industries" ? <Cards picks def={def} rows={shown} note={(i) => detail(def.key, i)} />
           : <Table def={def} rows={shown} extra={isProducts && !cat ? [["Category", lineName]] : []} />}</Picks>}

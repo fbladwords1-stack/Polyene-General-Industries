@@ -138,6 +138,7 @@ const mainPages: Record<string, Group[]> = {
     part("awards", "Awards", [title, long("text", "Text in the last box")]),
   ],
   menu: [part("main", "Main menu", links(mainNav.filter((n) => !n.hidden))), part("about", "About Us menu", links(aboutNav)), part("resources", "Resources menu", links(resourcesNav))],
+  search: [{ title: "Other names", fields: [{ name: "names", label: "When someone types one of these, the search also looks for the Polyene name", type: "objects", item: "word", keep: true, fields: [words("word", "They type", true), words("means", "Show results for", true)] }] }],
   talk: [{ title: "Let's talk band", fields: [plainTitle, long("text", "Text"), pic()] }],
 };
 

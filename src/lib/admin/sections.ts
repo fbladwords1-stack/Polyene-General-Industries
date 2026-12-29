@@ -27,7 +27,7 @@ const AUTO: Record<string, { href: string; label: string }> = {
 const words = (v: unknown): string => {
   if (typeof v === "string") return v.replace(/\*/g, "").replace(/\s+/g, " ").trim();
   if (Array.isArray(v)) return v.map(words).find(Boolean) ?? "";
-  if (v && typeof v === "object") return words((v as Obj).title ?? (v as Obj).label ?? (v as Obj).name ?? (v as Obj).from);
+  if (v && typeof v === "object") return words((v as Obj).title ?? (v as Obj).label ?? (v as Obj).name ?? (v as Obj).from ?? (v as Obj).word);
   return "";
 };
 const short = (t: string) => (t.length > 110 ? `${t.slice(0, 107).trimEnd()}...` : t);

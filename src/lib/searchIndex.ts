@@ -1,7 +1,9 @@
 import {
   getContentPages, getFaqs, getIndustries, getMilestones, getNews, getProductLines, getProducts,
 } from "@/lib/cms/fetchers";
-import type { SearchItem } from "@/components/layout/Search";
+import type { Doc } from "@/lib/search";
+
+export interface SearchItem extends Doc { type: string; href: string; image?: string }
 
 /** Collects every string inside a value (content blocks, lists, facts), skipping keys like "type". */
 function textOf(v: unknown): string {
@@ -12,8 +14,6 @@ function textOf(v: unknown): string {
   }
   return "";
 }
-/** Small thumbnail URL for Unsplash placeholders; local files pass through. */
-const thumb = (src?: string) => src?.replace(/([?&])w=\d+&h=\d+/, "$1w=200&h=200");
 const clip = (s: string, n = 900) => s.replace(/\s+/g, " ").trim().slice(0, n);
 
 /** Site-wide search index: products (with photos), lines, industries, About sections, resources, news, FAQs. */
@@ -28,11 +28,11 @@ export async function buildSearchIndex(): Promise<SearchItem[]> {
     ...products.map((p) => ({
       label: p.name, href: `/products/${p.line}/${p.slug}/`, type: "Product", meta: lineName(p.line),
       summary: p.shortDescription, text: clip(`${p.productCode ?? ""} ${p.useCase ?? ""} ${lineName(p.line)}`),
-      image: thumb((p.images[0] ?? lines.find((l) => l.slug === p.line)?.image)?.src),
+      image: (p.images[0] ?? lines.find((l) => l.slug === p.line)?.image)?.src,
     })),
     ...lines.map((l) => ({
       label: l.name, href: `/products/${l.slug}/`, type: "Product line", summary: l.tagline,
-      text: clip(`${l.description} ${l.audience ?? ""}`), image: thumb(l.image?.src),
+      text: clip(`${l.description} ${l.audience ?? ""}`), image: l.image?.src,
     })),
     ...about.map((p) => ({
       label: p.kicker, href: `/about/${p.slug}/#content`, type: "Company", summary: p.intro, text: clip(`${p.title} ${textOf(p.blocks)}`),
@@ -42,7 +42,7 @@ export async function buildSearchIndex(): Promise<SearchItem[]> {
       label: `${m.year}: ${m.title}`, href: "/about/our-legacy/", type: "Legacy", summary: m.description, text: "",
     })),
     ...industries.map((i) => ({
-      label: i.name, href: `/industries/${i.slug}/`, type: "Industry", summary: i.need, text: clip(i.intro), image: thumb(i.image?.src),
+      label: i.name, href: `/industries/${i.slug}/`, type: "Industry", summary: i.need, text: clip(i.intro), image: i.image?.src,
     })),
     ...resources.map((p) => ({
       label: p.kicker, href: `/resources/${p.slug}/`, type: "Resources", summary: p.intro, text: clip(`${p.title} ${textOf(p.blocks)}`),

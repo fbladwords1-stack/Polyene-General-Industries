@@ -42,7 +42,7 @@ export default async function Dashboard() {
     return { slug: String(item.slug), name: itemTitle(item), photo: mine.map((p) => itemPhoto(p.item)).find((x) => x?.startsWith("/images/products/")) ?? itemPhoto(item) ?? mine.map((p) => itemPhoto(p.item)).find(Boolean) };
   });
   const [pages, news, industries, clients, awards, faqs] = ["pages", "news", "industries", "clients", "awards", "faqs"].map((k) => live(k));
-  const pageCount = live("site", "pages", "legal").filter((x) => !["menu", "talk"].includes(String(x.item.slug))).length;
+  const pageCount = live("site", "pages", "legal").filter((x) => !["menu", "talk", "search"].includes(String(x.item.slug))).length;
   const parts = [
     { key: "pages", label: "Pages", n: pageCount, list: pages, photo: "/images/about-hero.avif" },
     { key: "news", label: "News and events", n: news.length, list: news },

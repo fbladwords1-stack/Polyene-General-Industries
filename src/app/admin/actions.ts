@@ -7,7 +7,7 @@ import { checkPassword, endSession, hashPassword, hasUsers, requireUser, setupKe
 import { allItems, changeItems, fingerprint, itemTitle, loadItems, newest, undoTo, type Item } from "@/lib/admin/content";
 import { codeOf, nextCode } from "@/lib/admin/codes";
 import { clean, collectionDef, fieldsFor, type Errors } from "@/lib/admin/schema";
-import { searchAdmin, type Hit } from "@/lib/admin/search";
+import { searchPeople, type Hit } from "@/lib/admin/search";
 import { isStatus } from "@/lib/admin/status";
 import { dbEnabled, query, tx } from "@/lib/db";
 
@@ -316,8 +316,7 @@ export async function restore(_p: Result, d: FormData): Promise<Result> {
 
 /* ---------- search ---------- */
 /** The first results for the search in the top bar. */
-export async function quickSearch(q: string): Promise<Hit[]> {
+export async function findPeople(q: string): Promise<Hit[]> {
   const me = await requireUser();
-  const { people, content } = await searchAdmin(String(q).trim().slice(0, 100), me.role);
-  return [...people.slice(0, 3), ...content].slice(0, 7);
+  return searchPeople(String(q).trim().slice(0, 100), me.role, 3);
 }
