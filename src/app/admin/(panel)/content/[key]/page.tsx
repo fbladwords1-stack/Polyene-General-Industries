@@ -8,7 +8,7 @@ import { SortHandle } from "@/components/admin/SortHandle";
 import s from "@/components/admin/admin.module.css";
 import { requireUser } from "@/lib/admin/auth";
 import { codeOf } from "@/lib/admin/codes";
-import { fingerprint, itemTitle, loadItems, type Item } from "@/lib/admin/content";
+import { fingerprint, itemPhoto, itemTitle, loadItems, type Item } from "@/lib/admin/content";
 import { collectionDef, getPath, groupsFor, type CollectionDef } from "@/lib/admin/schema";
 import { sectionsFor } from "@/lib/admin/sections";
 import { viewsFor } from "@/lib/admin/views";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
 const detail = (key: string, i: Item) =>
   String((key === "products" ? getPath(i, "specs.capacity") : key === "news" ? `${i.kind ?? "News"}, ${i.dateLabel}` : (i.sector ?? i.category ?? i.type ?? i.tagline ?? i.need ?? i.description)) ?? "").slice(0, 80);
 const isOff = (i: Item) => i.status === "hidden" || i.hidden === true;
-const photo = (i: Item) => (getPath(i, "images.0.src") ?? getPath(i, "image.src") ?? getPath(i, "cover.src") ?? getPath(i, "logo.src")) as string | undefined;
+const photo = itemPhoto;
 /** Plain img: thumbnails here may come from the database or the old photo host. */
 const Thumb = ({ src }: { src?: string }) => (src ? <img src={src.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} alt="" loading="lazy" className={s.thumb} /> : null);
 

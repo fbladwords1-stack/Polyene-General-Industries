@@ -1,3 +1,4 @@
+import { getPath } from "./schema";
 import "server-only";
 import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
@@ -65,6 +66,10 @@ export async function allItems(): Promise<{ key: CollectionKey; index: number; i
   const saved = new Map(rows.map((r) => [r.key, r.data]));
   return (Object.keys(defaults) as CollectionKey[]).flatMap((key) => (saved.get(key) ?? starting(key)).map((item, index) => ({ key, index, item })));
 }
+
+/** The main photo of an item, whichever field holds it. */
+export const itemPhoto = (i: Item) =>
+  (getPath(i, "images.0.src") ?? getPath(i, "image.src") ?? getPath(i, "cover.src") ?? getPath(i, "logo.src")) as string | undefined;
 
 export const itemTitle = (i: Item) =>
   String(i.year && i.title ? `${i.year}: ${i.title}` : ((i.section === "about" ? i.kicker : undefined) ?? i.name ?? i.title ?? i.question ?? "Item"));

@@ -44,8 +44,8 @@ export function Overview({ days, weeks }: { days: Point[]; weeks: Point[] }) {
       </div>
       <p className={s.sum} aria-live="polite">
         <strong>{total}</strong>
-        <span className={s.trend} data-up={change > 0}>{change === 0 ? "No change" : <><Arrow size={13} aria-hidden="true" />{Math.abs(change)} {change > 0 ? "more" : "fewer"}</>}</span>
-        <span className={s.muted}>than the {value === "w" ? "12 weeks" : value === "30" ? "month" : `${period.size} days`} before</span>
+        <span className={s.trend} data-up={change > 0}>{change === 0 ? "Same" : <><Arrow size={13} aria-hidden="true" />{Math.abs(change)} {change > 0 ? "more" : "fewer"}</>}</span>
+        <span className={s.muted}>{change === 0 ? "as" : "than"} the {value === "w" ? "12 weeks" : value === "30" ? "month" : `${period.size} days`} before</span>
       </p>
       {total ? (
         <div className={s.plot}>
