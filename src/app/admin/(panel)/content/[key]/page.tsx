@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Eye, FileText, Image as ImageIcon, Pencil, Plus } from "lucide-react";
 import { State, Tabs } from "@/components/admin/Bits";
 import { LiveSearch } from "@/components/admin/LiveSearch";
+import { Photo } from "@/components/admin/Photo";
 import { Pick, Picks } from "@/components/admin/Picks";
 import { RowMenu } from "@/components/admin/RowMenu";
 import { SortHandle } from "@/components/admin/SortHandle";
@@ -29,10 +30,9 @@ const detail = (key: string, i: Item) =>
   String((key === "products" ? getPath(i, "specs.capacity") : key === "news" ? `${i.kind ?? "News"}, ${i.dateLabel}` : (i.sector ?? i.category ?? i.type ?? i.tagline ?? i.need ?? i.description)) ?? "").slice(0, 80);
 const isOff = (i: Item) => i.status === "hidden" || i.hidden === true;
 const photo = itemPhoto;
-/** Plain img: thumbnails here may come from the database or the old photo host. */
-const Thumb = ({ src }: { src?: string }) => (src ? <img src={src.replace(/([?&])w=\d+&h=\d+/, "$1w=160&h=120")} alt="" loading="lazy" className={s.thumb} /> : null);
+const Thumb = ({ src }: { src?: string }) => (src ? <Photo src={src} w={64} h={48} className={s.thumb} /> : null);
 
-const Large = ({ src }: { src?: string }) => (src ? <img src={src.replace(/([?&])w=\d+&h=\d+/, "$1w=560&h=360")} alt="" loading="lazy" /> : <ImageIcon size={28} aria-hidden="true" />);
+const Large = ({ src }: { src?: string }) => (src ? <Photo src={src} w={384} h={216} /> : <ImageIcon size={28} aria-hidden="true" />);
 
 /** What the buttons of one item send along. */
 const atOf = (def: CollectionDef, item: Item, index: number) => ({ key: def.key, index, print: fingerprint(item), title: itemTitle(item) });
@@ -98,10 +98,9 @@ function Cards({ def, rows, note, href, picks }: { def: CollectionDef; rows: Row
 const sortable = (rows: Row[], group: string): Row[] => (rows.length > 1 ? rows.map((r) => ({ ...r, group })) : rows);
 
 export default async function CollectionPage({ params, searchParams }: Props) {
-  await requireUser();
-  const def = collectionDef((await params).key);
+  const [, { key }, query] = await Promise.all([requireUser(), params, searchParams]);
+  const def = collectionDef(key);
   if (!def) notFound();
-  const query = await searchParams;
   const one = (k: string) => (typeof query[k] === "string" ? (query[k] as string) : "");
   if (def.key === "settings") return <EditScreen def={def} index={0} />;
   if (["pages", "site", "legal"].includes(def.key)) return <PagesScreen only={one("group")} />;

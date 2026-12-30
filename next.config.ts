@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
+    // Resized photos are kept for 7 days, so they are not made again for each visitor.
+    minimumCacheTTL: 604800,
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
@@ -45,6 +47,10 @@ const nextConfig: NextConfig = {
       // Corporate video poster frame
       { protocol: "https", hostname: "i.ytimg.com" },
     ],
+  },
+  experimental: {
+    // How long the browser may show a page it already has, in seconds. Saving something in the admin clears it.
+    staleTimes: { dynamic: 20, static: 60 },
   },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({

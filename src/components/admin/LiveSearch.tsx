@@ -8,6 +8,7 @@ import { findPeople } from "@/app/admin/actions";
 import type { AdminDoc, Hit } from "@/lib/admin/search";
 import { createSearch, type Found, type OtherName } from "@/lib/search";
 import { cx } from "@/lib/utils";
+import { Photo } from "./Photo";
 import s from "./admin.module.css";
 
 const WAIT = 200;
@@ -116,7 +117,7 @@ export function TopSearch() {
   };
   const all = `/admin/search/?${new URLSearchParams({ q })}`;
   const row = (h: { href: string; photo?: string }, title: string, note: string) => (
-    <li key={h.href}><Link href={h.href} data-hit="" prefetch={false} onClick={close}>{h.photo ? <img src={h.photo.replace(/([?&])w=\d+&h=\d+/, "$1w=96&h=96")} alt="" /> : <i aria-hidden="true">{title.slice(0, 1)}</i>}<span>{title}<small>{note}</small></span></Link></li>
+    <li key={h.href}><Link href={h.href} data-hit="" prefetch={false} onClick={close}>{h.photo ? <Photo src={h.photo} w={48} h={48} /> : <i aria-hidden="true">{title.slice(0, 1)}</i>}<span>{title}<small>{note}</small></span></Link></li>
   );
   const n = (shown?.total ?? 0) + people.length;
   return (

@@ -10,8 +10,7 @@ import { restore } from "../../actions";
 export const metadata = { title: "History" };
 
 export default async function HistoryPage() {
-  await requireUser();
-  const list = await listRevisions();
+  const [, list] = await Promise.all([requireUser(), listRevisions()]);
   return (
     <>
       <div className={s.head}><div><h1>History</h1><p>Every change to the website content. Undo takes back one change and leaves the rest as it is.</p></div></div>

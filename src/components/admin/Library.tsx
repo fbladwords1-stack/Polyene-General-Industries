@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Images, X } from "lucide-react";
 import { photoLibrary, type LibraryPhoto } from "@/app/admin/actions";
 import { cx } from "@/lib/utils";
+import { Photo } from "./Photo";
 import s from "./admin.module.css";
 
 /** Picks a photo that is already on the website or was uploaded before. */
@@ -33,7 +34,7 @@ export function Library({ onPick }: { onPick: (photo: LibraryPhoto) => void }) {
           : shown.length ? (
             <ul role="list" className={s.shots}>
               {shown.map((p) => (
-                <li key={p.src}><button type="button" onClick={() => { onPick(p); box.current?.close(); }}><img src={p.src.replace(/([?&])w=\d+&h=\d+/, "$1w=320&h=240")} alt="" loading="lazy" /><span>{p.alt || p.name || "Uploaded photo"}</span></button></li>
+                <li key={p.src}><button type="button" onClick={() => { onPick(p); box.current?.close(); }}><Photo src={p.src} w={192} h={144} /><span>{p.alt || p.name || "Uploaded photo"}</span></button></li>
               ))}
             </ul>
           ) : <p className={s.muted} role="status">No photo matches this search.</p>}

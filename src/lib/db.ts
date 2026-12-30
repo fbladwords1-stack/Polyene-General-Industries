@@ -30,7 +30,7 @@ function pool(): Pool {
     globalForDb.polyenePool?.end().catch(() => {});
     globalForDb.polyeneSchema = undefined;
     globalForDb.polyeneUrl = url;
-    const p = new Pool({ ...connection(url), max: 5, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 10_000 });
+    const p = new Pool({ ...connection(url), max: 5, idleTimeoutMillis: 300_000, connectionTimeoutMillis: 10_000, keepAlive: true });
     p.on("error", (e) => console.error("[db] idle connection failed", e.message));
     globalForDb.polyenePool = p;
   }
@@ -81,12 +81,14 @@ ALTER TABLE polyene.media ENABLE ROW LEVEL SECURITY;
 
 /** Creates the tables once per server process. Safe to run at the same time from several processes. */
 export function ensureSchema(): Promise<void> {
-  globalForDb.polyeneSchema ??= tx(async (c) => {
+  globalForDb.polyeneSchema ??= (async () => {
     // Already set up: skip, so a new server process starts fast. "media" is the last table created.
-    if ((await c.query("SELECT to_regclass('polyene.media') AS t")).rows[0].t) return;
-    await c.query("SELECT pg_advisory_xact_lock(195801)");
-    await c.query(SCHEMA);
-  }).catch((e) => {
+    if ((await query<{ t: string | null }>("SELECT to_regclass('polyene.media') AS t"))[0].t) return;
+    await tx(async (c) => {
+      await c.query("SELECT pg_advisory_xact_lock(195801)");
+      await c.query(SCHEMA);
+    });
+  })().catch((e) => {
     globalForDb.polyeneSchema = undefined;
     throw e;
   });
@@ -95,8 +97,13 @@ export function ensureSchema(): Promise<void> {
 
 type Param = string | number | boolean | Date | Buffer | null;
 
+/** The link was cut while nobody used it, for example after the server slept. */
+const cut = (e: unknown) => /terminated|ECONNRESET|EPIPE|not queryable/i.test(String((e as Error)?.message));
+
 export async function query<T>(sql: string, params: Param[] = []): Promise<T[]> {
-  return (await pool().query(sql, params)).rows as T[];
+  const run = async () => (await pool().query(sql, params)).rows as T[];
+  // Reading again is safe. A change is never sent twice.
+  return run().catch((e) => { if (cut(e) && /^\s*SELECT\b/i.test(sql)) return run(); throw e; });
 }
 
 export async function tx<T>(fn: (c: PoolClient) => Promise<T>): Promise<T> {

@@ -611,3 +611,12 @@ html[data-sorting] .shell, html[data-sorting] .grip { cursor: grabbing; user-sel
 .shots img { display: block; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 0.5rem; border-radius: 7px; object-fit: cover; background: var(--color-paper); }
 .shots span { display: -webkit-box; padding: 0 0.25rem 0.25rem; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 @media (max-width: 29.99em) { .libraryHead { flex-wrap: wrap; } .libraryHead .input { order: 3; flex: 1 0 100%; } }
+
+/* Shown at once after a click. A page that is ready quickly never shows it. */
+.wait { display: grid; gap: 1rem; padding-top: 0.25rem; }
+.wait i { display: block; height: 4.5rem; border-radius: 14px; background: #e6ecf0; }
+.wait i:first-of-type { width: min(18rem, 60%); height: 2.5rem; margin-bottom: 1rem; }
+.wait { animation: waitIn 0.2s 0.15s both; }
+@media (--motion-ok) { .wait i { animation: waitGlow 1.4s ease-in-out infinite alternate; } }
+@keyframes waitIn { from { opacity: 0; } }
+@keyframes waitGlow { to { opacity: 0.55; } }

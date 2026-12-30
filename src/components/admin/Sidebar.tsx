@@ -21,7 +21,12 @@ export function Sidebar({ name, email, admin, fresh, small: first }: Props) {
   const fold = () => { document.cookie = `polyene_menu=${small ? "full" : "small"}; path=/admin; max-age=31536000; samesite=lax`; setSmall(!small); };
   const tip = (text: string) => (small ? { "data-tip": text, "data-side": "right" } : {});
   useEffect(() => setOpen(false), [path]);
-  const now = placeOf(path).place.href;
+  /** The place that was clicked lights up at once, before its page is ready. */
+  const [going, setGoing] = useState<string>();
+  /** Under the pointer: its page is loaded ahead, so the click opens it at once. */
+  const [near, setNear] = useState<string>();
+  useEffect(() => { setGoing(undefined); }, [path]);
+  const now = going ?? placeOf(path).place.href;
 
   return (
     <header className={s.side} data-small={small}>
@@ -41,7 +46,7 @@ export function Sidebar({ name, email, admin, fresh, small: first }: Props) {
             <ul role="list">
               {g.items.filter((i) => admin || !i.admin).map(({ href, label, icon: Icon }) => (
                 <li key={href}>
-                  <Link href={href} aria-current={href === now ? "page" : undefined} {...tip(label)}>
+                  <Link href={href} prefetch={near === href ? true : null} onPointerEnter={() => setNear(href)} onFocus={() => setNear(href)} onNavigate={() => { if (href !== path) setGoing(href); }} aria-current={href === now ? "page" : undefined} {...tip(label)}>
                     <span className={s.glyph}><Icon size={16} strokeWidth={1.8} aria-hidden="true" /></span><span className={s.menuLabel}>{label}</span>
                     {label === "Enquiries" && fresh > 0 && <span className={s.count}>{fresh}<span className="visually-hidden"> new</span></span>}
                   </Link>

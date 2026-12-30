@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ClipboardCheck, ExternalLink, FileText, Inbox, Package, Plus } from "lucide-react";
 import { Face } from "@/components/admin/Bits";
 import { Overview } from "@/components/admin/Overview";
+import { Photo } from "@/components/admin/Photo";
 import s from "@/components/admin/admin.module.css";
 import d from "@/components/admin/Dashboard.module.css";
 import { requireUser } from "@/lib/admin/auth";
@@ -20,8 +21,6 @@ const today = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric"
 const hour = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", ...india });
 const greeting = (now: Date) => { const h = Number(hour.format(now)); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-/** Photos from the old photo host come in the size asked for. */
-const sized = (src: string | undefined, w: number, h: number) => src?.replace(/([?&])w=\d+&h=\d+/, `$1w=${w}&h=${h}`);
 
 export default async function Dashboard() {
   const user = await requireUser();
@@ -98,7 +97,7 @@ export default async function Dashboard() {
         {parts.map(({ key, label, n, photo, text }) => (
           <li key={key}>
             <Link href={`/admin/content/${key}/`}>
-              {photo ? <img src={sized(photo, 240, 180)} alt="" loading="lazy" /> : <i className={d.icon}><FileText size={21} strokeWidth={1.6} aria-hidden="true" /></i>}
+              {photo ? <Photo src={photo} w={96} h={72} /> : <i className={d.icon}><FileText size={21} strokeWidth={1.6} aria-hidden="true" /></i>}
               <span><strong>{label}</strong><small>{text}</small></span>
               <b>{n}</b>
             </Link>
@@ -128,7 +127,7 @@ export default async function Dashboard() {
                 <li key={l.slug}>
                   <Link href={`/admin/content/products/?category=${l.slug}`}>
                     <span className={d.label}><span>{l.name}</span></span>
-                    <span className={d.photo}>{l.photo ? <img src={sized(l.photo, 640, 480)} alt="" /> : <Package size={28} aria-hidden="true" />}</span>
+                    <span className={d.photo}>{l.photo ? <Photo src={l.photo} w={320} h={240} /> : <Package size={28} aria-hidden="true" />}</span>
                   </Link>
                 </li>
               ))}
@@ -160,7 +159,7 @@ export default async function Dashboard() {
                 <tbody>
                   {latest.rows.slice(0, 5).map((e) => (
                     <tr key={e.id}>
-                      <td><Link href={`/admin/enquiries/${e.id}/`}>{photoOf(e.product) ? <img src={sized(photoOf(e.product), 160, 160)} alt="" loading="lazy" /> : <Face name={e.name} soft />}<span><strong>{e.name}</strong><small>{[e.company, e.city].filter(Boolean).join(", ")}</small></span></Link></td>
+                      <td><Link href={`/admin/enquiries/${e.id}/`}>{photoOf(e.product) ? <Photo src={photoOf(e.product)!} w={64} h={64} /> : <Face name={e.name} soft />}<span><strong>{e.name}</strong><small>{[e.company, e.city].filter(Boolean).join(", ")}</small></span></Link></td>
                       <td>{e.product ?? "Contact form"}{e.quantity && <small>Quantity {e.quantity}</small>}</td>
                       <td>{formatDay(e.created_at)}</td>
                       <td><span className={s.tag} data-s={e.status}>{STATUSES.find((y) => y.value === e.status)?.label}</span></td>
@@ -191,7 +190,7 @@ export default async function Dashboard() {
                   const src = photoOf(p.product);
                   return (
                     <li key={p.product}>
-                      {src ? <img src={src} alt="" loading="lazy" /> : <i className={s.tileSmall}><Package size={18} aria-hidden="true" /></i>}
+                      {src ? <Photo src={src} w={64} h={48} /> : <i className={s.tileSmall}><Package size={18} aria-hidden="true" /></i>}
                       <div><p><span>{p.product}</span><strong>{p.n}</strong></p><svg height="6" width="100%" aria-hidden="true"><rect width="100%" height="6" rx="3" /><rect width={`${(p.n / most) * 100}%`} height="6" rx="3" /></svg></div>
                     </li>
                   );
