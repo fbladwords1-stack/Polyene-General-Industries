@@ -1,5 +1,5 @@
 import type { Product, ProductLine } from "@/types";
-import { catalogueImage, lineCoverSlug, lineImages, productImages } from "@/content/images";
+import { lineImages, productImages } from "@/content/images";
 import { applyExtras, extraProducts } from "@/content/productDetails";
 
 /**
@@ -607,15 +607,10 @@ for (const e of extraProducts) {
 // Merge the full details from the client's current site.
 for (let i = 0; i < products.length; i++) products[i] = applyExtras(products[i]);
 
-// Attach photos: the client's catalogue photo where there is one, otherwise a placeholder (see src/content/images.ts).
+// Attach photos: the client's own where there is one. The rest show a line illustration with "Photo coming soon" (see src/content/images.ts).
 const seen: Record<string, number> = {};
 for (const p of products) {
   const i = (seen[p.line] = (seen[p.line] ?? -1) + 1);
-  const own = catalogueImage(p.slug, p.name);
-  if (own) p.images = [own];
-  else if (!p.images.length) p.images = productImages(p.line, i).map((img) => ({ ...img, alt: `${p.name}: placeholder photo. ${img.alt}` }));
+  if (!p.images.length) p.images = productImages(p.slug, p.name, p.line, i);
 }
-for (const line of productLines) {
-  const cover = products.find((p) => p.slug === lineCoverSlug[line.slug]);
-  line.image = cover ? { ...cover.images[0], alt: `${line.name}: ${cover.name}, product photo` } : lineImages[line.slug];
-}
+for (const line of productLines) line.image = lineImages[line.slug];

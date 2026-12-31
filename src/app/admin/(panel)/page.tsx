@@ -48,7 +48,7 @@ export default async function Dashboard() {
     { key: "industries", label: "Industries", n: industries.length, list: industries },
     { key: "clients", label: "Clients", n: clients.length, list: clients, photo: "/images/news/plex-mumbai-2024.jpg" },
     { key: "awards", label: "Awards", n: awards.length, list: awards, photo: "/images/about/letters/idm-2007-certificate.jpg" },
-    { key: "faqs", label: "FAQs", n: faqs.length, list: faqs, photo: "/images/products/100-l-barrel.jpg" },
+    { key: "faqs", label: "FAQs", n: faqs.length, list: faqs, photo: "/images/products/polylring-front-photo.jpg" },
   ].map(({ list, ...p }) => { const shown = list.find((x) => itemPhoto(x.item)) ?? list[0]; return { ...p, photo: (shown && itemPhoto(shown.item)) ?? p.photo, text: shown ? itemTitle(shown.item) : "Add the first one" }; });
   const most = trends?.products[0]?.n ?? 1;
   const done = content.length - gaps.length;

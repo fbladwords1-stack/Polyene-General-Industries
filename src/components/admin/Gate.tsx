@@ -20,7 +20,7 @@ export function Gate({ title, text, children }: { title: string; text: string; c
         <Link href="/" className={s.back}><ArrowLeft size={16} aria-hidden="true" />Back to the website</Link>
       </div>
       <div className={s.gatePhoto}>
-        <Image src="/images/products/polylring-210-l.jpg" alt="" fill priority sizes="(min-width: 64em) 58vw, 1px" />
+        <Image src="/images/products/polylring-front-photo.jpg" alt="" fill priority sizes="(min-width: 64em) 58vw, 1px" />
         <div>
           <p>One place for the whole website</p>
           <ul role="list"><li>Products and categories</li><li>Pages and news</li><li>Quotes and enquiries</li></ul>

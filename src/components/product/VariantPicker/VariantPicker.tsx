@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ProductArt } from "@/components/product/ProductArt";
 import { useState } from "react";
 import type { Product } from "@/types";
 import styles from "./VariantPicker.module.css";
@@ -42,7 +43,7 @@ export function VariantPicker({ current, items, lineName, onPick }: { current: P
             <li key={p.slug}>
               <button type="button" className={styles.tile} aria-pressed={on} title={p.name} onClick={() => onPick(p.slug)}>
                 <span className={styles.thumb}>
-                  {img && <Image src={img.src} alt="" width={96} height={72} sizes="72px" />}
+                  {img ? <Image src={img.src} alt="" width={96} height={72} sizes="72px" /> : <ProductArt kind={p.art} className={styles.art} />}
                 </span>
                 <span className={styles.name}>{shortName(p.name)}</span>
               </button>

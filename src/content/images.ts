@@ -71,34 +71,22 @@ export const photos = {
 /** Home hero (LCP image). */
 export const heroImage: ImageAsset = { src: "/images/hero-skyline.jpg", alt: "Silhouette of an industrial plant and gantry crane against an evening sky", width: 2400, height: 1600 };
 
-/** One photo per product line. */
+/** Category cover: the client's own products, small enough in the picture to survive the wide banner crop. */
+const lineCover = (line: string, alt: string): ImageAsset => ({ src: `/images/products/lines/${line}.jpg`, alt, width: 1600, height: 1200 });
+
+/** One photo per product line. Three lines have no client photo yet and use a stock photo. */
 export const lineImages: Record<string, ImageAsset> = {
-  "jerry-cans": photos.cansRow,
-  barrels: photos.blueBarrel,
+  "jerry-cans": lineCover("jerry-cans", "White Polyene jerry can with a carry handle"),
+  barrels: lineCover("barrels-light", "Blue PolyLring barrel with the Polyene sticker"),
   "wide-mouth-containers": photos.jarsShelf,
-  polysharps: photos.operatingRoom,
+  polysharps: lineCover("polysharps", "Blue and white Polysharps collectors with yellow labels"),
   "polychute-system": photos.towerCranes,
-  polyfloat: photos.pier,
+  polyfloat: lineCover("polyfloat", "Blue Polyfloat cube"),
   closures: photos.caps,
 };
 
-/** Product photos rotate through a small pool per line. */
-const productPools: Record<string, ImageAsset[]> = {
-  "jerry-cans": [photos.cansRow, photos.canSingle, photos.container],
-  barrels: [photos.blueBarrel, photos.carboys, photos.tanks],
-  "wide-mouth-containers": [photos.jarsShelf],
-  polysharps: [photos.medicalSupplies, photos.operatingRoom, photos.labTubes, photos.hospitalRoom],
-  "polychute-system": [photos.towerCranes, photos.craneLift, photos.siteAerial],
-  polyfloat: [photos.pier, photos.jettyLong, photos.jettyLake],
-  closures: [photos.caps, photos.capsTable],
-};
-
-export function productImages(line: string, index: number): ImageAsset[] {
-  const pool = productPools[line] ?? [photos.factoryFloor];
-  const first = pool[index % pool.length];
-  const rest = pool.filter((p) => p !== first).slice(0, 2);
-  return [first, ...rest];
-}
+/** Polychute products show a building site, never a drawing or the product design. */
+const sitePhotos = [photos.towerCranes, photos.craneLift, photos.siteAerial];
 
 export const industryImages: Record<string, ImageAsset> = {
   chemicals: photos.lab,
@@ -180,64 +168,35 @@ export const contentImages: Record<string, ImageAsset> = {
   "/capabilities/pioneered-applications/": photos.siteAerial,
 };
 
-/** Client catalogue photos (1600 × 1200, studio background), one per product, in public/images/products/<slug>.jpg. */
-const CATALOGUE = new Set<string>([
+/**
+ * The client's own product photos (1600 × 1200), in public/images/products/<name>-photo.jpg.
+ * Jerry cans stand on the studio wall and floor, barrels on plain light blue. Other products show "Photo coming soon".
+ */
+const CLIENT_PHOTOS = new Set<string>([
   "0-5-l-jerry-can",
   "1-l-lube-jerry-can",
   "1-l-rectangular-jerry-can",
-  "1-l-sharps-collector",
-  "10-l-sharps-collector",
-  "100-l-barrel",
-  "12-l-sitwell",
-  "12-l-wide-mouth-container",
   "2-5-l-jerry-can",
-  "20-l-cylindrical",
-  "20-l-stackable",
-  "260-l-water-barrel",
-  "35-l-stackable",
   "5-l-jerry-can",
   "5-l-picnic-jerry-can",
-  "5-l-rectangular-box",
-  "5-l-sharps-collector",
   "5-l-stackable",
-  "connector-pin-tool",
-  "connector-pins",
-  "imported-floating-pontoons",
-  "mounting-structure",
-  "poly-dispenser",
-  "polychute",
+  "5-l-rectangular-box",
+  "12-l-sitwell",
+  "20-l-cylindrical",
+  "20-l-stackable",
+  "35-l-stackable",
+  "10-l-sharps-collector",
+  "10-l-glass-sharps-container",
   "polyfloat-cube",
-  "polygreen",
-  "polylring-210-l",
-  "polylring-220-l",
-  "polylring-235-l",
-  "sliding-nut-rope",
-  "trocar-collector"
 ]);
 
-/** Products without their own catalogue photo yet: show the closest one. [CLIENT TO PROVIDE: own photos] */
-const CATALOGUE_STAND_IN: Record<string, string> = {
-  "polylring-220-l-water": "polylring-220-l",
-  "polylring-230-l-water": "polylring-220-l",
-  "polylring-230-l": "polylring-220-l",
-  // Closest catalogue photo until the blue glass sharps containers are photographed (prompts in docs/product-image-prompts.md).
-  "5-l-glass-sharps-container": "5-l-sharps-collector",
-  "10-l-glass-sharps-container": "10-l-sharps-collector",
-};
+/** The client photographed one L-ring barrel. Every L-ring size and the 260 L barrel use it; the 100 L barrel has no photo yet. */
+const BARREL_PHOTOS = ["polylring-front", "polylring-top"];
 
-export function catalogueImage(slug: string, name: string): ImageAsset | undefined {
-  const file = CATALOGUE.has(slug) ? slug : CATALOGUE_STAND_IN[slug];
-  if (!file) return undefined;
-  return { src: `/images/products/${file}.jpg`, alt: `${name}, product photo on a plain studio background`, width: 1600, height: 1200 };
+export function productImages(slug: string, name: string, line: string, index: number): ImageAsset[] {
+  const photo = (file: string, alt: string): ImageAsset => ({ src: `/images/products/${file}-photo.jpg`, alt, width: 1600, height: 1200 });
+  if (CLIENT_PHOTOS.has(slug)) return [photo(slug, `${name}, product photo on a plain studio background`)];
+  if (line === "barrels" && slug !== "100-l-barrel") return BARREL_PHOTOS.map((file, i) => photo(file, `${name}, ${i ? "lying on its side with the two caps showing" : "front view"}`));
+  if (line === "polychute-system") return [sitePhotos[index % sitePhotos.length]];
+  return [];
 }
-
-/** Product line cover: the catalogue photo of one representative product. */
-export const lineCoverSlug: Record<string, string> = {
-  "jerry-cans": "5-l-jerry-can",
-  barrels: "polylring-220-l",
-  "wide-mouth-containers": "12-l-wide-mouth-container",
-  polysharps: "5-l-sharps-collector",
-  "polychute-system": "polychute",
-  polyfloat: "polyfloat-cube",
-  closures: "poly-dispenser",
-};
